@@ -1,0 +1,135 @@
+# 一起玩 · Play Together
+
+适合朋友聚会、用一部手机轮流传阅的网页小游戏。当前收录 **脑洞量表（Top Ten）**：3～10 人，1,200 道题，支持队长参与、跳过题目、排序揭晓和不限轮次的合作计分。
+
+网站为纯静态 HTML / CSS / JavaScript，无需账号、API Key、数据库或常驻应用后端。GitHub Pages 和自有服务器使用同一份部署产物。
+
+## 本地试玩
+
+在仓库根目录运行（需要 Python 3.9 或更新版本）：
+
+```sh
+python3 scripts/build.py
+python3 scripts/check_site.py
+python3 -m http.server 8000 --directory dist
+```
+
+打开 <http://localhost:8000/>，点击「脑洞量表」。手机与电脑处于同一网络时，可通过 `http://电脑的局域网IP:8000/` 访问，需允许对应端口。停止预览按 `Ctrl+C`。
+
+只试玩单个游戏也可以直接用浏览器打开 `topten/index.html`。
+
+## 部署到 GitHub Pages
+
+仓库名推荐 `play-together`。如果已安装并登录 GitHub CLI，可以直接运行：
+
+```sh
+bash scripts/publish-github.sh
+```
+
+脚本会先验证代码和静态文件，再用 `gh` 在当前登录的 GitHub 账号下创建公开仓库、提交并推送到 `main`、开启 GitHub Pages，并触发自动部署。运行完成会显示仓库、Actions 和站点地址。首次使用 GitHub CLI 时先执行 `gh auth login`；若是令牌权限不足，请按 `gh` 返回的错误补齐仓库、工作流或 Pages 权限。
+
+若同名仓库已被其他项目占用，可指定另一个名称，例如 `bash scripts/publish-github.sh play-together-games`。脚本不会自动覆盖已有的无关联仓库或改写其他 origin。
+
+也可以手动配置：
+
+1. 将本目录的代码推送到你的 GitHub 仓库，使用 `main` 或 `master` 分支。
+2. 在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+3. 打开 **Actions → Deploy games to GitHub Pages → Run workflow**，选择发布分支运行。如果首次推送时还没有开启 Pages，设置完成后重新运行即可。
+4. 工作流成功后，访问部署任务显示的地址。项目仓库通常为 `https://用户名.github.io/仓库名/`，脑洞量表位于该地址下的 `topten/`。
+
+之后推送到 `main` 或 `master` 会自动测试、打包并发布。使用其他分支时，修改 `.github/workflows/pages.yml` 中的 `push.branches`。发布地址也可在 **Settings → Pages** 查看。
+
+工作流只上传 `dist/`，不会发布开发参考目录、题库源 CSV、测试或部署配置。不需要手动提交 `dist/`，不需要设置 API Key。
+
+工作流采用 [GitHub 官方静态站点示例](https://github.com/actions/starter-workflows/blob/main/pages/static.yml) 中的 Pages 发布流程。
+
+## 部署到自己的服务器：Docker
+
+服务器安装 Docker 与 Compose 插件后，将仓库拉取或上传到服务器，在仓库根目录运行：
+
+```sh
+docker compose up -d --build
+```
+
+访问 `http://服务器IP:8080/`，脑洞量表在 `/topten/`。按服务器防火墙或云平台安全组设置放行该端口。镜像在构建阶段自行生成静态文件，服务器宿主机无需安装 Python 或 Node.js。
+
+如需使用其他端口：
+
+```sh
+GAMES_PORT=9000 docker compose up -d --build
+```
+
+端口改为 `http://服务器IP:9000/`。容器默认使用 Nginx 提供文件，自动重启，未配置 HTTPS；已有域名或反向代理时，把流量转发到这个端口，TLS 在现有代理上配置。
+
+更新代码后再次运行 `docker compose up -d --build` 即可。查看日志和停止服务：
+
+```sh
+docker compose logs --tail=100 games
+docker compose down
+```
+
+## 部署到自己的服务器：已有 Nginx
+
+也可以只上传静态产物，无需 Docker。先在本机或服务器构建：
+
+```sh
+python3 scripts/build.py
+python3 scripts/check_site.py
+```
+
+将 `dist/` **里面的内容**放到网站根目录。例如，代码已经在服务器时：
+
+```sh
+sudo install -d -m 755 /var/www/games
+sudo cp -a dist/. /var/www/games/
+```
+
+参考 `deploy/nginx-host.conf`，将 `games.example.com` 改为你的域名，再把这个 `server` 块加入现有 Nginx 配置。示例网站目录是 `/var/www/games`，使用 HTTP 80 端口；HTTPS 沿用服务器现有方式设置。应用配置前检查并重载：
+
+```sh
+sudo nginx -t
+sudo systemctl reload nginx
+```
+
+部署在已有网站的 `/games/` 子路径也可以：将 `dist/` 的内容复制到该网站根目录的 `games/` 子目录，并在对应 `server` 中配置：
+
+```nginx
+location /games/ {
+    index index.html;
+    try_files $uri $uri/ =404;
+}
+```
+
+这里使用现有 `server` 的 `root`，不需要增加 `alias`。页面与资源均使用相对路径，支持域名根路径、GitHub 仓库路径和多级子路径。不要把整个源码仓库直接当作服务器的网站根目录；发布 `dist/` 即可。
+
+## 保存与更新
+
+游戏进度保存在当前浏览器的 `localStorage`，无需上传到服务器。不同域名、浏览器和设备的进度不会自动同步。更新静态文件通常不会清除当前浏览器进度。自有 Nginx 配置使用 `no-cache`，浏览器会在访问时检查文件更新；GitHub Pages 的缓存由平台控制。
+
+## 目录与开发
+
+```text
+index.html                  小游戏首页
+assets/                     首页样式
+topten/                     脑洞量表与测试
+topten.csv                  原始题库（不发布）
+scripts/build.py            将允许发布的文件打包到 dist/
+scripts/check_site.py       检查发布范围与不同路径下的资源引用
+.github/workflows/pages.yml GitHub Pages 自动发布
+Dockerfile / compose.yaml   Docker 部署
+deploy/                     Nginx 配置
+.dev/                       开发参考（不提交、不发布）
+```
+
+新增游戏时，在首页增加入口，并将游戏资源加入 `scripts/build.py` 的 `PUBLIC_FILES`。构建采用明确的文件列表，避免把参考仓库或本机文件发布出去。
+
+验证：
+
+```sh
+node --check topten/app.js
+node --test topten/game.test.cjs topten/dom.test.cjs
+python3 scripts/build.py
+python3 scripts/check_site.py
+```
+
+打包脚本会重新生成 `dist/`，不要把手写文件存进该目录。完整玩法见 [脑洞量表说明](topten/README.md)。

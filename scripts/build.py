@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Package only public static assets; no third-party Python packages required."""
+from pathlib import Path
+import shutil
+import tempfile
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUT = ROOT / "dist"
+# Add new games and their assets here when expanding the collection.
+PUBLIC_FILES = (
+    "index.html", "assets/home.css",
+    "topten/index.html", "topten/style.css", "topten/questions.js",
+    "topten/game.js", "topten/dom.js", "topten/app.js",
+)
+
+
+def build():
+    if OUTPUT.is_symlink() or (OUTPUT.exists() and not OUTPUT.is_dir()):
+        raise SystemExit("dist must be a normal directory")
+    for relative in PUBLIC_FILES:
+        source = ROOT / relative
+        if not source.is_file() or source.is_symlink() or not source.resolve().is_relative_to(ROOT):
+            raise SystemExit(f"Missing or invalid public file: {relative}")
+    with tempfile.TemporaryDirectory(prefix=".site-build-", dir=ROOT) as temporary:
+        staging = Path(temporary) / "site"
+        staging.mkdir(mode=0o755)
+        staging.chmod(0o755)
+        for relative in PUBLIC_FILES:
+            target = staging / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / relative, target)
+            target.chmod(0o644)
+        marker = staging / ".nojekyll"
+        marker.touch()
+        marker.chmod(0o644)
+        for directory in staging.rglob("*"):
+            if directory.is_dir():
+                directory.chmod(0o755)
+        if OUTPUT.exists():
+            shutil.rmtree(OUTPUT)
+        staging.rename(OUTPUT)
+    print(f"Built {len(PUBLIC_FILES) + 1} public files in {OUTPUT}")
+
+
+if __name__ == "__main__":
+    build()

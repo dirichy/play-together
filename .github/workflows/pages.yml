@@ -1,0 +1,46 @@
+name: Deploy games to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js for game tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check game rules and DOM updates
+        run: |
+          node --check topten/app.js
+          node --test topten/game.test.cjs topten/dom.test.cjs
+      - name: Build and validate public site
+        run: |
+          python3 scripts/build.py
+          python3 scripts/check_site.py
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

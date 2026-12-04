@@ -1,0 +1,11 @@
+/dist/
+/.site-build-*/
+/.dev/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+/.agents/
+/.codex/
+/.aws/

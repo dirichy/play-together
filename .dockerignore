@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!deploy/
+!deploy/nginx.conf
+!scripts/
+!scripts/build.py
+!scripts/check_site.py
+!index.html
+!assets/
+!assets/home.css
+!topten/
+!topten/index.html
+!topten/style.css
+!topten/questions.js
+!topten/game.js
+!topten/dom.js
+!topten/app.js
