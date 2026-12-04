@@ -44,7 +44,7 @@
     return { ...machine, words:machine.words.map((w,i)=>i===index?word:w), seen:[...new Set([...machine.seen,word])], points:machine.points-1 };
   }
   function blankBoard() {
-    return { version:1, active:'own', guesses:{ own:['','','',''], enemy:['','','',''] }, rounds:{ own:[], enemy:[] }, scores:{ own:{ intercept:0, failure:0 }, enemy:{ intercept:0, failure:0 } }, draft:null };
+    return { version:2, active:'own', colors:{own:'#34765b',enemy:'#4e73a7'}, guesses:{ own:['','','',''], enemy:['','','',''] }, rounds:{ own:[], enemy:[] }, scores:{ own:{ intercept:0, failure:0 }, enemy:{ intercept:0, failure:0 } }, drafts:{own:null,enemy:null}, edits:{own:null,enemy:null} };
   }
   function validateRecord(input) {
     const round = Number(input.round);

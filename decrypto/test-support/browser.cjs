@@ -21,7 +21,7 @@ function parse(html) {
 Object.defineProperties(Node.prototype,{
   id:{get(){return this.getAttribute('id')||'';}},
   dataset:{get(){const ds={}; for(const [k,v] of Object.entries(this.attrs)) if(k.startsWith('data-')) ds[k.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=v; return ds;}},
-  disabled:{get(){return this.hasAttribute('disabled');}},
+  disabled:{get(){return this.hasAttribute('disabled');},set(value){if(value)this.setAttribute('disabled','');else this.removeAttribute('disabled');}},
   hidden:{get(){return this.hasAttribute('hidden');},set(value){if(value)this.setAttribute('hidden','');else this.removeAttribute('hidden');}},
   textContent:{get(){return this.nodeType===3?this.nodeValue:this.childNodes.map(c=>c.textContent).join('');},set(v){this.childNodes=[];const text=new Node('#text');text.nodeValue=v;this.appendChild(text);}},
   innerHTML:{set(v){const tree=parse(v);if(this.nodeName==='TEMPLATE')this.content=tree;else{this.childNodes=[];for(const child of [...tree.childNodes])this.appendChild(child);}}},
