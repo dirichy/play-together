@@ -104,7 +104,9 @@ location /games/ {
 
 ## 保存与更新
 
-游戏进度保存在当前浏览器的 `localStorage`，无需上传到服务器。不同域名、浏览器和设备的进度不会自动同步。更新静态文件通常不会清除当前浏览器进度。自有 Nginx 配置使用 `no-cache`，浏览器会在访问时检查文件更新；GitHub Pages 的缓存由平台控制。
+玩家名单、颜色和题库选择保存在当前浏览器的 `localStorage`，不同域名、浏览器和设备之间不会自动同步。离开游戏页面、刷新、返回主页后重新进入，都会重新开始；数字、轮次和成绩不存档。临时切换 App 或标签页时只隐藏数字。
+
+更新静态文件通常不会清除玩家设置。自有 Nginx 配置使用 `no-cache`，浏览器会在访问时检查文件更新；GitHub Pages 的缓存由平台控制。
 
 ## 目录与开发
 
@@ -127,7 +129,7 @@ deploy/                     Nginx 配置
 
 ```sh
 node --check topten/app.js
-node --test topten/game.test.cjs topten/dom.test.cjs
+node --test topten/*.test.cjs
 python3 scripts/build.py
 python3 scripts/check_site.py
 ```

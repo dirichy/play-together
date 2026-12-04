@@ -10,7 +10,7 @@ OUTPUT = ROOT / "dist"
 PUBLIC_FILES = (
     "index.html", "assets/home.css",
     "topten/index.html", "topten/style.css", "topten/questions.js",
-    "topten/game.js", "topten/dom.js", "topten/app.js",
+    "topten/game.js", "topten/dom.js", "topten/sort.js", "topten/app.js",
 )
 
 

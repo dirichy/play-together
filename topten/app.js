@@ -2,25 +2,32 @@
   'use strict';
   const $ = selector => document.querySelector(selector);
   const app = $('#app');
-  const { shuffle, deal, score } = window.TopTenGame;
+  const { shuffle, deal, score, PLAYER_COLORS, normalizeColors } = window.TopTenGame;
   const questions = window.TOP_TEN_QUESTIONS;
   const categories = [...new Set(questions.map(q => q.category))];
   const SAVE_KEY = 'topten-local-v1';
   const escape = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
   let state = { stage: 'setup', names: ['', '', '', ''], categories: ['普通'], captainPlays: true, round: 0, history: [], used: [], reader: 0, cards: [], order: [], question: null };
   let revealed = false;
-  let dragId = null;
+  let pointerSort = null;
+  let colorPlayer = null;
   let storageAvailable = true;
   try {
     const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
-    if (saved && Array.isArray(saved.names) && saved.names.length >= 3 && saved.names.length <= 10 && saved.names.every(n => typeof n === 'string') && Array.isArray(saved.categories) && saved.categories.every(c => categories.includes(c)) && ['setup', 'topic', 'deal', 'sort', 'result', 'summary'].includes(saved.stage) && Array.isArray(saved.history) && Array.isArray(saved.cards) && Array.isArray(saved.order) && Array.isArray(saved.used) && (saved.stage === 'setup' || (saved.question && Number.isSafeInteger(saved.round) && saved.round >= 1))) state = saved;
+    if (saved && Array.isArray(saved.names) && saved.names.length >= 3 && saved.names.length <= 10 && saved.names.every(n => typeof n === 'string')) {
+      state.names = saved.names.map(n => n.slice(0, 16));
+      if (Array.isArray(saved.categories)) state.categories = saved.categories.filter(c => categories.includes(c));
+      state.colors = saved.colors;
+    }
   } catch { storageAvailable = false; }
-  // Existing saved games keep their original no-captain rule until a new choice is made.
-  if (typeof state.captainPlays !== 'boolean') state.captainPlays = state.stage === 'setup';
+  state.colors = normalizeColors(state.names.length, Array.isArray(state.colors) ? state.colors : []);
   function persist() {
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch { storageAvailable = false; }
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ names: state.names, categories: state.categories, colors: state.colors })); } catch { storageAvailable = false; }
   }
   const name = id => state.names[id].trim() || `玩家 ${id + 1}`;
+  const color = id => PLAYER_COLORS.find(c => c.id === state.colors[id]);
+  const colorStyle = id => `--player-color:${color(id).color};--player-tint:${color(id).tint}`;
+  const badge = id => `<span class="player-badge" style="${colorStyle(id)}">${escape(name(id))}</span>`;
   const captain = () => (state.round - 1) % state.names.length;
   const cardNumber = id => state.cards.find(c => c.id === id).number;
   function average() {
@@ -47,6 +54,7 @@
     render(true);
   }
   function render(scroll = false) {
+    pointerSort?.cancel();
     persist();
     const template = document.createElement('template');
     template.innerHTML = `<div>${state.stage === 'setup' ? setupView() : state.stage === 'summary' ? summaryView() : gameView()}</div>`;
@@ -60,9 +68,9 @@
       <div class="card-art" aria-hidden="true"><div class="art-card one"><small>一点点脑洞</small><b>1</b><small>TOP TEN</small></div><div class="art-card five"><small>开始不对劲</small><b>5</b><small>TOP TEN</small></div><div class="art-card ten"><small>脑洞大开！</small><b>10</b><small>TOP TEN</small></div><span class="art-note">没有标准答案，只有默契。</span></div>
     </section>
     <form id="setup-form" class="setup-panel">
-      <section><div class="panel-title"><h2>谁来一起玩？</h2><div class="count-control"><button type="button" class="icon-button" data-action="remove-player" aria-label="减少玩家" ${state.names.length <= 3 ? 'disabled' : ''}>−</button><span>${state.names.length} 人</span><button type="button" class="icon-button" data-action="add-player" aria-label="增加玩家" ${state.names.length >= 10 ? 'disabled' : ''}>+</button></div></div><div class="players-grid">${state.names.map((n, i) => `<label class="player-input"><span>${String(i + 1).padStart(2, '0')}</span><input name="player-${i}" data-player="${i}" aria-label="玩家 ${i + 1} 的名字" placeholder="玩家 ${i + 1}" maxlength="16" autocomplete="off" value="${escape(n)}"></label>`).join('')}</div><p class="tiny">按顺序轮流当队长，第一位玩家先来。不填名字也能玩。</p></section>
+      <section><div class="panel-title"><h2>谁来一起玩？</h2><div class="count-control"><button type="button" class="icon-button" data-action="remove-player" aria-label="减少玩家" ${state.names.length <= 3 ? 'disabled' : ''}>−</button><span>${state.names.length} 人</span><button type="button" class="icon-button" data-action="add-player" aria-label="增加玩家" ${state.names.length >= 10 ? 'disabled' : ''}>+</button></div></div><div class="players-grid">${state.names.map((n, i) => `<div class="player-input" style="${colorStyle(i)}"><button type="button" class="player-color-button" data-color-player="${i}" aria-label="为${escape(name(i))}选择颜色，当前${color(i).name}" title="选择颜色：${color(i).name}">${i + 1}</button><input name="player-${i}" data-player="${i}" aria-label="玩家 ${i + 1} 的名字" placeholder="玩家 ${i + 1}" maxlength="16" autocomplete="off" value="${escape(n)}"></div>`).join('')}</div><p class="tiny">点名字旁的色块选择颜色。按顺序轮流当队长，不填名字也能玩。</p></section>
       <section class="setup-options"><h2>今天开什么脑洞？</h2><div class="category-list">${categories.map(c => `<button class="chip" type="button" data-category="${escape(c)}" aria-pressed="${state.categories.includes(c)}">${escape(c)}</button>`).join('')}</div><p class="tiny">已选 ${selectedCount} 道题 · 支持多选</p>${state.categories.includes('欲语还休') ? '<p class="tiny">「欲语还休」包含成人或私密话题，请确认大家都愿意参与。</p>' : '<p class="tiny">先从「普通」开始，让脑洞慢慢热起来。</p>'}<div id="setup-error" class="error" role="alert"></div></section>
-      <div class="setup-bottom"><p class="tiny">轮数不限 · 每轮换一位队长<br>${storageAvailable ? '进度自动保存在这台设备上' : '浏览器存储不可用，刷新会丢失进度'}</p><button type="submit" class="primary">人齐了，开玩！</button></div>
+      <div class="setup-bottom"><p class="tiny">轮数不限 · 每轮换一位队长<br>${storageAvailable ? '名单、颜色和题库选择会保留' : '浏览器存储不可用，设置无法保存'}</p><button type="submit" class="primary">人齐了，开玩！</button></div>
     </form>`;
   }
   function questionView() {
@@ -71,22 +79,22 @@
   }
   function gameView() {
     const step = state.stage === 'topic' || state.stage === 'deal' ? 0 : state.stage === 'sort' ? 1 : 2;
-    return `<div class="game-top"><div><div class="round-label">第 ${state.round} 轮</div><div class="tiny">已完成 ${state.history.length} 轮</div></div><div class="game-meta">本轮队长 <strong>${escape(name(captain()))}</strong><br><button class="text-button" data-action="exit">结束本场</button></div></div><nav class="stepper" aria-label="游戏进度">${['秘密领数字', '回答与排序', '揭晓脑洞'].map((s, i) => `<span class="${i === step ? 'active' : ''}" ${i === step ? 'aria-current="step"' : ''}>${i + 1} · ${s}</span>`).join('')}</nav>${questionView()}${state.stage === 'topic' ? topicView() : state.stage === 'deal' ? dealView() : state.stage === 'sort' ? sortView() : resultView()}`;
+    return `<div class="game-top"><div><div class="round-label">第 ${state.round} 轮</div><div class="tiny">已完成 ${state.history.length} 轮</div></div><div class="game-meta">本轮队长 ${badge(captain())}<br><button class="text-button" data-action="exit">结束本场</button></div></div><nav class="stepper" aria-label="游戏进度">${['秘密领数字', '回答与排序', '揭晓脑洞'].map((s, i) => `<span class="${i === step ? 'active' : ''}" ${i === step ? 'aria-current="step"' : ''}>${i + 1} · ${s}</span>`).join('')}</nav>${questionView()}${state.stage === 'topic' ? topicView() : state.stage === 'deal' ? dealView() : state.stage === 'sort' ? sortView() : resultView()}`;
   }
   function topicView() {
     const nextPlayer = (captain() + 1) % state.names.length;
-    return `<section class="play-panel"><h2>${escape(name(captain()))}，这轮你来当队长</h2><p class="muted">先把题目读给大家听。<br>想一起回答，就查看自己的数字；也可以直接传给下一人。</p><div class="actions captain-actions"><button class="primary" data-action="captain-draw">查看队长数字</button><button class="secondary" data-action="captain-pass">不抽，传给下一人</button></div><p class="tiny">下一位：${escape(name(nextPlayer))} · 查看数字前，请其他人先移开视线。</p></section>`;
+    return `<section class="play-panel"><h2>${badge(captain())}，这轮你来当队长</h2><p class="muted">先把题目读给大家听。<br>想一起回答，就查看自己的数字；也可以直接传给下一人。</p><div class="actions captain-actions"><button class="primary" data-action="captain-draw">查看队长数字</button><button class="secondary" data-action="captain-pass">不抽，传给下一人</button></div><p class="tiny">下一位：${escape(name(nextPlayer))} · 查看数字前，请其他人先移开视线。</p></section>`;
   }
   function dealView() {
     const player = state.cards[state.reader];
-    return `<section class="play-panel deal-panel"><div class="progress-text">秘密领数字 · ${state.reader + 1} / ${state.cards.length}</div><h2>${escape(name(player.id))}，${revealed ? '记住你的数字' : '请接过手机'}</h2><p class="muted">${revealed ? '根据上面的量表想一个答案，不要说出数字。' : '确认只有你能看见屏幕，再点开数字。'}</p><div class="pass-card" aria-live="polite">${revealed ? `<div class="secret-number">${player.number}</div><div class="secret-caption">${player.number <= 3 ? `更靠近「${escape(state.question.low)}」` : player.number >= 8 ? `更靠近「${escape(state.question.high)}」` : '在量表中间找找感觉'}</div>` : '<div class="pass-icon" aria-hidden="true">✳</div><strong>你的数字，只给你看</strong><div class="secret-caption">其他人先转过头去哦</div>'}</div><button class="primary full" data-action="${revealed ? 'hide-next' : 'reveal'}">${revealed ? state.reader === state.cards.length - 1 ? '记住了，隐藏并交给队长' : `记住了，隐藏并传给${escape(name(state.cards[state.reader + 1].id))}` : '查看我的秘密数字'}</button><p class="tiny">数字互不重复；不一定包含 1 或 10。</p></section>`;
+    return `<section class="play-panel deal-panel"><div class="progress-text">秘密领数字 · ${state.reader + 1} / ${state.cards.length}</div><h2>${badge(player.id)}，${revealed ? '记住你的数字' : '请接过手机'}</h2><p class="muted">${revealed ? '根据上面的量表想一个答案，不要说出数字。' : '确认只有你能看见屏幕，再点开数字。'}</p><div class="pass-card player-secret" style="${colorStyle(player.id)}" aria-live="polite">${revealed ? `<div class="secret-number">${player.number}</div><div class="secret-caption">${player.number <= 3 ? `更靠近「${escape(state.question.low)}」` : player.number >= 8 ? `更靠近「${escape(state.question.high)}」` : '在量表中间找找感觉'}</div>` : '<div class="pass-icon" aria-hidden="true">✳</div><strong>你的数字，只给你看</strong><div class="secret-caption">其他人先转过头去哦</div>'}</div><button class="primary full" data-action="${revealed ? 'hide-next' : 'reveal'}">${revealed ? state.reader === state.cards.length - 1 ? '记住了，隐藏并交给队长' : `记住了，隐藏并传给${escape(name(state.cards[state.reader + 1].id))}` : '查看我的秘密数字'}</button><p class="tiny">数字互不重复；不一定包含 1 或 10。</p></section>`;
   }
   function playerRow(id, index, result = false) {
     const correctOrder = [...state.cards].sort((a, b) => a.number - b.number);
-    return `<li class="sort-row" data-id="${id}" ${result ? '' : 'draggable="true"'}><span class="${result ? 'rank' : 'drag-handle'}" aria-hidden="true">${result ? String(index + 1).padStart(2, '0') : '⠿'}</span><span class="avatar" aria-hidden="true">${escape(Array.from(name(id))[0])}</span><span class="player-name">${escape(name(id))}</span>${result ? `<span class="result-number ${correctOrder[index].id === id ? '' : 'wrong'}" aria-label="数字 ${cardNumber(id)}">${cardNumber(id)}</span>` : `<div class="move-controls"><button data-move="${id}" data-direction="-1" aria-label="将${escape(name(id))}向前移动" ${index === 0 ? 'disabled' : ''}>↑</button><button data-move="${id}" data-direction="1" aria-label="将${escape(name(id))}向后移动" ${index === state.order.length - 1 ? 'disabled' : ''}>↓</button></div>`}</li>`;
+    return `<li class="sort-row" data-id="${id}" style="${colorStyle(id)}" ${result ? '' : 'data-sortable'}>${result ? `<span class="rank">${String(index + 1).padStart(2, '0')}</span>` : `<button type="button" class="drag-handle" data-drag-handle aria-label="拖动${escape(name(id))}调整顺序">⠿</button>`}<span class="avatar" aria-hidden="true">${escape(Array.from(name(id))[0])}</span><span class="player-name">${escape(name(id))}</span>${result ? `<span class="result-number ${correctOrder[index].id === id ? '' : 'wrong'}" aria-label="数字 ${cardNumber(id)}">${cardNumber(id)}</span>` : `<div class="move-controls"><button data-move="${id}" data-direction="-1" aria-label="将${escape(name(id))}向前移动" ${index === 0 ? 'disabled' : ''}>↑</button><button data-move="${id}" data-direction="1" aria-label="将${escape(name(id))}向后移动" ${index === state.order.length - 1 ? 'disabled' : ''}>↓</button></div>`}</li>`;
   }
   function sortView() {
-    return `<section class="sort-area"><div class="sort-title"><div><h2>从 1 的感觉，排到 10</h2><p class="tiny">${escape(name(captain()))}，先请大家依次回答，再排出你的直觉。${state.captainPlays ? '记得把自己也排进去。' : ''}</p></div></div><ul class="sort-list" aria-label="从小到大的玩家顺序">${state.order.map((id, i) => playerRow(id, i)).join('')}</ul><p class="note-line">上方更靠近 1，下方更靠近 10。<br>拖动卡片，或点击 ↑ ↓ 调整顺序。</p><button class="primary full" data-action="score">排好了，揭晓数字</button></section>`;
+    return `<section class="sort-area"><div class="sort-title"><div><h2>从 1 的感觉，排到 10</h2><p class="tiny">${escape(name(captain()))}，先请大家依次回答，再排出你的直觉。${state.captainPlays ? '记得把自己也排进去。' : ''}</p></div></div><ul class="sort-list" aria-label="从小到大的玩家顺序">${state.order.map((id, i) => playerRow(id, i)).join('')}</ul><p class="note-line">上方更靠近 1，下方更靠近 10。<br>按住左侧 ⠿ 把手拖动，或点击 ↑ ↓ 调整顺序。</p><button class="primary full" data-action="score">排好了，揭晓数字</button></section>`;
   }
   function resultView() {
     const result = state.history[state.history.length - 1];
@@ -99,6 +107,7 @@
     return `<section class="summary"><div class="eyebrow">COUNTLESS ROUNDS. COUNTLESS WILD IDEAS.</div><h1>${completed > 0 && perfect === completed ? '这默契，简直心有灵犀。' : '脑洞已碰撞，快乐不打烊。'}</h1><p class="muted">已经一起完成 ${completed} 轮，想玩多久都可以。<br>${completed ? '比成绩更有趣的，是刚刚那些意想不到的答案。' : '还没完成一轮，先一起开个脑洞吧。'}</p><div class="summary-stats"><div class="stat"><b>${average()}%</b><span>累计默契值</span></div><div class="stat"><b>${perfect} / ${completed}</b><span>排序全对的轮数</span></div></div>${state.history.map((h, i) => `<div class="history-row"><span>第 ${i + 1} 轮 · 队长 ${escape(name(i % state.names.length))}</span><strong>${h.perfect ? '完美默契' : `${h.percent}% 默契`}</strong></div>`).join('')}<div class="actions"><button class="secondary" data-action="back-setup">返回准备，重新开始</button><button class="primary" data-action="continue-game">继续本场</button></div><p class="tiny">成绩只统计已揭晓的轮次；未完成的本轮不计分。<br>本游戏使用简化合作规则；默契值按相对顺序正确的比例计算。</p></section>`;
   }
   function resetGame() {
+    pointerSort?.cancel();
     state.round = 0; state.history = []; state.cards = []; state.order = []; state.reader = 0; state.question = null; state.summaryReturnStage = null;
     revealed = false;
   }
@@ -127,45 +136,40 @@
   app.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button || button.disabled) return;
-    if (button.hasAttribute('data-category')) {
+    if (button.hasAttribute('data-color-player')) { showColors(Number(button.dataset.colorPlayer));
+    } else if (button.hasAttribute('data-category')) {
       const c = button.dataset.category;
       state.categories = state.categories.includes(c) ? state.categories.filter(x => x !== c) : [...state.categories, c];
       render();
     } else if (button.hasAttribute('data-action')) action(button.dataset.action);
     else if (button.hasAttribute('data-move')) move(Number(button.dataset.move), Number(button.dataset.direction));
   });
-  app.addEventListener('dragstart', event => {
-    const row = event.target.closest('[draggable]');
-    if (!row) return;
-    dragId = Number(row.dataset.id);
-    event.dataTransfer.setData('text/plain', String(dragId));
-    event.dataTransfer.effectAllowed = 'move';
-    row.classList.add('dragging');
-  });
-  app.addEventListener('dragover', event => {
-    const row = event.target.closest('[draggable]');
-    if (!row || dragId === null) return;
-    event.preventDefault(); event.dataTransfer.dropEffect = 'move'; row.classList.add('over');
-  });
-  app.addEventListener('dragleave', event => {
-    const row = event.target.closest('[draggable]');
-    if (row && !row.contains(event.relatedTarget)) row.classList.remove('over');
-  });
-  function clearDrag() {
-    dragId = null;
-    app.querySelectorAll('.sort-row').forEach(row => row.classList.remove('over', 'dragging'));
+  function showColors(id) {
+    colorPlayer = id;
+    $('#color-title').textContent = `给${name(id)}选个颜色`;
+    $('#color-options').innerHTML = PLAYER_COLORS.map(c => {
+      const owner = state.colors.indexOf(c.id);
+      return `<button type="button" class="color-choice" data-color="${c.id}" style="--player-color:${c.color};--player-tint:${c.tint}" aria-pressed="${state.colors[id] === c.id}"><span class="color-swatch" aria-hidden="true"></span><strong>${c.name}</strong><small>${owner === id ? '当前颜色' : owner >= 0 ? `与${escape(name(owner))}交换` : '可选择'}</small></button>`;
+    }).join('');
+    $('#color-dialog').showModal();
   }
-  app.addEventListener('dragend', clearDrag);
-  app.addEventListener('drop', event => {
-    const row = event.target.closest('[draggable]');
-    if (!row || dragId === null) return;
-    event.preventDefault();
-    const from = state.order.indexOf(dragId), to = state.order.indexOf(Number(row.dataset.id));
-    clearDrag();
-    if (from < 0 || to < 0 || from === to) return;
-    const [id] = state.order.splice(from, 1);
-    state.order.splice(to, 0, id);
+  $('#close-colors').addEventListener('click', () => $('#color-dialog').close());
+  $('#color-options').addEventListener('click', event => {
+    const button = event.target.closest('[data-color]');
+    if (!button || colorPlayer === null) return;
+    const chosen = button.dataset.color;
+    if (!PLAYER_COLORS.some(c => c.id === chosen)) return;
+    const owner = state.colors.indexOf(chosen);
+    if (owner >= 0) state.colors[owner] = state.colors[colorPlayer];
+    state.colors[colorPlayer] = chosen;
+    $('#color-dialog').close();
     render();
+  });
+  pointerSort = window.TopTenSort.attachPointerSort(app, {
+    isEnabled: () => state.stage === 'sort',
+    getOrder: () => state.order,
+    setOrder: order => { state.order = order; },
+    onEnd: () => render(),
   });
   function skipQuestion() {
     pickQuestion();
@@ -178,8 +182,8 @@
   }
   function action(type) {
     switch (type) {
-      case 'add-player': if (state.names.length < 10) state.names.push(''); render(); break;
-      case 'remove-player': if (state.names.length > 3) state.names.pop(); render(); break;
+      case 'add-player': if (state.names.length < 10) state.names.push(''); state.colors = normalizeColors(state.names.length, state.colors); render(); break;
+      case 'remove-player': if (state.names.length > 3) state.names.pop(); state.colors = normalizeColors(state.names.length, state.colors); render(); break;
       case 'skip':
         if (state.stage === 'topic') skipQuestion();
         else if (state.stage === 'deal' || state.stage === 'sort') { conceal(); $('#skip-dialog').showModal(); }
@@ -225,7 +229,10 @@
     render(true);
   });
   function conceal() { if (revealed) { revealed = false; render(); } }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) conceal(); });
-  window.addEventListener('blur', conceal);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { pointerSort.cancel(); conceal(); } });
+  window.addEventListener('blur', () => { pointerSort.cancel(); conceal(); });
+  function leaveGame() { resetGame(); state.stage = 'setup'; render(); }
+  window.addEventListener('pagehide', leaveGame);
+  window.addEventListener('pageshow', event => { if (event.persisted) leaveGame(); });
   render();
 })();

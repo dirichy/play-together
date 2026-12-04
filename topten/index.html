@@ -10,6 +10,7 @@
   <script src="questions.js" defer></script>
   <script src="game.js" defer></script>
   <script src="dom.js" defer></script>
+  <script src="sort.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -29,6 +30,11 @@
     </ol>
     <p class="muted">这是方便线下聚会的简化玩法。题库来自仓库内的 topten.csv；其中「欲语还休」可能涉及成人或私密话题，默认不选，可随时换题。</p>
     <button class="primary full" id="got-it">知道了，开玩</button>
+  </dialog>
+  <dialog id="color-dialog">
+    <div class="dialog-heading"><h2 id="color-title">选择玩家颜色</h2><button class="icon-button" id="close-colors" aria-label="关闭颜色选择">×</button></div>
+    <p class="muted">每人一个不同的颜色，领数字和排序时更好认。选择已占用的颜色，会与对方交换。</p>
+    <div id="color-options" class="color-options"></div>
   </dialog>
   <dialog id="skip-dialog">
     <h2>跳过这道题？</h2><p class="muted">本轮会换一道题，并重新领取数字。不计分，也不消耗轮数。</p>

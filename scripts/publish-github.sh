@@ -16,7 +16,7 @@ for program in gh git python3 node; do
 done
 
 node --check topten/app.js
-node --test topten/game.test.cjs topten/dom.test.cjs
+node --test topten/*.test.cjs
 python3 scripts/build.py
 python3 scripts/check_site.py
 
@@ -71,8 +71,9 @@ git add -- .gitignore .dockerignore .github/workflows/pages.yml README.md index.
     Dockerfile compose.yaml deploy/nginx.conf deploy/nginx-host.conf \
     scripts/build.py scripts/check_site.py scripts/publish-github.sh \
     topten.csv topten/index.html topten/style.css topten/questions.js \
-    topten/app.js topten/game.js topten/dom.js topten/README.md \
-    topten/game.test.cjs topten/dom.test.cjs
+    topten/app.js topten/game.js topten/dom.js topten/sort.js topten/README.md \
+    topten/game.test.cjs topten/dom.test.cjs topten/app.test.cjs \
+    topten/test-support/node.cjs topten/test-support/browser.cjs
 if ! git diff --cached --quiet; then
     git commit -m 'Publish Play Together party games'
 fi

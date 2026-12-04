@@ -3,7 +3,7 @@ WORKDIR /site
 COPY scripts/build.py scripts/check_site.py ./scripts/
 COPY index.html ./
 COPY assets/home.css ./assets/
-COPY topten/index.html topten/style.css topten/questions.js topten/game.js topten/dom.js topten/app.js ./topten/
+COPY topten/index.html topten/style.css topten/questions.js topten/game.js topten/dom.js topten/sort.js topten/app.js ./topten/
 RUN python scripts/build.py && python scripts/check_site.py
 
 FROM nginx:stable-alpine
