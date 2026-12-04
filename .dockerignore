@@ -16,3 +16,13 @@
 !topten/dom.js
 !topten/app.js
 !topten/sort.js
+
+!decrypto/
+!decrypto/index.html
+!decrypto/machine.html
+!decrypto/board.html
+!decrypto/style.css
+!decrypto/words.js
+!decrypto/core.js
+!decrypto/machine.js
+!decrypto/board.js

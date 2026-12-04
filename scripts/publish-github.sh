@@ -16,7 +16,10 @@ for program in gh git python3 node; do
 done
 
 node --check topten/app.js
-node --test topten/*.test.cjs
+node --check decrypto/core.js
+node --check decrypto/machine.js
+node --check decrypto/board.js
+node --test topten/*.test.cjs decrypto/*.test.cjs
 python3 scripts/build.py
 python3 scripts/check_site.py
 
@@ -73,7 +76,11 @@ git add -- .gitignore .dockerignore .github/workflows/pages.yml README.md index.
     topten.csv topten/index.html topten/style.css topten/questions.js \
     topten/app.js topten/game.js topten/dom.js topten/sort.js topten/README.md \
     topten/game.test.cjs topten/dom.test.cjs topten/app.test.cjs \
-    topten/test-support/node.cjs topten/test-support/browser.cjs
+    topten/test-support/node.cjs topten/test-support/browser.cjs \
+    decrypto/index.html decrypto/machine.html decrypto/board.html decrypto/style.css \
+    decrypto/words.js decrypto/core.js decrypto/machine.js decrypto/board.js \
+    decrypto/word-sources/zinklu-words.txt decrypto/word-sources/ZinkLu-LICENSE.txt \
+    decrypto/README.md decrypto/core.test.cjs decrypto/ui.test.cjs decrypto/test-support/browser.cjs
 if ! git diff --cached --quiet; then
     git commit -m 'Publish Play Together party games'
 fi

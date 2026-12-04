@@ -11,6 +11,9 @@ PUBLIC_FILES = (
     "index.html", "assets/home.css",
     "topten/index.html", "topten/style.css", "topten/questions.js",
     "topten/game.js", "topten/dom.js", "topten/sort.js", "topten/app.js",
+    "decrypto/index.html", "decrypto/machine.html", "decrypto/board.html",
+    "decrypto/style.css", "decrypto/words.js", "decrypto/core.js",
+    "decrypto/machine.js", "decrypto/board.js",
 )
 
 

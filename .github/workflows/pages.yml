@@ -30,7 +30,10 @@ jobs:
       - name: Check game rules and DOM updates
         run: |
           node --check topten/app.js
-          node --test topten/*.test.cjs
+          node --check decrypto/core.js
+          node --check decrypto/machine.js
+          node --check decrypto/board.js
+          node --test topten/*.test.cjs decrypto/*.test.cjs
       - name: Build and validate public site
         run: |
           python3 scripts/build.py

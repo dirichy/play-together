@@ -1,6 +1,9 @@
 # 一起玩 · Play Together
 
-适合朋友聚会、用一部手机轮流传阅的网页小游戏。当前收录 **脑洞量表（Top Ten）**：3～10 人，1,200 道题，支持队长参与、跳过题目、排序揭晓和不限轮次的合作计分。
+适合朋友聚会的网页小游戏与桌游道具。当前收录：
+
+- **[脑洞量表（Top Ten）](topten/README.md)**：3～10 人，一部手机传阅，1,200 道题，支持玩家颜色、触摸排序、队长参与、跳题和不限轮次的合作计分。
+- **[谍报风云（Decrypto）](decrypto/README.md)**：每队两台手机，独立的密码机与情报记录板。747 个去重中文词（采用 ZinkLu 词库）、可选换词点数、秘密密码、双方情报表、回合补录纠错及手动计分。
 
 网站为纯静态 HTML / CSS / JavaScript，无需账号、API Key、数据库或常驻应用后端。GitHub Pages 和自有服务器使用同一份部署产物。
 
@@ -14,9 +17,9 @@ python3 scripts/check_site.py
 python3 -m http.server 8000 --directory dist
 ```
 
-打开 <http://localhost:8000/>，点击「脑洞量表」。手机与电脑处于同一网络时，可通过 `http://电脑的局域网IP:8000/` 访问，需允许对应端口。停止预览按 `Ctrl+C`。
+打开 <http://localhost:8000/>，选择要使用的游戏或工具。手机与电脑处于同一网络时，可通过 `http://电脑的局域网IP:8000/` 访问，需允许对应端口。停止预览按 `Ctrl+C`。
 
-只试玩单个游戏也可以直接用浏览器打开 `topten/index.html`。
+也可以直接用浏览器打开 `topten/index.html` 或 `decrypto/index.html`。
 
 ## 部署到 GitHub Pages
 
@@ -35,7 +38,7 @@ bash scripts/publish-github.sh
 1. 将本目录的代码推送到你的 GitHub 仓库，使用 `main` 或 `master` 分支。
 2. 在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
 3. 打开 **Actions → Deploy games to GitHub Pages → Run workflow**，选择发布分支运行。如果首次推送时还没有开启 Pages，设置完成后重新运行即可。
-4. 工作流成功后，访问部署任务显示的地址。项目仓库通常为 `https://用户名.github.io/仓库名/`，脑洞量表位于该地址下的 `topten/`。
+4. 工作流成功后，访问部署任务显示的地址。项目仓库通常为 `https://用户名.github.io/仓库名/`，脑洞量表位于该地址下的 `topten/`，谍报风云位于 `decrypto/`。
 
 之后推送到 `main` 或 `master` 会自动测试、打包并发布。使用其他分支时，修改 `.github/workflows/pages.yml` 中的 `push.branches`。发布地址也可在 **Settings → Pages** 查看。
 
@@ -104,6 +107,10 @@ location /games/ {
 
 ## 保存与更新
 
+谍报风云的密码本、历史情报、猜测、分数和草稿保存在本机，重新进入可以继续使用；秘密密码始终默认隐藏。密码机和记录板独立重置，均需要确认。详见 [谍报风云说明](decrypto/README.md)。
+
+以下为脑洞量表的保存方式：
+
 玩家名单、颜色和题库选择保存在当前浏览器的 `localStorage`，不同域名、浏览器和设备之间不会自动同步。离开游戏页面、刷新、返回主页后重新进入，都会重新开始；数字、轮次和成绩不存档。临时切换 App 或标签页时只隐藏数字。
 
 更新静态文件通常不会清除玩家设置。自有 Nginx 配置使用 `no-cache`，浏览器会在访问时检查文件更新；GitHub Pages 的缓存由平台控制。
@@ -114,6 +121,7 @@ location /games/ {
 index.html                  小游戏首页
 assets/                     首页样式
 topten/                     脑洞量表与测试
+decrypto/                   谍报风云密码机、记录板与测试
 topten.csv                  原始题库（不发布）
 scripts/build.py            将允许发布的文件打包到 dist/
 scripts/check_site.py       检查发布范围与不同路径下的资源引用
@@ -129,7 +137,7 @@ deploy/                     Nginx 配置
 
 ```sh
 node --check topten/app.js
-node --test topten/*.test.cjs
+node --test topten/*.test.cjs decrypto/*.test.cjs
 python3 scripts/build.py
 python3 scripts/check_site.py
 ```
