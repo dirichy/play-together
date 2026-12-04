@@ -3,7 +3,12 @@
   const $=s=>document.querySelector(s), D=window.Decrypto, KEY='decrypto-board-v1';
   const e=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const teamName=team=>team==='own'?'己方':'敌方', other=team=>team==='own'?'enemy':'own';
-  let board=D.blankBoard(), confirmAction=null;
+  let board=D.blankBoard(), confirmAction=null, messageTimer=null;
+  function announce(message){
+    window.clearTimeout?.(messageTimer);
+    $('#board-message').textContent=message;
+    messageTimer=window.setTimeout?.(()=>{$('#board-message').textContent='';},2800);
+  }
   try {
     const saved=JSON.parse(localStorage.getItem(KEY));
     if(saved && [1,2].includes(saved.version)) {
@@ -109,7 +114,8 @@
     for(const field of ['correct','sender','interceptor'])$(`#record-${field}`).value=draft[field]||'';
     $('#record-error').textContent='';$('#edit-controls').hidden=!isEdit;
     $('#new-draft').hidden=isEdit;
-    $('#save-record').textContent=`同步到${teamName(team)}情报表`;
+    $('#save-record').textContent=`同步到${teamName(team)}表`;
+    $('#scratchpad').setAttribute('data-mode',isEdit?'edit':draft.oldRound?'pending':'new');
     $('#scratch-hint').textContent=isEdit?`正在修改第 ${draft.oldRound} 轮。新回合草稿已为你保留。`:draft.oldRound?'线索已暂存；公布密码后补上，再点同步。':'按原始顺序记下线索，公布密码后同步。';
     $('#sender-label').textContent=`传密方（${teamName(team)}）`;
     $('#interceptor-label').textContent=`截获方（${teamName(other(team))}）`;
@@ -164,7 +170,7 @@
       }
       else board.drafts[team]=record.correct?newDraft(team):{...draft,oldRound:record.round};
       tableView();fillForm();save();
-      $('#board-message').textContent=`${teamName(team)}第 ${record.round} 轮已同步${record.correct?'':'，待补正确密码'}。`;
+      announce(`${teamName(team)}第 ${record.round} 轮已同步${record.correct?'':'，待补正确密码'}。`);
     }catch(error){$('#record-error').textContent=error.message;}
   });
   $('#new-draft').addEventListener('click',()=>{
@@ -186,7 +192,7 @@
       render();save();
     });
   });
-  $('#reset-board').addEventListener('click',()=>confirm('清空整张记录板？','双方历史线索、推测、草稿和手动分数都会清空。密码机保持不变。',()=>{board=D.blankBoard();save();render();$('#board-message').textContent='记录板已清空。';}));
+  $('#reset-board').addEventListener('click',()=>{$('#help-dialog').close();confirm('清空整张记录板？','双方历史线索、推测、草稿和手动分数都会清空。密码机保持不变。',()=>{board=D.blankBoard();save();render();announce('记录板已清空。');});});
   $('#cancel-confirm').addEventListener('click',()=>{$('#confirm-dialog').close();confirmAction=null;});
   $('#accept-confirm').addEventListener('click',()=>{const callback=confirmAction;confirmAction=null;$('#confirm-dialog').close();callback?.();});
   $('#board-help').addEventListener('click',()=>$('#help-dialog').showModal());$('#close-help').addEventListener('click',()=>$('#help-dialog').close());
