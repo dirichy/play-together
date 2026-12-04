@@ -61,3 +61,23 @@ test('random sampler rejects the biased tail and can select every code index',()
   assert.equal(context.Decrypto.randomIndex(24),0);assert.equal(calls,2);
   for(let i=1;i<24;i++)assert.equal(context.Decrypto.randomIndex(24),i);
 });
+
+test('wrong code adds light clues only to guessed columns while preserving actual 123 columns',()=>{
+  const make=(sender,interceptor)=>D.validateRecord({round:1,clues:['a','b','c'],correct:'123',sender,interceptor});
+  for(const record of [make('124',''),make('','124'),make('124','124')]){
+    const [{cells}]=D.intelRows([record]);
+    assert.deepEqual(cells.map(c=>c.clue),['a','b','c','']);
+    assert.deepEqual(cells.map(c=>c.extra),[[],[],[],['c']]);
+  }
+  const [{cells}]=D.intelRows([make('213','')]);
+  assert.deepEqual(cells.map(c=>c.extra),[['b'],['a'],[],[]]);
+});
+test('interception intensity counts per-position enemy hits chronologically and recomputes after edits',()=>{
+  const record=(round,code)=>D.validateRecord({round,clues:['a','b','c'],correct:'123',interceptor:code});
+  const first=record(1,'124'),second=record(2,'123'),third=record(3,'143');
+  const rows=D.intelRows([third,first,second]);
+  assert.deepEqual(rows.map(r=>r.cells.map(c=>c.interceptHits)),[[1,1,0,0],[2,2,1,0],[3,0,2,0]]);
+  assert.deepEqual(D.intelRows([second])[0].cells.map(c=>c.interceptHits),[1,1,1,0]);
+  assert.deepEqual(D.intelRows([{...first,correct:null}])[0].cells.map(c=>c.extra),[[],[],[],[]]);
+  assert.deepEqual(D.intelRows([{...first,interceptor:null}])[0].cells.map(c=>c.interceptHits),[0,0,0,0]);
+});

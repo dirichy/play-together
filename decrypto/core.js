@@ -63,6 +63,28 @@
     if(record.correct) record.correct.forEach((digit,i)=>{cells[digit-1]=record.clues[i];});
     return cells;
   }
+  // Derive display information from the original record; never store a second table.
+  function intelRows(records) {
+    const hits=[0,0,0,0];
+    return [...records].sort((a,b)=>a.round-b.round).map(record=>{
+      const cells=columns(record).map(clue=>({clue,extra:[],interceptHits:0}));
+      if(record.correct){
+        for(const guess of [record.sender,record.interceptor]){
+          if(!guess)continue;
+          guess.forEach((digit,i)=>{
+            if(digit!==record.correct[i]){
+              const extra=cells[digit-1].extra,clue=record.clues[i];
+              if(!extra.includes(clue))extra.push(clue);
+            }
+          });
+        }
+        record.correct.forEach((digit,i)=>{
+          if(record.interceptor?.[i]===digit)cells[digit-1].interceptHits=++hits[digit-1];
+        });
+      }
+      return {record,cells};
+    });
+  }
   function upsert(records, record, oldRound = null) {
     if(records.some(r=>r.round===record.round && r.round!==oldRound)) throw new Error(`第 ${record.round} 轮已有记录，请编辑该轮或更换轮次。`);
     return [...records.filter(r=>r.round!==oldRound),record].sort((a,b)=>a.round-b.round);
@@ -70,7 +92,7 @@
   function result(correct, guess) {
     return !guess ? '未记录' : !correct ? '待核对' : correct.join('')===guess.join('') ? '正确' : '错误';
   }
-  const api={CODES,randomIndex,parseCode,formatCode,makeMachine,replaceWord,blankBoard,validateRecord,columns,upsert,result};
+  const api={CODES,randomIndex,parseCode,formatCode,makeMachine,replaceWord,blankBoard,validateRecord,columns,intelRows,upsert,result};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   else root.Decrypto=api;
 })(globalThis);

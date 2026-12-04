@@ -24,7 +24,7 @@ test('board synchronizes inline to the active team with truth-based columns and 
   const page=mount('board');assert.equal(page.$('#record-dialog'),null);assert.equal(page.$('#record-team'),null);
   record(page,{round:3});
   assert.deepEqual(page.state().rounds.own[0].correct,[3,1,4]);
-  const cells=page.$('#intel-body').querySelectorAll('td').map(td=>td.textContent);
+  const cells=page.$('#intel-body').querySelectorAll('.confirmed-clue').map(span=>span.textContent);
   assert.ok(cells.indexOf('存款')<cells.indexOf('宝藏'));assert.ok(page.$('#intel-body').textContent.includes('错误'));
   assert.equal(page.$('#record-round').value,'4');assert.equal(page.$('#clue-0').value,'');
   record(page,{team:'enemy',round:1,correct:'123',sender:'132',interceptor:''});
@@ -130,4 +130,32 @@ test('clearing one team draft preserves the other draft and does not delete a pe
   page.click('[data-team="own"]');page.click('#new-draft');page.click('#accept-confirm');
   assert.equal(page.$('#clue-0').value,'');assert.equal(page.state().rounds.own.length,1);
   page.click('[data-team="enemy"]');assert.equal(page.$('#clue-0').value,'敌方随手记');
+});
+
+test('table shows 123 truth plus a light c under 4 for guess 124, with no inline text markers',()=>{
+  const page=mount('board');record(page,{clues:['a','b','c'],correct:'123',sender:'124',interceptor:'124'});
+  const rows=page.$('#intel-body').querySelectorAll('tr'),cells=rows[1].querySelectorAll('td');
+  assert.deepEqual(cells.map(c=>c.textContent),['a','b','c','c']);
+  assert.equal(cells[2].querySelector('.confirmed-clue').textContent,'c');
+  assert.equal(cells[3].querySelector('.extra-clue').textContent,'c');
+  assert.equal(cells[3].querySelectorAll('.extra-clue').length,1);
+  assert.equal(cells[0].getAttribute('class'),'intercept-hit');
+  assert.equal(cells[2].getAttribute('class'),null);
+  assert.equal(cells[3].getAttribute('class'),null);
+  assert.equal(page.state().scores.own.intercept,0);
+});
+test('repeated hits deepen backgrounds; editing removes stale wrong guesses and deleting recalculates strength',()=>{
+  const page=mount('board');record(page,{round:1,clues:['a','b','c'],correct:'123',sender:'',interceptor:'124'});
+  record(page,{round:2,clues:['d','e','f'],correct:'123',sender:'',interceptor:'123'});
+  let rows=page.$('#intel-body').querySelectorAll('tr');
+  assert.equal(rows[1].querySelectorAll('td')[0].getAttribute('style'),'--intercept-strength:0.08');
+  assert.equal(rows[3].querySelectorAll('td')[0].getAttribute('style'),'--intercept-strength:0.14');
+  page.click('[data-edit="1"]');page.input('#record-interceptor','');page.submit();
+  rows=page.$('#intel-body').querySelectorAll('tr');
+  assert.equal(rows[1].querySelectorAll('.extra-clue').length,0);
+  assert.equal(rows[3].querySelectorAll('td')[0].getAttribute('style'),'--intercept-strength:0.08');
+  page.click('[data-edit="1"]');page.input('#record-interceptor','124');page.submit();
+  page.click('[data-edit="1"]');page.click('#delete-record');page.click('#accept-confirm');
+  rows=page.$('#intel-body').querySelectorAll('tr');
+  assert.equal(rows[1].querySelectorAll('td')[0].getAttribute('style'),'--intercept-strength:0.08');
 });
