@@ -31,7 +31,7 @@
   }
   function replaceWord(machine, index, words, pick = randomIndex) {
     if(machine.phase!=='prepare') throw new Error('密码本已锁定，不能换词。');
-    if(machine.points<=0) throw new Error('换词点数已经用完。');
+    if(!Number.isSafeInteger(machine.points)||machine.points<=Number.MIN_SAFE_INTEGER) throw new Error('换词点数无效。');
     if(!Number.isInteger(index)||index<0||index>3) throw new Error('关键词编号无效。');
     const candidates = words.filter(w=>!machine.words.includes(w.text));
     const fresh = candidates.filter(w=>!machine.seen.includes(w.text));

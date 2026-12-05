@@ -6,7 +6,7 @@
   let machine=null, visible=false,screen='team',hold=null;
   try {
     const saved=JSON.parse(localStorage.getItem(KEY));
-    if(saved && ['prepare','active'].includes(saved.phase) && Array.isArray(saved.words) && saved.words.length===4 && new Set(saved.words).size===4 && saved.words.every(w=>typeof w==='string' && w.trim().length>0 && w.length<=80) && Number.isInteger(saved.points) && saved.points>=0 && Number.isInteger(saved.initialPoints) && saved.initialPoints>=saved.points && saved.initialPoints<=99 && Array.isArray(saved.seen) && saved.seen.every(w=>typeof w==='string')) {
+    if(saved && ['prepare','active'].includes(saved.phase) && Array.isArray(saved.words) && saved.words.length===4 && new Set(saved.words).size===4 && saved.words.every(w=>typeof w==='string' && w.trim().length>0 && w.length<=80) && Number.isSafeInteger(saved.points) && Number.isInteger(saved.initialPoints) && saved.initialPoints>=0 && saved.initialPoints>=saved.points && saved.initialPoints<=99 && Array.isArray(saved.seen) && saved.seen.every(w=>typeof w==='string')) {
       machine=saved;
       machine.lastCode=saved.lastCode ? D.parseCode(saved.lastCode.join('')) : null;
     }
@@ -19,8 +19,11 @@
     $('#machine-hint').textContent=screen!=='team'?'请在手机回到本队后，再返回密码本。':machine.phase==='prepare'?'一起检查词语。开始后整局不能再换词。':'四个编号整局不变。请勿让敌方看到关键词。';
     $('#words').hidden=screen!=='team';
     $('#new-machine').disabled=screen!=='team';
-    $('#words').innerHTML=screen!=='team'?'':machine.words.map((word,i)=>`<article class="word-card"><span class="number">${i+1}</span><strong>${escapeHTML(word)}</strong>${machine.phase==='prepare'?`<button data-replace="${i}" ${machine.points?'':'disabled'} aria-label="替换 ${i+1} 号词 ${escapeHTML(word)}">换词 · 1 点</button>`:''}</article>`).join('');
+    $('#words').innerHTML=screen!=='team'?'':machine.words.map((word,i)=>`<article class="word-card"><span class="number">${i+1}</span><strong>${escapeHTML(word)}</strong>${machine.phase==='prepare'?`<button data-replace="${i}" aria-label="替换 ${i+1} 号词 ${escapeHTML(word)}">${machine.points>0?'换词 · 1 点':'透支换词 · 1 轮'}</button>`:''}</article>`).join('');
     $('#points').textContent=machine.points;
+    const debt=Math.max(0,-machine.points);
+    $('#debt-notice').hidden=!debt||screen!=='team';
+    $('#debt-notice').textContent=debt?`已欠 ${debt} 点：本局本队需额外传密 ${debt} 次，时机自行安排。请告知对方。`:'';
     $('#prepare-controls').hidden=machine.phase!=='prepare';
     $('#code-controls').hidden=machine.phase!=='active';
     renderSecret();

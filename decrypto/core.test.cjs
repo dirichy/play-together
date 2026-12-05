@@ -29,7 +29,8 @@ test('word replacement changes only its slot, excludes seen words, consumes poin
     assert.equal(machine.points,2-i);assert.ok(!seen.includes(machine.words[1]));
     assert.deepEqual(machine.words.filter((_,i)=>i!==1),before.filter((_,i)=>i!==1));
   }
-  assert.throws(()=>D.replaceWord(machine,0,words));
+  machine=D.replaceWord(machine,0,words,()=>0);assert.equal(machine.points,-1);
+  machine=D.replaceWord(machine,0,words,()=>0);assert.equal(machine.points,-2);
   assert.throws(()=>D.replaceWord({...machine,phase:'active',points:3},0,words));
   assert.equal(D.makeMachine(words,0,()=>0).points,0);
   for(const points of [-1,1.5,100])assert.throws(()=>D.makeMachine(words,points));

@@ -198,3 +198,20 @@ test('keyboard hold reveals once, repeated keys and synthesized clicks do not re
   press(page,'draw',{isPrimary:false});assert.equal(page.$('.secret-code'),null);
   page.click('[data-code="check"]');assert.ok(page.$('.secret-code'));release(page);assert.ok(page.$('.secret-code'));
 });
+
+test('replacement can overdraw; debt survives reload and start, hides for opponents and resets only on confirmed restart',()=>{
+  let page=newMachine(1);page.click('[data-replace="0"]');assert.equal(page.state().points,0);
+  assert.equal(page.$('[data-replace="0"]').disabled,false);assert.ok(page.$('[data-replace="0"]').textContent.includes('透支'));
+  const others=page.state().words.slice(1);
+  page.click('[data-replace="0"]');page.click('[data-replace="0"]');
+  assert.equal(page.state().points,-2);assert.deepEqual(page.state().words.slice(1),others);
+  assert.equal(page.$('#debt-notice').hidden,false);assert.ok(page.$('#debt-notice').textContent.includes('本局本队需额外传密 2 次，时机自行安排'));
+  const words=page.state().words;page=mount('machine',page.storage);
+  assert.equal(page.state().points,-2);assert.deepEqual(page.state().words,words);assert.equal(page.$('#points').textContent,'-2');
+  page.click('#start-game');assert.equal(page.$('[data-replace="0"]'),null);assert.equal(page.$('#debt-notice').hidden,false);
+  press(page,'draw');release(page);page.click('[data-code="check"]');assert.equal(page.$('#debt-notice').hidden,true);
+  page.click('[data-code="finish-check"]');assert.equal(page.$('#debt-notice').hidden,false);
+  page.click('#new-machine');page.click('#cancel-new');assert.equal(page.state().points,-2);
+  page.click('#new-machine');page.submit();assert.equal(page.state().points,1);assert.equal(page.$('#debt-notice').hidden,true);
+  page=newMachine(0);page.click('[data-replace="1"]');assert.equal(page.state().points,-1);
+});

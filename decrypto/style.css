@@ -88,3 +88,5 @@
 
 /* Reserve the same space while concealed so the held button cannot move away. */
 @media(max-width:680px){.machine .secret-box{height:142px}.machine .secret-code{line-height:1.2}}
+
+.debt-notice{font-size:13px;line-height:1.6;padding:9px 12px;margin:10px 0;border:1px solid #d8b97b;border-radius:7px;background:#fff3dc;color:#74501d}@media(max-width:680px){.debt-notice{font-size:12px;line-height:1.5;padding:7px 9px;margin:8px 0}}
