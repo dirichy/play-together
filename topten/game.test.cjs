@@ -1,6 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { deal, score } = require('./game.js');
+const game=require('./game.js');
+const { deal, score } = game;
 
 test('all supported player counts and captains get unique, valid numbers without captain', () => {
   for (let count = 3; count <= 10; count++) for (let captain = 0; captain < count; captain++) {
@@ -66,4 +67,22 @@ test('player colors migrate old settings and preserve valid unique choices', () 
   const choices = PLAYER_COLORS.map(c => c.id).reverse();
   assert.deepEqual(normalizeColors(10, choices), choices);
   assert.deepEqual(normalizeColors(3, choices), choices.slice(0,3));
+});
+
+test('personal devices generate stable questions and a number for every seat independent of captain participation',()=>{
+  const questions=require('../data/questions/scale/general.js');
+  for(let playerCount=3;playerCount<=10;playerCount++){
+    const config={date:'2026-12-05',offset:0,playerCount,categories:['普通']};
+    const a=game.personalRound(questions,config),b=game.personalRound(questions,config);
+    assert.deepEqual(a,b);assert.equal(a.cards.length,playerCount);assert.equal(new Set(a.cards.map(c=>c.number)).size,playerCount);
+    assert.ok(a.cards.every(c=>c.number>=1&&c.number<=10));
+    const skipped=game.personalRound(questions,{...config,offset:playerCount});
+    assert.notEqual(skipped.question.id,a.question.id);assert.notEqual(skipped.signature,a.signature);
+    assert.equal(config.offset%playerCount,playerCount%playerCount);
+  }
+});
+test('shared personal settings validate names, date and categories before replacing settings',()=>{
+  const config={date:'2026-12-05',offset:3,names:['甲','乙','丙'],categories:['普通']};
+  const imported=game.personalConfig(JSON.stringify(config),['普通']);assert.equal(imported.colors.length,3);
+  for(const patch of [{names:['甲','甲','丙']},{date:'2026-02-29'},{offset:-1},{categories:['missing']},{names:['甲']}])assert.throws(()=>game.personalConfig({...config,...patch},['普通']));
 });

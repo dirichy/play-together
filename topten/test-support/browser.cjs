@@ -54,8 +54,9 @@ function mount(storage=new Map()) {
   win.requestAnimationFrame=callback=>{frames.set(++nextFrame,callback);return nextFrame;};
   win.cancelAnimationFrame=id=>frames.delete(id);
   win.scrollBy=(x,y)=>{win.scrollY=Math.max(0,win.scrollY+y);};
-  const context=vm.createContext({window:win,document:doc,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},console});
-  for(const file of ['questions.js','game.js','dom.js','sort.js','app.js']){
+  const context=vm.createContext({window:win,document:doc,TextEncoder,TextDecoder,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},console});
+  for(const file of ['../lib/sha256.js','../lib/random.js','../data/catalog.js','../data/questions/scale/general.js','../data/questions/scale/acting.js','../data/questions/scale/adult.js','../data/questions/scale/improv.js','game.js','dom.js','sort.js','app.js']){
+    win.PartyData=context.PartyData;win.PartyRandom=context.PartyRandom;
     if(file==='app.js'){win.TopTenGame=context.TopTenGame;win.TopTenDOM=context.TopTenDOM;win.TopTenSort=context.TopTenSort;}
     let source=fs.readFileSync(base+file,'utf8');
     if(file==='app.js')source=source.replace(/\}\)\(\);\s*$/, 'window.__testState = () => state; })();');

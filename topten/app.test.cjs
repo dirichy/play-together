@@ -198,3 +198,42 @@ test('drag sorting scrolls the player list near its own edge and stops on cancel
   const stopped=list.scrollTop;page.frame();assert.equal(list.scrollTop,stopped);
   assert.deepEqual(page.state().order,original);assert.equal(page.$('.sort-ghost'),null);
 });
+
+function personalPage(self=0){
+  const page=mount();page.click('[data-mode="personal"]');
+  page.$('#session-date').value='2026-12-05';page.$('#session-date').fire('input');
+  page.$('#session-offset').value='0';page.$('#session-offset').fire('input');
+  page.$('#setup-self').value=String(self);page.$('#setup-self').fire('change');page.submit();return page;
+}
+test('personal phones see the same question/cards while only revealing their own number and never auto passing',()=>{
+  const a=personalPage(0),b=personalPage(1);
+  assert.deepEqual(a.state().cards,b.state().cards);assert.deepEqual(a.state().question,b.state().question);assert.equal(a.state().signature,b.state().signature);
+  const card=b.$('.player-secret'),button=b.$('[data-action="reveal"]');
+  press(b);assert.equal(b.$('.secret-number').textContent,String(b.state().cards.find(c=>c.id===1).number));
+  assert.equal(b.root.querySelectorAll('.secret-number').length,1);assert.equal(b.$('.player-secret'),card);assert.equal(b.$('[data-action="reveal"]'),button);
+  release(b);assert.equal(b.$('.secret-number'),null);assert.equal(b.state().stage,'topic');assert.equal(b.state().self,1);assert.equal(b.state().offset,0);
+  press(a);release(a);assert.deepEqual(a.state().cards,b.state().cards);
+  a.click('[data-action="personal-sort"]');assert.equal(a.state().stage,'sort');assert.equal(a.state().order.length,4);
+  assert.equal(b.$('[data-action="personal-sort"]'),null);
+});
+test('one game is one deal; skipping adds player count and retains captain, next game adds one',()=>{
+  const a=personalPage(0),b=personalPage(1),firstQuestion=a.state().question.id;
+  a.click('[data-action="skip"]');assert.equal(a.state().offset,4);assert.notEqual(a.state().question.id,firstQuestion);
+  assert.ok(a.$('[data-action="personal-sort"]'));assert.equal(a.$('#personal-round'),null);
+  b.$('#personal-offset').value='4';b.$('#personal-round-form').fire('submit');
+  assert.deepEqual(a.state().cards,b.state().cards);assert.equal(a.state().signature,b.state().signature);
+  const cards=a.state().cards;a.click('[data-action="personal-sort"]');assert.equal(a.state().order.length,3);assert.deepEqual(a.state().cards,cards);
+  a.click('[data-action="personal-toggle-captain"]');assert.equal(a.state().order.length,4);assert.deepEqual(a.state().cards,cards);
+  a.click('[data-action="score"]');a.click('[data-action="next-round"]');b.click('[data-action="next-round"]');
+  assert.equal(a.state().offset,5);assert.equal(b.state().offset,5);assert.deepEqual(a.state().cards,b.state().cards);
+  assert.equal(a.$('[data-action="personal-sort"]'),null);assert.ok(b.$('[data-action="personal-sort"]'));
+});
+test('settings import aligns names, colors and date session; invalid import or game id preserves current state',()=>{
+  const a=mount();a.click('[data-mode="personal"]');a.$('[data-player="0"]').value='甲';a.$('[data-player="0"]').fire('input');
+  a.$('#session-offset').value='8';a.$('#session-offset').fire('input');a.click('[data-mode="personal"]');
+  const b=mount();b.click('[data-mode="personal"]');b.$('#join-settings').value=a.$('#share-settings').value;b.click('[data-action="load-settings"]');
+  assert.deepEqual(b.state().names,a.state().names.map((name,i)=>name||`玩家 ${i+1}`));assert.equal(b.state().offset,8);
+  const before=b.state();b.$('#join-settings').value='{broken';b.click('[data-action="load-settings"]');assert.deepEqual(b.state().names,before.names);assert.equal(b.state().offset,8);
+  b.submit();const active=b.state();b.$('#personal-offset').value='-1';b.$('#personal-round-form').fire('submit');assert.equal(b.state().offset,active.offset);assert.ok(b.$('#round-error').textContent);
+  b.win.fire('pagehide');assert.equal(b.state().stage,'setup');b.submit();assert.equal(b.state().offset,8);assert.deepEqual(b.state().cards,active.cards);
+});

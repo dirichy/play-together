@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const $ = s=>document.querySelector(s), D=window.Decrypto, words=window.DECRYPTO_WORDS;
+  const $ = s=>document.querySelector(s), D=window.Decrypto, words=window.PartyData.select(['words/common-zh']).map(text=>({text,group:'zinklu'}));
   const KEY='decrypto-machine-v1';
   const escapeHTML=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   let machine=null, visible=false,screen='team',hold=null;

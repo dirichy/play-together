@@ -29,11 +29,15 @@ jobs:
           node-version: '22'
       - name: Check game rules and DOM updates
         run: |
+          node --check lib/sha256.js
+          node --check lib/random.js
+          node --check codenames/core.js
+          node --check codenames/app.js
           node --check topten/app.js
           node --check decrypto/core.js
           node --check decrypto/machine.js
           node --check decrypto/board.js
-          node --test topten/*.test.cjs decrypto/*.test.cjs
+          node --test lib/*.test.cjs data/*.test.cjs topten/*.test.cjs decrypto/*.test.cjs codenames/*.test.cjs
       - name: Build and validate public site
         run: |
           python3 scripts/build.py

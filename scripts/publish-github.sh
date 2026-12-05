@@ -19,7 +19,7 @@ node --check topten/app.js
 node --check decrypto/core.js
 node --check decrypto/machine.js
 node --check decrypto/board.js
-node --test topten/*.test.cjs decrypto/*.test.cjs
+node --test lib/*.test.cjs data/*.test.cjs topten/*.test.cjs decrypto/*.test.cjs codenames/*.test.cjs
 python3 scripts/build.py
 python3 scripts/check_site.py
 
@@ -70,16 +70,20 @@ if [[ -z "$origin_url" ]]; then
 fi
 
 # Explicit project paths keep local references, credentials and build output out of Git.
+git add -u -- topten decrypto
+# Stage the legacy source deletion only while it is still tracked (migration).
+if git ls-files --error-unmatch topten.csv >/dev/null 2>&1; then
+    git add -u -- topten.csv
+fi
 git add -- .gitignore .dockerignore .github/workflows/pages.yml README.md index.html assets/home.css \
     Dockerfile compose.yaml deploy/nginx.conf deploy/nginx-host.conf \
     scripts/build.py scripts/check_site.py scripts/publish-github.sh \
-    topten.csv topten/index.html topten/style.css topten/questions.js \
+    lib codenames data topten/index.html topten/style.css \
     topten/app.js topten/game.js topten/dom.js topten/sort.js topten/README.md \
     topten/game.test.cjs topten/dom.test.cjs topten/app.test.cjs \
     topten/test-support/node.cjs topten/test-support/browser.cjs \
     decrypto/index.html decrypto/machine.html decrypto/board.html decrypto/style.css \
-    decrypto/words.js decrypto/core.js decrypto/machine.js decrypto/board.js \
-    decrypto/word-sources/zinklu-words.txt decrypto/word-sources/ZinkLu-LICENSE.txt \
+    decrypto/core.js decrypto/machine.js decrypto/board.js \
     decrypto/README.md decrypto/core.test.cjs decrypto/ui.test.cjs decrypto/test-support/browser.cjs
 if ! git diff --cached --quiet; then
     git commit -m 'Publish Play Together party games'

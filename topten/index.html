@@ -4,10 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3ed">
-  <meta name="description" content="脑洞量表：一部手机，几个朋友，用离谱答案寻找彼此的默契。">
+  <meta name="description" content="脑洞量表：手机传阅或各看各的数字，用离谱答案寻找彼此的默契。">
   <title>脑洞量表 · TOP TEN</title>
   <link rel="stylesheet" href="style.css">
-  <script src="questions.js" defer></script>
+  <script src="../lib/sha256.js" defer></script><script src="../lib/random.js" defer></script><script src="../data/catalog.js" defer></script>
+  <script src="../data/questions/scale/general.js" defer></script>
+  <script src="../data/questions/scale/acting.js" defer></script>
+  <script src="../data/questions/scale/adult.js" defer></script>
+  <script src="../data/questions/scale/improv.js" defer></script>
   <script src="game.js" defer></script>
   <script src="dom.js" defer></script>
   <script src="sort.js" defer></script>
@@ -19,16 +23,16 @@
     <div class="header-actions"><a class="text-button" href="../index.html">游戏大厅</a><button class="text-button" id="rules-button">怎么玩 <span aria-hidden="true">?</span></button></div>
   </header>
   <main id="app"></main>
-  <footer>把脑洞交给朋友，把顺序交给直觉。<span>线下聚会 · 单机传阅</span></footer>
+  <footer>把脑洞交给朋友，把顺序交给直觉。<span>线下聚会 · 手机传阅 / 每人一台</span></footer>
   <dialog id="rules-dialog">
     <div class="dialog-heading"><h2>先花一分钟，认识这个游戏</h2><button class="icon-button" id="close-rules" aria-label="关闭规则">×</button></div>
     <ol class="rules-list">
-      <li><strong>一人当队长，轮流抽数字。</strong>每轮队长轮换，参与答题的玩家秘密领取一个不重复的 1～10 数字。每道题展示后，队长可按住查看自己的数字参与答题（松手隐藏并切到下一人），或选择不抽，传给下一人。</li>
+      <li><strong>一人当队长，轮流抽数字。</strong>每轮队长轮换，参与答题的玩家秘密领取一个不重复的 1～10 数字。传阅模式松手自动交接；每人一台模式使用相同日期、局号、名单和题库，各自选择自己的玩家，按住只看自己的数字，松手隐藏。队长看不看都不影响其他人的号。</li>
       <li><strong>按数字的程度，给出你的答案。</strong>看题目两端的描述，1 靠近左端，10 靠近右端。说、演、模仿都可以，但不能透露数字。</li>
-      <li><strong>队长听完，把大家从小到大排列。</strong>队长参与答题时，也要把自己排进去。可以讨论答案，但不要暗示数字。完成后揭晓。</li>
-      <li><strong>想玩几轮，就玩几轮。</strong>本网页按所有玩家两两之间的相对顺序计算默契值；整轮完全正确记一次满分轮。全程合作，不计个人输赢。</li>
+      <li><strong>队长听完，把大家从小到大排列。</strong>多手机模式由队长在自己的手机上排序；是否把队长排进去由队长选择。可以讨论答案，但不要暗示数字。完成后揭晓。</li>
+      <li><strong>想玩几局，就玩几局。</strong>本网页按所有玩家两两之间的相对顺序计算默契值；整轮完全正确记一次满分轮。多手机模式一局一轮：下一局局号加 1，跳题加人数以保持队长不变；各设备需要自行跟上局号。全程合作，不计个人输赢。</li>
     </ol>
-    <p class="muted">这是方便线下聚会的简化玩法。题库来自仓库内的 topten.csv；其中「欲语还休」可能涉及成人或私密话题，默认不选，可随时换题。</p>
+    <p class="muted">这是方便线下聚会的简化玩法。题库来自共享数据目录 data/sources/scale-prompts/original.csv；其中「欲语还休」可能涉及成人或私密话题，默认不选，可随时换题。</p>
     <button class="primary full" id="got-it">知道了，开玩</button>
   </dialog>
   <dialog id="color-dialog">

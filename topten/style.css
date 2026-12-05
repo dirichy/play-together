@@ -122,3 +122,20 @@
   dialog{max-height:calc(100dvh - 24px);overflow:auto;padding:20px}.rules-list{font-size:13px;line-height:1.7}
   .color-options{gap:7px}.color-choice{padding:8px;column-gap:7px}.color-choice[aria-pressed=true]{padding:7px}
 }
+
+.device-settings{grid-column:1/-1}.mode-switch{display:flex;gap:7px}.mode-switch button{flex:1;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-size:13px;min-height:38px;padding:7px}
+.mode-switch button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.personal-setup{display:grid;grid-template-columns:1.3fr .6fr 1fr;gap:8px;margin-top:10px}.personal-setup label,.personal-round-form label{font-size:11px;color:var(--muted);min-width:0;text-align:left}
+.personal-setup input,.personal-setup select,.personal-round-form input,.personal-round-form select{display:block;width:100%;min-width:0;min-height:36px;border:1px solid var(--line);border-radius:6px;background:var(--white);color:var(--ink);font-size:16px;padding:5px 4px}
+.personal-sharing{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:10px}.personal-sharing h2{font-size:16px}.personal-sharing p{margin:7px 0}.personal-sharing input{display:block;width:100%;min-height:40px;padding:7px 9px;font-size:14px;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:6px}.personal-sharing label{display:block;font-size:12px;color:var(--muted);margin:10px 0 6px}.personal-sharing .secondary{min-height:38px;padding:7px 12px;font-size:12px}
+.personal-round-form{display:grid;grid-template-columns:.7fr 1.4fr auto;align-items:end;gap:6px}.personal-round-form button{min-height:36px;padding:5px 9px;font-size:12px}
+.personal-panel .personal-note{font-size:11px;line-height:1.5;text-align:left;color:var(--muted);margin:8px 0}.personal-panel .error:empty{display:none}.personal-panel .progress-text{overflow-wrap:anywhere}
+@media(max-width:700px){
+  .personal-panel{grid-template-rows:30px 52px 120px 44px auto;gap:5px 8px}
+  .personal-panel .personal-round-form{grid-row:2;grid-column:1/-1;margin:0}
+  .personal-panel .personal-note{grid-row:5;grid-column:1/-1;margin:2px 0;font-size:10px;line-height:1.4}
+  .personal-panel #round-error{grid-row:6;grid-column:1/-1;margin:0;font-size:12px}
+  .personal-panel .progress-text{font-size:10px;line-height:13px;max-height:30px;overflow:hidden}
+  .personal-setup{gap:6px}.personal-setup input,.personal-setup select{font-size:14px}.device-settings>.tiny{font-size:10px;line-height:1.4;margin:6px 0}
+  .personal-sharing{padding:10px;margin:4px 0}.personal-sharing .tiny{font-size:11px;line-height:1.5}
+}

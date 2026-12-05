@@ -52,9 +52,9 @@ function mount(tool, storage=new Map(), failStorage=false) {
     getItem:k=>{if(failStorage)throw new Error('storage blocked');return storage.get(k)||null;},
     setItem:(k,v)=>{if(failStorage)throw new Error('storage blocked');storage.set(k,v);},
   },console});
-  const files=tool==='machine'?['words.js','core.js','machine.js']:['core.js','board.js'];
+  const files=tool==='machine'?['../lib/sha256.js','../lib/random.js','../data/catalog.js','../data/words/common-zh.js','core.js','machine.js']:['../lib/sha256.js','../lib/random.js','core.js','board.js'];
   for(const file of files){
-    win.DECRYPTO_WORDS=context.DECRYPTO_WORDS;win.Decrypto=context.Decrypto;
+    win.PartyData=context.PartyData;win.PartyRandom=context.PartyRandom;win.Decrypto=context.Decrypto;
     vm.runInContext(fs.readFileSync(base+file,'utf8'),context,{filename:file});
   }
   const $=s=>doc.querySelector(s), click=s=>{const el=$(s);assert.ok(el,`Missing ${s}`);if(!el.disabled)el.fire('click');};

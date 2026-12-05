@@ -122,7 +122,10 @@ index.html                  小游戏首页
 assets/                     首页样式
 topten/                     脑洞量表与测试
 decrypto/                   谍报风云密码机、记录板与测试
-topten.csv                  原始题库（不发布）
+codenames/                  行动代号词阵、身份图与测试
+lib/                        通用随机、洗牌、日期局号与状态取值
+data/                       按内容类型整理的共享题库、词库与目录
+data/sources/               原始来源与许可（不发布）
 scripts/build.py            将允许发布的文件打包到 dist/
 scripts/check_site.py       检查发布范围与不同路径下的资源引用
 .github/workflows/pages.yml GitHub Pages 自动发布
@@ -131,13 +134,17 @@ deploy/                     Nginx 配置
 .dev/                       开发参考（不提交、不发布）
 ```
 
+通用基础能力见 [共享库](lib/README.md)，随机算法、日期局号和基于状态的单次取值由游戏共同使用。
+
+题库与词库独立于游戏，类型、格式、来源与复用方式见 [共享数据目录](data/README.md)。游戏按类型选用数据，不复制题库。
+
 新增游戏时，在首页增加入口，并将游戏资源加入 `scripts/build.py` 的 `PUBLIC_FILES`。构建采用明确的文件列表，避免把参考仓库或本机文件发布出去。
 
 验证：
 
 ```sh
 node --check topten/app.js
-node --test topten/*.test.cjs decrypto/*.test.cjs
+node --test lib/*.test.cjs data/*.test.cjs topten/*.test.cjs decrypto/*.test.cjs codenames/*.test.cjs
 python3 scripts/build.py
 python3 scripts/check_site.py
 ```

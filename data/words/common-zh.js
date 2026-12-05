@@ -27,9 +27,10 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-(function (root) {
+/* Shared data pack; load catalog.js first in a browser. */
+(function(root){
   'use strict';
-  const words = [
+  const items = [
   "王牌",
   "非洲",
   "代理商",
@@ -777,7 +778,7 @@
   "算账",
   "包袱",
   "水货"
-].map(text => ({ text, group: 'zinklu' }));
-  if (typeof module !== 'undefined' && module.exports) module.exports = words;
-  else root.DECRYPTO_WORDS = words;
+];
+  if(typeof module !== 'undefined' && module.exports) module.exports = items;
+  else root.PartyData.register("words/common-zh",items);
 })(globalThis);

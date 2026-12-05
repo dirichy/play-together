@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const D=require('./core.js'),words=require('./words.js');
+const D=require('./core.js'),words=require('../data/words/common-zh.js').map(text=>({text,group:'zinklu'}));
 test('all 24 permutations exist exactly once and parse as three unique digits',()=>{
   assert.equal(D.CODES.length,24);assert.equal(new Set(D.CODES.map(c=>c.join(''))).size,24);
   D.CODES.forEach(code=>assert.deepEqual(D.parseCode(code.join('-')),code));
@@ -9,13 +9,13 @@ test('all 24 permutations exist exactly once and parse as three unique digits',(
 });
 test('ZinkLu vocabulary matches the pinned upstream list after Chinese-only deduplication',()=>{
   const fs=require('node:fs'),path=require('node:path');
-  const source=fs.readFileSync(path.join(__dirname,'word-sources/zinklu-words.txt'),'utf8');
+  const source=fs.readFileSync(path.join(__dirname,'../data/sources/zinklu/words.txt'),'utf8');
   const expected=[...new Set(source.split(/\r?\n/).filter(s=>s.trim()).map(s=>s.replace(/\[[^\]]*\]\s*$/,'').trim()))];
   assert.equal(expected.length,747);assert.deepEqual(words.map(w=>w.text),expected);
   assert.equal(new Set(words.map(w=>w.text)).size,words.length);
   assert.ok(words.every(w=>!/[\[\]]/.test(w.text)));
-  const license=fs.readFileSync(path.join(__dirname,'word-sources/ZinkLu-LICENSE.txt'),'utf8');
-  const js=fs.readFileSync(path.join(__dirname,'words.js'),'utf8');
+  const license=fs.readFileSync(path.join(__dirname,'../data/sources/zinklu/LICENSE.txt'),'utf8');
+  const js=fs.readFileSync(path.join(__dirname,'../data/words/common-zh.js'),'utf8');
   assert.ok(license.includes('Copyright (c) 2023 Lu'));
   assert.ok(js.includes(license.trim().split('\n').map(line=>' * '+line).join('\n')));
   const machine=D.makeMachine(words,3,()=>0);assert.equal(new Set(machine.words).size,4);
@@ -58,6 +58,8 @@ test('random sampler rejects the biased tail and can select every code index',()
   const vm=require('node:vm'),fs=require('node:fs');
   const values=[0xffffffff,...Array.from({length:24},(_,i)=>i)];let calls=0;
   const context=vm.createContext({crypto:{getRandomValues:array=>{array[0]=values[calls++];return array;}}});
+  vm.runInContext(fs.readFileSync(require.resolve('../lib/sha256.js'),'utf8'),context);
+  vm.runInContext(fs.readFileSync(require.resolve('../lib/random.js'),'utf8'),context);
   vm.runInContext(fs.readFileSync(require.resolve('./core.js'),'utf8'),context);
   assert.equal(context.Decrypto.randomIndex(24),0);assert.equal(calls,2);
   for(let i=1;i<24;i++)assert.equal(context.Decrypto.randomIndex(24),i);

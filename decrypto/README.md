@@ -48,9 +48,11 @@
 
 记录、推测、草稿和分数保存到当前浏览器，重新进入继续使用。清空记录板需要确认，不会影响密码机。这与 Top Ten 离开页面即重置本场的行为不同。
 
+词语从 [共享数据目录](../data/README.md) 的 `words/common-zh` 类型读取，可供其他游戏复用。
+
 ## 词库来源与许可
 
-原始词表保存在 `word-sources/zinklu-words.txt`，上游 MIT 许可保存在 `word-sources/ZinkLu-LICENSE.txt`。发布的 `words.js` 也包含完整许可和版权声明，因此静态部署产物同样保留来源。词库是社区项目整理版本，不代表官方中文词库。
+原始词表保存在 `../data/sources/zinklu/words.txt`，上游 MIT 许可保存在 `../data/sources/zinklu/LICENSE.txt`。共享的 `../data/words/common-zh.js` 也包含完整许可和版权声明，因此静态部署产物同样保留来源。词库是社区项目整理版本，不代表官方中文词库。
 
 更新词库不会替换已有密码本；旧词即使不在新词库中，也继续显示。换词和确认重新开始时才从当前词库抽取。
 

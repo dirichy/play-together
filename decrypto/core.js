@@ -1,12 +1,7 @@
 (function (root) {
   'use strict';
-  // Rejection sampling keeps all 24 codes equally likely without modulo bias.
-  function randomIndex(count) {
-    const limit = Math.floor(0x100000000 / count) * count;
-    const value = new Uint32Array(1);
-    do { root.crypto.getRandomValues(value); } while (value[0] >= limit);
-    return value[0] % count;
-  }
+  const R=typeof module!=='undefined'&&module.exports?require('../lib/random.js'):root.PartyRandom;
+  const randomIndex=R.secureInt;
   const CODES = [];
   for (let a=1;a<=4;a++) for(let b=1;b<=4;b++) for(let c=1;c<=4;c++) if(a!==b&&a!==c&&b!==c) CODES.push([a,b,c]);
   function parseCode(value, optional = false) {

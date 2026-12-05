@@ -116,7 +116,7 @@ test('opponent check hides keywords, gives a hand-back reminder and returns dire
 test('vocabulary replacement preserves existing books and draws from ZinkLu only when changing a word or restarting',()=>{
   const old={phase:'prepare',words:['旧词甲','旧词乙','旧词丙','旧词丁'],seen:['旧词甲','旧词乙','旧词丙','旧词丁'],points:3,initialPoints:3,lastCode:null};
   const storage=new Map([['decrypto-machine-v1',JSON.stringify(old)]]);
-  const page=mount('machine',storage),vocabulary=new Set(require('./words.js').map(w=>w.text));
+  const page=mount('machine',storage),vocabulary=new Set(require('../data/words/common-zh.js'));
   assert.deepEqual(page.$('#words').querySelectorAll('strong').map(n=>n.textContent),old.words);
   page.click('[data-replace="0"]');assert.ok(vocabulary.has(page.state().words[0]));assert.deepEqual(page.state().words.slice(1),old.words.slice(1));
   page.click('#start-game');press(page,'draw');

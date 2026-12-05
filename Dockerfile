@@ -2,9 +2,14 @@ FROM python:3.13-alpine AS build
 WORKDIR /site
 COPY scripts/build.py scripts/check_site.py ./scripts/
 COPY index.html ./
+COPY lib/random.js lib/sha256.js ./lib/
 COPY assets/home.css ./assets/
-COPY topten/index.html topten/style.css topten/questions.js topten/game.js topten/dom.js topten/sort.js topten/app.js ./topten/
-COPY decrypto/index.html decrypto/machine.html decrypto/board.html decrypto/style.css decrypto/words.js decrypto/core.js decrypto/machine.js decrypto/board.js ./decrypto/
+COPY topten/index.html topten/style.css topten/game.js topten/dom.js topten/sort.js topten/app.js ./topten/
+COPY decrypto/index.html decrypto/machine.html decrypto/board.html decrypto/style.css decrypto/core.js decrypto/machine.js decrypto/board.js ./decrypto/
+COPY codenames/index.html codenames/style.css codenames/core.js codenames/app.js ./codenames/
+COPY data/catalog.js ./data/
+COPY data/questions/scale/*.js ./data/questions/scale/
+COPY data/words/*.js ./data/words/
 RUN python scripts/build.py && python scripts/check_site.py
 
 FROM nginx:stable-alpine
