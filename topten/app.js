@@ -45,7 +45,7 @@
     state.question = next;
   }
   function newRound() {
-    hold = null;
+    clearHold();
     state.round++;
     state.stage = 'topic';
     state.reader = 0;
@@ -58,8 +58,9 @@
   function render(scroll = false) {
     pointerSort?.cancel();
     persist();
+    document.body.setAttribute('data-stage', state.stage);
     const template = document.createElement('template');
-    template.innerHTML = `<div>${state.stage === 'setup' ? setupView() : state.stage === 'summary' ? summaryView() : gameView()}</div>`;
+    template.innerHTML = `<div class="game-layout">${state.stage === 'setup' ? setupView() : state.stage === 'summary' ? summaryView() : gameView()}</div>`;
     window.TopTenDOM.patchChildren(app, template.content);
     if (scroll) window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -90,7 +91,7 @@
     const secondary = topic ? '<button class="secondary full" data-action="captain-pass">不抽，传给下一人</button>'
       : isCaptain ? '<button class="secondary full" data-action="hide-next">传给下一人</button>'
       : `<button class="secondary full" data-action="previous-reader" ${state.reader === 0 ? 'disabled' : ''}>${state.reader === 0 ? '已是第一位' : `返回上一人 · ${escape(name(state.cards[state.reader - 1].id))}`}</button>`;
-    return `<section class="play-panel deal-panel"><div class="progress-text">${topic ? '队长先读题，再决定是否参与答题' : `秘密领数字 · ${state.reader + 1} / ${state.cards.length}`}</div><h2>${badge(player.id)}，${topic ? '这轮你来当队长' : '请接过手机'}</h2><p class="muted">按住查看，松手隐藏并自动切到下一人。<br>${topic ? '不想抽数字，也可以直接传给下一人。' : '没看清？请下一位先点「返回上一人」。'}</p><div class="pass-card player-secret" style="${colorStyle(player.id)}" aria-live="polite">${revealed ? `<div class="secret-number">${player.number}</div><div class="secret-caption">${player.number <= 3 ? `更靠近「${escape(state.question.low)}」` : player.number >= 8 ? `更靠近「${escape(state.question.high)}」` : '在量表中间找找感觉'}</div>` : '<div class="pass-icon" aria-hidden="true">✳</div><strong>你的数字，只给你看</strong><div class="secret-caption">其他人先转过头去哦</div>'}</div><button class="primary full hold-number" data-action="${topic ? 'captain-draw' : 'reveal'}" data-hold-secret>按住查看${topic ? '队长' : '我的'}数字</button>${secondary}<p class="tiny">数字互不重复；不一定包含 1 或 10。</p></section>`;
+    return `<section class="play-panel deal-panel"><div class="progress-text">${topic ? '队长 · 可选参与' : `领数字 ${state.reader + 1} / ${state.cards.length}`} </div><h2>${badge(player.id)}<span class="reader-prompt">，${topic ? '这轮你来当队长' : '请接过手机'}</span></h2><p class="muted reader-instructions">${topic ? '先读题；按住参与，或直接传给下一人。' : '按住查看，松手交接；没看清可返回上一人。'}</p><div class="pass-card player-secret" style="${colorStyle(player.id)}" aria-live="polite"><div class="secret-content">${revealed ? `<div class="secret-number">${player.number}</div><div class="secret-caption">松手隐藏，交给下一人</div>` : '<div class="pass-icon" aria-hidden="true">✳</div><strong>你的数字，只给你看</strong><div class="secret-caption">其他人先转过头去哦</div>'}</div></div><button class="primary full hold-number" data-action="${topic ? 'captain-draw' : 'reveal'}" data-hold-secret>按住查看${topic ? '队长' : '我的'}数字</button>${secondary}<p class="tiny">数字互不重复；不一定包含 1 或 10。</p></section>`;
   }
   function playerRow(id, index, result = false) {
     const correctOrder = [...state.cards].sort((a, b) => a.number - b.number);
@@ -110,7 +111,7 @@
     return `<section class="summary"><div class="eyebrow">COUNTLESS ROUNDS. COUNTLESS WILD IDEAS.</div><h1>${completed > 0 && perfect === completed ? '这默契，简直心有灵犀。' : '脑洞已碰撞，快乐不打烊。'}</h1><p class="muted">已经一起完成 ${completed} 轮，想玩多久都可以。<br>${completed ? '比成绩更有趣的，是刚刚那些意想不到的答案。' : '还没完成一轮，先一起开个脑洞吧。'}</p><div class="summary-stats"><div class="stat"><b>${average()}%</b><span>累计默契值</span></div><div class="stat"><b>${perfect} / ${completed}</b><span>排序全对的轮数</span></div></div>${state.history.map((h, i) => `<div class="history-row"><span>第 ${i + 1} 轮 · 队长 ${escape(name(i % state.names.length))}</span><strong>${h.perfect ? '完美默契' : `${h.percent}% 默契`}</strong></div>`).join('')}<div class="actions"><button class="secondary" data-action="back-setup">返回准备，重新开始</button><button class="primary" data-action="continue-game">继续本场</button></div><p class="tiny">成绩只统计已揭晓的轮次；未完成的本轮不计分。<br>本游戏使用简化合作规则；默契值按相对顺序正确的比例计算。</p></section>`;
   }
   function resetGame() {
-    hold = null;
+    clearHold();
     pointerSort?.cancel();
     state.round = 0; state.history = []; state.cards = []; state.order = []; state.reader = 0; state.question = null; state.summaryReturnStage = null;
     revealed = false;
@@ -149,8 +150,14 @@
     } else if (button.hasAttribute('data-action')) action(button.dataset.action);
     else if (button.hasAttribute('data-move')) move(Number(button.dataset.move), Number(button.dataset.direction));
   });
+  function clearHold() {
+    const finished = hold;
+    hold = null;
+    if (finished?.kind === 'pointer' && finished.button.hasPointerCapture?.(finished.id)) finished.button.releasePointerCapture(finished.id);
+  }
   function finishHold() {
     if (!hold || !revealed || state.stage !== 'deal') return;
+    clearHold();
     action('hide-next');
   }
   function startHold(event, kind) {
@@ -160,6 +167,7 @@
     if (kind === 'key' && (![' ','Enter'].includes(event.key) || event.repeat)) return;
     event.preventDefault();
     hold = {button, kind, id: kind === 'pointer' ? event.pointerId : event.key, captain: state.stage === 'topic'};
+    if (kind === 'pointer') button.setPointerCapture?.(event.pointerId);
     if (hold.captain) action('captain-draw');
     else { revealed = true; render(); }
   }
@@ -174,6 +182,7 @@
     if (event.clientX < r.left || event.clientX > r.left + r.width || event.clientY < r.top || event.clientY > r.top + r.height) conceal();
   });
   app.addEventListener('pointerout', event => { if (hold?.kind === 'pointer' && event.target === hold.button && !hold.button.contains(event.relatedTarget)) conceal(); });
+  app.addEventListener('lostpointercapture', event => { if (hold?.kind === 'pointer' && hold.id === event.pointerId) conceal(); });
   app.addEventListener('focusout', () => { if (hold) conceal(); });
   app.addEventListener('contextmenu', event => { if (event.target.closest('[data-hold-secret]')) event.preventDefault(); });
   function showColors(id) {
@@ -204,7 +213,7 @@
     onEnd: () => render(),
   });
   function skipQuestion() {
-    hold = null;
+    clearHold();
     pickQuestion();
     state.stage = 'topic';
     state.reader = 0;
@@ -234,14 +243,14 @@
       case 'reveal': break;
       case 'hide-next':
         if (state.stage !== 'deal') break;
-        hold = null;
+        clearHold();
         revealed = false;
         state.reader++;
         if (state.reader >= state.cards.length) state.stage = 'sort';
         render(); break;
       case 'previous-reader':
         if (state.stage !== 'deal' && state.stage !== 'sort') break;
-        hold = null;
+        clearHold();
         revealed = false;
         state.reader = Math.max(0, state.reader - 1);
         state.stage = 'deal';
@@ -270,7 +279,7 @@
     state.stage = 'summary';
     render(true);
   });
-  function conceal() { const wasVisible = revealed; hold = null; revealed = false; if (wasVisible) render(); }
+  function conceal() { const wasVisible = revealed; clearHold(); revealed = false; if (wasVisible) render(); }
   document.addEventListener('visibilitychange', () => { if (document.hidden) { pointerSort.cancel(); conceal(); } });
   window.addEventListener('blur', () => { pointerSort.cancel(); conceal(); });
   function leaveGame() { resetGame(); state.stage = 'setup'; render(); }

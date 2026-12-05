@@ -160,13 +160,19 @@ test('release advances once, previous reader preserves numbers, and captain uses
   page.doc.fire('keyup',{key:' '});next.fire('click');assert.equal(page.$('.secret-number'),null);assert.equal(page.state().reader,2);
   press(page);page.win.fire('blur');release(page);assert.equal(page.$('.secret-number'),null);assert.equal(page.state().reader,2);
   press(page);page.doc.hidden=true;page.doc.fire('visibilitychange');release(page);assert.equal(page.$('.secret-number'),null);assert.equal(page.state().reader,2);
-  press(page);page.win.fire('pagehide');assert.equal(page.state().stage,'setup');assert.equal(page.$('.secret-number'),null);
+  const leavingButton=page.$('[data-action="reveal"]');press(page);page.win.fire('pagehide');assert.equal(leavingButton.hasPointerCapture(1),false);assert.equal(page.state().stage,'setup');assert.equal(page.$('.secret-number'),null);
 });
 test('last reader can return from sorting without changing the cards or existing order',()=>{
   const page=mount();reachSort(page);const cards=page.state().cards;
   const first=page.state().order[0];page.click(`[data-move="${first}"][data-direction="1"]`);const order=page.state().order;
   page.click('[data-action="previous-reader"]');assert.equal(page.state().reader,cards.length-1);assert.equal(page.$('.secret-number'),null);
-  press(page);assert.equal(page.$('.secret-number').textContent,String(cards.at(-1).number));release(page);
+  const button=page.$('[data-action="reveal"]'),card=page.$('.player-secret'),content=page.$('.secret-content'),question=page.$('.question-card');
+  press(page);assert.equal(button.hasPointerCapture(1),true);
+  assert.equal(page.$('[data-action="reveal"]'),button);assert.equal(page.$('.player-secret'),card);assert.equal(page.$('.secret-content'),content);assert.equal(page.$('.question-card'),question);
+  assert.equal(page.$('.secret-number').textContent,String(cards.at(-1).number));
+  button.fire('pointerup',{pointerId:1});assert.equal(button.hasPointerCapture(1),false);
+  page.root.fire('lostpointercapture',{pointerId:1});
+
   assert.equal(page.state().stage,'sort');assert.deepEqual(page.state().cards,cards);assert.deepEqual(page.state().order,order);
   page.click('[data-action="previous-reader"]');page.click('[data-action="previous-reader"]');assert.equal(page.state().reader,cards.length-2);
 });

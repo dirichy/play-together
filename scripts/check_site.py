@@ -2,7 +2,8 @@
 """Check publication boundaries and links at root and nested hosting paths."""
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from hashlib import sha256
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 import re
 import os
 
@@ -53,6 +54,10 @@ def check():
                 target /= "index.html"
             if not target.is_file():
                 raise SystemExit(f"Missing link target: {relative}: {reference}")
+            if target.suffix in ('.css', '.js'):
+                version = sha256(target.read_bytes()).hexdigest()[:12]
+                if parse_qs(urlsplit(reference).query).get('v') != [version]:
+                    raise SystemExit(f"Missing or stale asset version: {relative}: {reference}")
     print(f"Passed: {len(actual)} public files; {len(references)} references resolve at 3 hosting prefixes")
 
 

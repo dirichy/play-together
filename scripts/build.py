@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Package only public static assets; no third-party Python packages required."""
 from pathlib import Path
+from hashlib import sha256
+from html import escape
+from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
+import re
 import shutil
 import tempfile
 
@@ -17,6 +21,23 @@ PUBLIC_FILES = (
 )
 
 
+def version_assets(markup, source):
+    """Change local asset URLs when their bytes change, preserving hosting prefixes."""
+    def replace(match):
+        url = urlsplit(match['url'])
+        if url.scheme or url.netloc or not url.path:
+            return match[0]
+        asset = (source.parent / unquote(url.path)).resolve()
+        if not asset.is_relative_to(ROOT) or str(asset.relative_to(ROOT)) not in PUBLIC_FILES or asset.suffix not in ('.css', '.js'):
+            return match[0]
+        version = sha256(asset.read_bytes()).hexdigest()[:12]
+        query = [(key, value) for key, value in parse_qsl(url.query) if key != 'v']
+        query.append(('v', version))
+        versioned = urlunsplit(url._replace(query=urlencode(query)))
+        return f"{match['attr']}={match['quote']}{escape(versioned, quote=True)}{match['quote']}"
+    return re.sub(r"(?P<attr>\b(?:src|href))=(?P<quote>[\"'])(?P<url>[^\"']+)(?P=quote)", replace, markup)
+
+
 def build():
     if OUTPUT.is_symlink() or (OUTPUT.exists() and not OUTPUT.is_dir()):
         raise SystemExit("dist must be a normal directory")
@@ -31,7 +52,10 @@ def build():
         for relative in PUBLIC_FILES:
             target = staging / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / relative, target)
+            if target.suffix == '.html':
+                target.write_text(version_assets(source=(ROOT / relative), markup=(ROOT / relative).read_text(encoding='utf-8')), encoding='utf-8')
+            else:
+                shutil.copyfile(ROOT / relative, target)
             target.chmod(0o644)
         marker = staging / ".nojekyll"
         marker.touch()

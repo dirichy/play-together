@@ -13,4 +13,52 @@
 
 [data-hold-secret]{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.deal-panel .hold-number{margin-bottom:10px}[data-hold-secret]:active{filter:brightness(.9)}
 
-.deal-panel .player-secret{height:230px;padding:20px}
+.deal-panel .player-secret{position:relative;height:160px;min-height:160px;padding:0;overflow:hidden;flex:none}
+.secret-content{position:absolute;inset:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.deal-panel .secret-number{font-size:78px;line-height:1}.deal-panel .secret-caption{margin-top:6px;line-height:1.4}
+.deal-panel [data-hold-secret],.deal-panel>.secondary{height:48px;min-height:48px;max-height:48px;white-space:nowrap;overflow:hidden}
+@media(max-width:700px){
+  body:is([data-stage=topic],[data-stage=deal]){height:100svh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  body:is([data-stage=topic],[data-stage=deal])>.topbar{width:100%;padding:5px 12px;min-height:44px;flex-shrink:0;gap:8px}
+  body:is([data-stage=topic],[data-stage=deal]) .brand{font-size:14px;gap:7px}
+  body:is([data-stage=topic],[data-stage=deal]) .brand-icon{height:29px;width:29px;border-radius:8px;font-size:17px}
+  body:is([data-stage=topic],[data-stage=deal]) .brand small{display:none}
+  body:is([data-stage=topic],[data-stage=deal]) .header-actions{gap:13px}
+  body:is([data-stage=topic],[data-stage=deal]) .header-actions .text-button{font-size:12px;padding:6px 0}
+  body:is([data-stage=topic],[data-stage=deal])>#app{width:100%;max-width:none;min-height:0;flex:1;padding:6px 10px max(8px,env(safe-area-inset-bottom));overflow:hidden}
+  body:is([data-stage=topic],[data-stage=deal])>footer{display:none}
+  body:is([data-stage=topic],[data-stage=deal]) .game-layout{height:100%;min-height:0;display:grid;grid-template-rows:auto auto minmax(85px,1fr) auto;gap:6px}
+  body:is([data-stage=topic],[data-stage=deal]) .game-top{gap:8px;margin:0;min-height:30px}
+  body:is([data-stage=topic],[data-stage=deal]) .game-top .tiny{display:none}
+  body:is([data-stage=topic],[data-stage=deal]) .game-meta{display:flex;align-items:center;gap:5px;font-size:11px}
+  body:is([data-stage=topic],[data-stage=deal]) .game-meta br{display:none}
+  body:is([data-stage=topic],[data-stage=deal]) .game-meta .text-button{font-size:11px;padding:5px 0;margin-left:4px}
+  body:is([data-stage=topic],[data-stage=deal]) .game-meta .player-badge{max-width:90px;white-space:nowrap;overflow:hidden}
+  body:is([data-stage=topic],[data-stage=deal]) .stepper{margin:0;justify-content:flex-start;font-size:10px;min-height:24px}
+  body:is([data-stage=topic],[data-stage=deal]) .stepper span{padding:4px 7px}
+  body:is([data-stage=topic],[data-stage=deal]) .question-card{min-height:0;overflow:auto;overscroll-behavior:contain;padding:9px 11px;border-radius:10px}
+  body:is([data-stage=topic],[data-stage=deal]) .question-top{margin-bottom:6px;min-height:25px}
+  body:is([data-stage=topic],[data-stage=deal]) .question-category{font-size:10px;padding:4px 6px}
+  body:is([data-stage=topic],[data-stage=deal]) .question-id{font-size:10px;margin-left:5px}
+  body:is([data-stage=topic],[data-stage=deal]) .question-top .text-button{font-size:11px;padding:4px 0}
+  body:is([data-stage=topic],[data-stage=deal]) .question-text{font-size:18px;line-height:1.5;margin:0 0 9px}
+  body:is([data-stage=topic],[data-stage=deal]) .scale{padding-top:9px;gap:10px}
+  body:is([data-stage=topic],[data-stage=deal]) .scale:before{height:4px}
+  body:is([data-stage=topic],[data-stage=deal]) .scale-end{font-size:11px;line-height:1.4;gap:5px}
+  body:is([data-stage=topic],[data-stage=deal]) .scale-number{font-size:21px}
+  .deal-panel{width:100%;max-width:none;margin:0;padding:3px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:30px 28px 120px 44px;gap:5px 8px;align-items:center}
+  .deal-panel h2{grid-row:1;grid-column:1;min-height:0;margin:0;text-align:left;font-size:16px;white-space:nowrap;overflow:hidden}
+  .deal-panel h2 .player-badge{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 6px}
+  .reader-prompt{display:none}
+  .deal-panel .progress-text{grid-row:1;grid-column:2;margin:0;text-align:right;font-size:11px;line-height:1.4}
+  .deal-panel>.reader-instructions{grid-row:2;grid-column:1/-1;min-height:0;margin:0;font-size:11px;line-height:14px;text-align:left}
+  .deal-panel .player-secret{grid-row:3;grid-column:1/-1;margin:0;height:120px;min-height:120px;max-height:120px;border-radius:10px}
+  .deal-panel .secret-content{inset:8px}
+  .deal-panel .secret-number{font-size:64px;line-height:1}
+  .deal-panel .secret-caption{font-size:11px;line-height:15px;margin-top:5px}
+  .deal-panel .pass-icon{font-size:23px;margin-bottom:6px}.deal-panel .secret-content>strong{font-size:15px}
+  .deal-panel [data-hold-secret],.deal-panel>.secondary{grid-row:4;height:44px;min-height:44px;max-height:44px;margin:0;padding:6px 8px;font-size:12px;line-height:16px;border-radius:8px;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  .deal-panel [data-hold-secret]{grid-column:1}.deal-panel>.secondary{grid-column:2}
+  .deal-panel>.tiny{display:none}
+}
+@media(max-width:700px) and (max-height:460px){body:is([data-stage=topic],[data-stage=deal])>#app{overflow:auto}body:is([data-stage=topic],[data-stage=deal]) .game-layout{min-height:420px}}

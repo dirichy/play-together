@@ -40,7 +40,7 @@ bash scripts/publish-github.sh
 3. 打开 **Actions → Deploy games to GitHub Pages → Run workflow**，选择发布分支运行。如果首次推送时还没有开启 Pages，设置完成后重新运行即可。
 4. 工作流成功后，访问部署任务显示的地址。项目仓库通常为 `https://用户名.github.io/仓库名/`，脑洞量表位于该地址下的 `topten/`，谍报风云位于 `decrypto/`。
 
-之后推送到 `main` 或 `master` 会自动测试、打包并发布。使用其他分支时，修改 `.github/workflows/pages.yml` 中的 `push.branches`。发布地址也可在 **Settings → Pages** 查看。
+之后推送到 `main` 或 `master` 会自动测试、打包并发布。构建会按文件内容为脚本和样式添加版本参数，内容变化后使用新资源地址，避免复用旧资源缓存。已打开的页面需要重新加载才能使用新版本。使用其他分支时，修改 `.github/workflows/pages.yml` 中的 `push.branches`。发布地址也可在 **Settings → Pages** 查看。
 
 工作流只上传 `dist/`，不会发布开发参考目录、题库源 CSV、测试或部署配置。不需要手动提交 `dist/`，不需要设置 API Key。
 
