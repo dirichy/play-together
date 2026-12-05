@@ -83,3 +83,8 @@
   .machine #code-controls>.tiny{font-size:10px;line-height:1.5;margin:7px 0}
   .machine-footer{margin-top:13px;padding-top:8px;gap:10px}.machine-footer .tiny{font-size:10px;line-height:1.5}
 }
+
+.hold-secret{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.hold-secret:active{filter:brightness(.9)}
+
+/* Reserve the same space while concealed so the held button cannot move away. */
+@media(max-width:680px){.machine .secret-box{height:142px}.machine .secret-code{line-height:1.2}}

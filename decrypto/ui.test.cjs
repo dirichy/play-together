@@ -1,6 +1,8 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {mount}=require('./test-support/browser.cjs');
 function newMachine(points=3,storage){const page=mount('machine',storage);page.input('#initial-points',points);page.submit();return page;}
+function press(page,action='review',extra={}){page.$(`[data-code="${action}"]`).fire('pointerdown',{pointerId:1,isPrimary:true,button:0,...extra});}
+function release(page,extra={}){page.doc.fire('pointerup',{pointerId:1,...extra});}
 function record(page,{team='own',round=1,clues=['宝藏','存款','中秋'],correct='314',sender='314',interceptor='134'}={}){
   page.click(`[data-team="${team}"]`);page.input('#record-round',round);
   clues.forEach((c,i)=>page.input(`#clue-${i}`,c));
@@ -11,12 +13,12 @@ test('machine prepares, replaces words, locks and keeps all four words visible w
   page.click('[data-replace="2"]');assert.equal(page.state().points,1);assert.notEqual(page.state().words[2],initial[2]);
   assert.deepEqual(page.state().words.filter((_,i)=>i!==2),initial.filter((_,i)=>i!==2));
   page.click('#start-game');assert.equal(page.state().phase,'active');assert.equal(page.$('[data-replace="0"]'),null);assert.equal(page.$('#prepare-controls').hidden,true);
-  page.click('[data-code="draw"]');assert.ok(page.$('.secret-code'));assert.equal(page.$('#words').querySelectorAll('strong').length,4);
-  const code=page.state().lastCode;page.click('[data-code="hide"]');assert.equal(page.$('.secret-code'),null);
-  page.click('[data-code="review"]');assert.deepEqual(page.state().lastCode,code);assert.ok(page.$('.secret-code'));
+  press(page,'draw');assert.ok(page.$('.secret-code'));assert.equal(page.$('#words').querySelectorAll('strong').length,4);
+  const code=page.state().lastCode;release(page);assert.equal(page.$('.secret-code'),null);
+  press(page,'review');assert.deepEqual(page.state().lastCode,code);assert.ok(page.$('.secret-code'));
   page.doc.hidden=true;page.doc.fire('visibilitychange');assert.equal(page.$('.secret-code'),null);
   const reopened=mount('machine',page.storage);assert.equal(reopened.$('.secret-code'),null);assert.deepEqual(reopened.state().lastCode,code);
-  reopened.click('[data-code="review"]');reopened.win.fire('pageshow',{persisted:true});assert.equal(reopened.$('.secret-code'),null);
+  press(reopened,'review');reopened.win.fire('pageshow',{persisted:true});assert.equal(reopened.$('.secret-code'),null);
   reopened.click('#new-machine');assert.equal(reopened.state().phase,'active');reopened.click('#cancel-new');assert.equal(reopened.state().phase,'active');
   reopened.click('#new-machine');reopened.input('#initial-points',5);reopened.submit();assert.equal(reopened.state().points,5);assert.equal(reopened.state().lastCode,null);
 });
@@ -96,9 +98,9 @@ test('old board records and modal drafts migrate to the correct inline team draf
   page.click('[data-team="own"]');assert.equal(page.$('#clue-0').value,'旧草稿');assert.equal(page.$('#record-round').value,'4');
 });
 test('opponent check displays the same code with no keywords and stays covered on reload or background',()=>{
-  let page=newMachine();page.click('#start-game');page.click('[data-code="draw"]');
+  let page=newMachine();page.click('#start-game');press(page,'draw');
   const code=page.state().lastCode,words=page.state().words;
-  page.click('[data-code="hide"]');page.click('[data-code="check"]');
+  release(page);page.click('[data-code="check"]');
   assert.equal(page.$('.secret-code').textContent,code.join('-'));assert.deepEqual(page.state().lastCode,code);
   assert.equal(page.$('#words').hidden,true);assert.equal(page.$('#words').textContent,'');assert.equal(page.$('[data-code="draw"]'),null);
   page.win.fire('blur');assert.equal(page.$('.secret-code'),null);assert.equal(page.$('#words').textContent,'');
@@ -113,7 +115,7 @@ test('vocabulary replacement preserves existing books and draws from ZinkLu only
   const page=mount('machine',storage),vocabulary=new Set(require('./words.js').map(w=>w.text));
   assert.deepEqual(page.$('#words').querySelectorAll('strong').map(n=>n.textContent),old.words);
   page.click('[data-replace="0"]');assert.ok(vocabulary.has(page.state().words[0]));assert.deepEqual(page.state().words.slice(1),old.words.slice(1));
-  page.click('#start-game');page.click('[data-code="draw"]');
+  page.click('#start-game');press(page,'draw');
   const reopened=mount('machine',storage);assert.equal(reopened.$('.secret-code'),null);assert.equal(reopened.$('#words').querySelectorAll('strong')[1].textContent,'旧词乙');
   reopened.click('#new-machine');reopened.submit();assert.ok(reopened.state().words.every(w=>vocabulary.has(w)));
 });
@@ -158,4 +160,37 @@ test('repeated hits deepen backgrounds; editing removes stale wrong guesses and 
   page.click('[data-edit="1"]');page.click('#delete-record');page.click('#accept-confirm');
   rows=page.$('#intel-body').querySelectorAll('tr');
   assert.equal(rows[1].querySelectorAll('td')[0].getAttribute('style'),'--intercept-strength:0.08');
+});
+
+test('private code is visible only while held; release, cancellation and slide-off conceal without redrawing',()=>{
+  const page=newMachine();page.click('#start-game');
+  page.click('[data-code="draw"]');assert.equal(page.state().lastCode,null);assert.equal(page.$('.secret-code'),null);
+  const draw=page.$('[data-code="draw"]');press(page,'draw');const code=page.state().lastCode;
+  assert.ok(page.$('.secret-code'));assert.equal(page.$('[data-code="draw"]'),draw);
+  press(page,'draw');assert.deepEqual(page.state().lastCode,code);
+  release(page,{pointerId:2});assert.ok(page.$('.secret-code'));
+  release(page);assert.equal(page.$('.secret-code'),null);
+  page.click('[data-code="draw"]');assert.deepEqual(page.state().lastCode,code);assert.equal(page.$('.secret-code'),null);
+  press(page);assert.ok(page.$('.secret-code'));assert.deepEqual(page.state().lastCode,code);
+  page.doc.fire('pointercancel',{pointerId:1});assert.equal(page.$('.secret-code'),null);
+  const review=page.$('[data-code="review"]');
+  review.getBoundingClientRect=()=>({left:10,top:10,width:100,height:40});
+  press(page);page.doc.fire('pointermove',{pointerId:1,clientX:50,clientY:25});assert.ok(page.$('.secret-code'));
+  page.doc.fire('pointermove',{pointerId:1,clientX:200,clientY:25});assert.equal(page.$('.secret-code'),null);
+  page.doc.fire('pointermove',{pointerId:1,clientX:50,clientY:25});assert.equal(page.$('.secret-code'),null);
+  press(page);page.win.fire('blur');assert.equal(page.$('.secret-code'),null);
+  press(page);page.doc.hidden=true;page.doc.fire('visibilitychange');assert.equal(page.$('.secret-code'),null);
+  press(page);review.fire('focusout');assert.equal(page.$('.secret-code'),null);
+});
+test('keyboard hold reveals once, repeated keys and synthesized clicks do not redraw or leave code visible',()=>{
+  const page=newMachine();page.click('#start-game');const draw=page.$('[data-code="draw"]');
+  draw.fire('keydown',{key:'Enter'});assert.ok(page.$('.secret-code'));const code=page.state().lastCode;
+  draw.fire('keydown',{key:'Enter',repeat:true});draw.fire('click');assert.deepEqual(page.state().lastCode,code);
+  page.doc.fire('keyup',{key:'Enter'});assert.equal(page.$('.secret-code'),null);
+  draw.fire('click');assert.equal(page.$('.secret-code'),null);assert.deepEqual(page.state().lastCode,code);
+  const review=page.$('[data-code="review"]');review.fire('keydown',{key:' '});assert.ok(page.$('.secret-code'));
+  page.doc.fire('keyup',{key:' '});review.fire('click');assert.equal(page.$('.secret-code'),null);assert.deepEqual(page.state().lastCode,code);
+  press(page,'draw',{button:2});assert.equal(page.$('.secret-code'),null);
+  press(page,'draw',{isPrimary:false});assert.equal(page.$('.secret-code'),null);
+  page.click('[data-code="check"]');assert.ok(page.$('.secret-code'));release(page);assert.ok(page.$('.secret-code'));
 });

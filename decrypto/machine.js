@@ -3,7 +3,7 @@
   const $ = s=>document.querySelector(s), D=window.Decrypto, words=window.DECRYPTO_WORDS;
   const KEY='decrypto-machine-v1';
   const escapeHTML=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  let machine=null, visible=false,screen='team';
+  let machine=null, visible=false,screen='team',hold=null;
   try {
     const saved=JSON.parse(localStorage.getItem(KEY));
     if(saved && ['prepare','active'].includes(saved.phase) && Array.isArray(saved.words) && saved.words.length===4 && new Set(saved.words).size===4 && saved.words.every(w=>typeof w==='string' && w.trim().length>0 && w.length<=80) && Number.isInteger(saved.points) && saved.points>=0 && Number.isInteger(saved.initialPoints) && saved.initialPoints>=saved.points && saved.initialPoints<=99 && Array.isArray(saved.seen) && saved.seen.every(w=>typeof w==='string')) {
@@ -37,10 +37,39 @@
       buttons.innerHTML='<button class="primary" data-code="return-team">返回本队密码本</button>';
       return;
     }
-    box.innerHTML=visible&&machine?.lastCode?`<span class="tiny">仅供本轮传密者查看</span><div class="secret-code">${D.formatCode(machine.lastCode)}</div><span class="tiny">看完先隐藏，再把手机放回桌面</span>`:'<p class="mono">SECRET CODE / 密码已隐藏</p><p class="muted">传密者拿起手机后，再查看密码。</p>';
-    buttons.innerHTML=(visible?'<button class="primary" data-code="hide">隐藏密码</button>':`<button class="primary" data-code="draw">抽取${machine?.lastCode?'新':''}密码</button><button data-code="review" ${machine?.lastCode?'':'disabled'}>查看上次密码</button>`)+(machine?.lastCode?'<button class="check-button" data-code="check">给对方核对</button>':'');
+    box.innerHTML=visible&&machine?.lastCode?`<span class="tiny">仅供本轮传密者查看</span><div class="secret-code">${D.formatCode(machine.lastCode)}</div><span class="tiny">松手即隐藏 · 四个关键词始终保留</span>`:'<p class="mono">SECRET CODE / 密码已隐藏</p><p class="muted">传密者拿起手机，按住下方按钮查看。</p>';
+    // Keep the pressed button mounted: replacing it would cancel the gesture.
+    if(!buttons.querySelector('[data-code="draw"]'))buttons.innerHTML='<button class="primary hold-secret" data-code="draw">按住抽取密码</button><button class="hold-secret" data-code="review">按住查看上次密码</button><button class="check-button" data-code="check">给对方核对</button>';
+    buttons.querySelector('[data-code="draw"]').textContent=`按住抽取${machine?.lastCode?'新':''}密码`;
+    buttons.querySelector('[data-code="review"]').disabled=!machine?.lastCode;
+    buttons.querySelector('[data-code="check"]').disabled=!machine?.lastCode;
   }
-  function conceal(){visible=false;if(screen==='check'){screen='covered';render();}else renderSecret();}
+  function conceal(){hold=null;visible=false;if(screen==='check'){screen='covered';render();}else renderSecret();}
+  function startHold(event,kind){
+    const button=event.target.closest('[data-code]');
+    if(hold||!button||button.disabled||screen!=='team'||machine?.phase!=='active'||!['draw','review'].includes(button.dataset.code))return;
+    if(kind==='pointer'&&(event.isPrimary===false||(event.button!==undefined&&event.button!==0)))return;
+    if(kind==='key'&&(![' ','Enter'].includes(event.key)||event.repeat))return;
+    event.preventDefault();
+    hold={button,kind,id:kind==='pointer'?event.pointerId:event.key};
+    if(button.dataset.code==='draw'){machine.lastCode=[...D.CODES[D.randomIndex(D.CODES.length)]];save();}
+    visible=true;renderSecret();
+  }
+  const controls=$('#code-buttons');
+  controls.addEventListener('pointerdown',event=>startHold(event,'pointer'));
+  controls.addEventListener('keydown',event=>startHold(event,'key'));
+  document.addEventListener('pointerup',event=>{if(hold?.kind==='pointer'&&hold.id===event.pointerId)conceal();});
+  document.addEventListener('pointercancel',event=>{if(hold?.kind==='pointer'&&hold.id===event.pointerId)conceal();});
+  document.addEventListener('keyup',event=>{if(hold?.kind==='key'&&hold.id===event.key){event.preventDefault();conceal();}});
+  // Touch browsers implicitly capture the pointer; geometry catches a finger sliding off.
+  document.addEventListener('pointermove',event=>{
+    if(hold?.kind!=='pointer'||hold.id!==event.pointerId)return;
+    const r=hold.button.getBoundingClientRect();
+    if(event.clientX<r.left||event.clientX>r.left+r.width||event.clientY<r.top||event.clientY>r.top+r.height)conceal();
+  });
+  controls.addEventListener('pointerout',event=>{if(hold?.kind==='pointer'&&event.target===hold.button&&!hold.button.contains(event.relatedTarget))conceal();});
+  controls.addEventListener('focusout',()=>{if(hold)conceal();});
+  controls.addEventListener('contextmenu',event=>{if(event.target.closest('.hold-secret'))event.preventDefault();});
   $('#words').addEventListener('click',e=>{
     const button=e.target.closest('[data-replace]');if(!button)return;
     try{machine=D.replaceWord(machine,Number(button.dataset.replace),words);save();render();$('#machine-error').textContent='';}catch(error){$('#machine-error').textContent=error.message;}
@@ -52,10 +81,9 @@
     if(action==='return-team'&&screen==='covered'){screen='team';machine.covered=false;visible=false;save();render();return;}
     if(action==='finish-check'&&screen==='check'){screen='covered';visible=false;render();return;}
     if(screen!=='team')return;
-    if(action==='check'&&machine.lastCode){screen='check';machine.covered=true;visible=true;save();render();return;}
-    if(button.dataset.code==='draw'){machine.lastCode=[...D.CODES[D.randomIndex(D.CODES.length)]];visible=true;save();}
-    if(button.dataset.code==='review'&&machine.lastCode)visible=true;
-    if(button.dataset.code==='hide')visible=false;
+    if(action==='check'&&machine.lastCode){hold=null;screen='check';machine.covered=true;visible=true;save();render();return;}
+    // A release can generate a click; it must never reveal or draw again.
+    if(['draw','review'].includes(action))return;
     renderSecret();
   });
   function newDialog(){if(screen!=='team')return;conceal();$('#initial-points').value=machine?.initialPoints??3;$('#new-error').textContent='';$('#new-title').textContent=machine?'重新开始游戏？':'建立密码本';$('#new-dialog').showModal();}
