@@ -83,20 +83,21 @@
     const step = state.stage === 'topic' || state.stage === 'deal' ? 0 : state.stage === 'sort' ? 1 : 2;
     return `<div class="game-top"><div><div class="round-label">第 ${state.round} 轮</div><div class="tiny">已完成 ${state.history.length} 轮</div></div><div class="game-meta">本轮队长 ${badge(captain())}<br><button class="text-button" data-action="exit">结束本场</button></div></div><nav class="stepper" aria-label="游戏进度">${['秘密领数字', '回答与排序', '揭晓脑洞'].map((s, i) => `<span class="${i === step ? 'active' : ''}" ${i === step ? 'aria-current="step"' : ''}>${i + 1} · ${s}</span>`).join('')}</nav>${questionView()}${state.stage === 'topic' || hold?.captain ? topicView() : state.stage === 'deal' ? dealView() : state.stage === 'sort' ? sortView() : resultView()}`;
   }
-  function topicView() {
-    const nextPlayer = (captain() + 1) % state.names.length;
-    return `<section class="play-panel"><h2>${badge(captain())}，这轮你来当队长</h2><p class="muted">先把题目读给大家听。<br>想一起回答，就按住查看自己的数字；也可以直接传给下一人。</p><div class="actions captain-actions"><button class="primary" data-action="captain-draw" data-hold-secret>按住查看队长数字</button><button class="secondary" data-action="captain-pass">不抽，传给下一人</button></div>${revealed ? `<div class="pass-card player-secret captain-secret" style="${colorStyle(captain())}"><div class="secret-number">${cardNumber(captain())}</div><div class="secret-caption">松手即隐藏</div></div>` : ''}<p class="tiny">下一位：${escape(name(nextPlayer))} · 查看数字前，请其他人先移开视线。</p></section>`;
-  }
-  function dealView() {
-    const player = state.cards[state.reader];
-    return `<section class="play-panel deal-panel"><div class="progress-text">秘密领数字 · ${state.reader + 1} / ${state.cards.length}</div><h2>${badge(player.id)}，请接过手机</h2><p class="muted">按住查看，松手隐藏。记住后再传给下一人。</p><div class="pass-card player-secret" style="${colorStyle(player.id)}" aria-live="polite">${revealed ? `<div class="secret-number">${player.number}</div><div class="secret-caption">${player.number <= 3 ? `更靠近「${escape(state.question.low)}」` : player.number >= 8 ? `更靠近「${escape(state.question.high)}」` : '在量表中间找找感觉'}</div>` : '<div class="pass-icon" aria-hidden="true">✳</div><strong>你的数字，只给你看</strong><div class="secret-caption">其他人先转过头去哦</div>'}</div><button class="primary full hold-number" data-action="reveal" data-hold-secret>按住查看我的数字</button><button class="secondary full" data-action="hide-next">${state.reader === state.cards.length - 1 ? '记住了，交给队长' : `记住了，传给${escape(name(state.cards[state.reader + 1].id))}`}</button><p class="tiny">数字互不重复；不一定包含 1 或 10。</p></section>`;
+  function topicView() { return dealView(true); }
+  function dealView(topic = false) {
+    const player = topic ? {id: captain(), number: revealed ? cardNumber(captain()) : null} : state.cards[state.reader];
+    const isCaptain = player.id === captain();
+    const secondary = topic ? '<button class="secondary full" data-action="captain-pass">不抽，传给下一人</button>'
+      : isCaptain ? '<button class="secondary full" data-action="hide-next">传给下一人</button>'
+      : `<button class="secondary full" data-action="previous-reader" ${state.reader === 0 ? 'disabled' : ''}>${state.reader === 0 ? '已是第一位' : `返回上一人 · ${escape(name(state.cards[state.reader - 1].id))}`}</button>`;
+    return `<section class="play-panel deal-panel"><div class="progress-text">${topic ? '队长先读题，再决定是否参与答题' : `秘密领数字 · ${state.reader + 1} / ${state.cards.length}`}</div><h2>${badge(player.id)}，${topic ? '这轮你来当队长' : '请接过手机'}</h2><p class="muted">按住查看，松手隐藏并自动切到下一人。<br>${topic ? '不想抽数字，也可以直接传给下一人。' : '没看清？请下一位先点「返回上一人」。'}</p><div class="pass-card player-secret" style="${colorStyle(player.id)}" aria-live="polite">${revealed ? `<div class="secret-number">${player.number}</div><div class="secret-caption">${player.number <= 3 ? `更靠近「${escape(state.question.low)}」` : player.number >= 8 ? `更靠近「${escape(state.question.high)}」` : '在量表中间找找感觉'}</div>` : '<div class="pass-icon" aria-hidden="true">✳</div><strong>你的数字，只给你看</strong><div class="secret-caption">其他人先转过头去哦</div>'}</div><button class="primary full hold-number" data-action="${topic ? 'captain-draw' : 'reveal'}" data-hold-secret>按住查看${topic ? '队长' : '我的'}数字</button>${secondary}<p class="tiny">数字互不重复；不一定包含 1 或 10。</p></section>`;
   }
   function playerRow(id, index, result = false) {
     const correctOrder = [...state.cards].sort((a, b) => a.number - b.number);
     return `<li class="sort-row" data-id="${id}" style="${colorStyle(id)}" ${result ? '' : 'data-sortable'}>${result ? `<span class="rank">${String(index + 1).padStart(2, '0')}</span>` : `<button type="button" class="drag-handle" data-drag-handle aria-label="拖动${escape(name(id))}调整顺序">⠿</button>`}<span class="avatar" aria-hidden="true">${escape(Array.from(name(id))[0])}</span><span class="player-name">${escape(name(id))}</span>${result ? `<span class="result-number ${correctOrder[index].id === id ? '' : 'wrong'}" aria-label="数字 ${cardNumber(id)}">${cardNumber(id)}</span>` : `<div class="move-controls"><button data-move="${id}" data-direction="-1" aria-label="将${escape(name(id))}向前移动" ${index === 0 ? 'disabled' : ''}>↑</button><button data-move="${id}" data-direction="1" aria-label="将${escape(name(id))}向后移动" ${index === state.order.length - 1 ? 'disabled' : ''}>↓</button></div>`}</li>`;
   }
   function sortView() {
-    return `<section class="sort-area"><div class="sort-title"><div><h2>从 1 的感觉，排到 10</h2><p class="tiny">${escape(name(captain()))}，先请大家依次回答，再排出你的直觉。${state.captainPlays ? '记得把自己也排进去。' : ''}</p></div></div><ul class="sort-list" aria-label="从小到大的玩家顺序">${state.order.map((id, i) => playerRow(id, i)).join('')}</ul><p class="note-line">上方更靠近 1，下方更靠近 10。<br>按住左侧 ⠿ 把手拖动，或点击 ↑ ↓ 调整顺序。</p><button class="primary full" data-action="score">排好了，揭晓数字</button></section>`;
+    return `<section class="sort-area"><div class="sort-title"><div><h2>从 1 的感觉，排到 10</h2><p class="tiny">${escape(name(captain()))}，先请大家依次回答，再排出你的直觉。${state.captainPlays ? '记得把自己也排进去。' : ''}</p></div></div><ul class="sort-list" aria-label="从小到大的玩家顺序">${state.order.map((id, i) => playerRow(id, i)).join('')}</ul><p class="note-line">上方更靠近 1，下方更靠近 10。<br>按住左侧 ⠿ 把手拖动，或点击 ↑ ↓ 调整顺序。</p><button class="primary full" data-action="score">排好了，揭晓数字</button><button class="text-button full" data-action="previous-reader">返回上一人补看数字</button></section>`;
   }
   function resultView() {
     const result = state.history[state.history.length - 1];
@@ -148,6 +149,10 @@
     } else if (button.hasAttribute('data-action')) action(button.dataset.action);
     else if (button.hasAttribute('data-move')) move(Number(button.dataset.move), Number(button.dataset.direction));
   });
+  function finishHold() {
+    if (!hold || !revealed || state.stage !== 'deal') return;
+    action('hide-next');
+  }
   function startHold(event, kind) {
     const button = event.target.closest('[data-hold-secret]');
     if (hold || !button || button.disabled || !['topic','deal'].includes(state.stage)) return;
@@ -160,9 +165,9 @@
   }
   app.addEventListener('pointerdown', event => startHold(event, 'pointer'));
   app.addEventListener('keydown', event => startHold(event, 'key'));
-  document.addEventListener('pointerup', event => { if (hold?.kind === 'pointer' && hold.id === event.pointerId) conceal(); });
+  document.addEventListener('pointerup', event => { if (hold?.kind === 'pointer' && hold.id === event.pointerId) finishHold(); });
   document.addEventListener('pointercancel', event => { if (hold?.kind === 'pointer' && hold.id === event.pointerId) conceal(); });
-  document.addEventListener('keyup', event => { if (hold?.kind === 'key' && hold.id === event.key) { event.preventDefault(); conceal(); } });
+  document.addEventListener('keyup', event => { if (hold?.kind === 'key' && hold.id === event.key) { event.preventDefault(); finishHold(); } });
   document.addEventListener('pointermove', event => {
     if (hold?.kind !== 'pointer' || hold.id !== event.pointerId) return;
     const r = hold.button.getBoundingClientRect();
@@ -228,10 +233,18 @@
         render(); break;
       case 'reveal': break;
       case 'hide-next':
+        if (state.stage !== 'deal') break;
         hold = null;
         revealed = false;
         state.reader++;
         if (state.reader >= state.cards.length) state.stage = 'sort';
+        render(); break;
+      case 'previous-reader':
+        if (state.stage !== 'deal' && state.stage !== 'sort') break;
+        hold = null;
+        revealed = false;
+        state.reader = Math.max(0, state.reader - 1);
+        state.stage = 'deal';
         render(); break;
       case 'score':
         state.history.push(score(state.order, state.cards)); state.stage = 'result'; render(true); break;

@@ -13,4 +13,4 @@
 
 [data-hold-secret]{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.deal-panel .hold-number{margin-bottom:10px}[data-hold-secret]:active{filter:brightness(.9)}
 
-.captain-secret{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:210px;margin:0;z-index:10;pointer-events:none;background:#fff}.deal-panel .player-secret{height:230px;padding:20px}
+.deal-panel .player-secret{height:230px;padding:20px}

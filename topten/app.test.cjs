@@ -11,7 +11,6 @@ function reachSort(page, participate = true) {
   chooseCaptain(page,participate);
   while (page.state().stage === 'deal') {
     if (!page.$('.secret-number')) {press(page);release(page);}
-    page.click('[data-action="hide-next"]');
   }
   assert.equal(page.state().stage, 'sort');
 }
@@ -127,8 +126,7 @@ test('twelve rounds keep rotating captains and player colors, then a fresh visit
     assert.equal(page.state().cards[0].id, expected);
     while (page.state().stage === 'deal') {
       if (!page.$('.secret-number')) {press(page);release(page);}
-      page.click('[data-action="hide-next"]');
-    }
+      }
     const target = [...page.state().cards].sort((a,b)=>a.number-b.number).map(c=>c.id);
     target.forEach((id,index)=>{while(page.state().order.indexOf(id)>index)page.click(`[data-move="${id}"][data-direction="-1"]`);});
     page.click('[data-action="score"]');
@@ -140,21 +138,41 @@ test('twelve rounds keep rotating captains and player colors, then a fresh visit
   const reopened = mount(page.storage);assert.equal(reopened.state().round,0);assert.deepEqual(reopened.state().colors,colors);
 });
 
-test('captain and players hold to reveal; release does not pass the phone or expose the next player',()=>{
+test('release advances once, previous reader preserves numbers, and captain uses the same card layout',()=>{
   const page=mount();page.submit();page.click('[data-action="captain-draw"]');assert.equal(page.state().stage,'topic');
-  const button=page.$('[data-action="captain-draw"]');press(page,'captain-draw');
-  assert.ok(page.$('.secret-number'));assert.equal(page.$('[data-action="captain-draw"]'),button);
-  const cards=page.state().cards;release(page);assert.equal(page.$('.secret-number'),null);assert.equal(page.state().reader,0);
-  page.click('[data-action="reveal"]');assert.equal(page.$('.secret-number'),null);
+  const card=page.$('.player-secret'),button=page.$('[data-action="captain-draw"]');
+  press(page,'captain-draw');assert.ok(page.$('.secret-number'));assert.equal(page.$('.player-secret'),card);assert.equal(page.$('[data-action="captain-draw"]'),button);
+  const cards=page.state().cards,captainNumber=page.$('.secret-number').textContent;
+  release(page);assert.equal(page.$('.secret-number'),null);assert.equal(page.state().reader,1);
+  release(page);assert.equal(page.state().reader,1);
+  page.click('[data-action="reveal"]');assert.equal(page.$('.secret-number'),null);assert.equal(page.state().reader,1);
+  page.click('[data-action="previous-reader"]');assert.equal(page.state().reader,0);assert.equal(page.$('.secret-number'),null);
+  assert.ok(page.$('[data-action="hide-next"]'));
+  press(page);assert.equal(page.$('.secret-number').textContent,captainNumber);assert.deepEqual(page.state().cards,cards);
+  release(page);assert.equal(page.state().reader,1);
   const reveal=page.$('[data-action="reveal"]');press(page);assert.ok(page.$('.secret-number'));assert.equal(page.$('[data-action="reveal"]'),reveal);
-  press(page);assert.deepEqual(page.state().cards,cards);release(page);assert.equal(page.$('.secret-number'),null);
-  page.click('[data-action="hide-next"]');assert.equal(page.state().reader,1);assert.equal(page.$('.secret-number'),null);
-  press(page);page.doc.fire('pointercancel',{pointerId:1});assert.equal(page.$('.secret-number'),null);
+  press(page);assert.deepEqual(page.state().cards,cards);release(page);assert.equal(page.state().reader,2);assert.equal(page.$('.secret-number'),null);
+  page.click('[data-action="previous-reader"]');assert.equal(page.state().reader,1);
+  press(page);page.doc.fire('pointercancel',{pointerId:1});release(page);assert.equal(page.$('.secret-number'),null);assert.equal(page.state().reader,1);
   const next=page.$('[data-action="reveal"]');next.getBoundingClientRect=()=>({top:0,left:0,width:100,height:50});
-  press(page);page.doc.fire('pointermove',{pointerId:1,clientX:200,clientY:20});assert.equal(page.$('.secret-number'),null);
+  press(page);page.doc.fire('pointermove',{pointerId:1,clientX:200,clientY:20});release(page);assert.equal(page.$('.secret-number'),null);assert.equal(page.state().reader,1);
   next.fire('keydown',{key:' '});assert.ok(page.$('.secret-number'));next.fire('keydown',{key:' ',repeat:true});
-  page.doc.fire('keyup',{key:' '});next.fire('click');assert.equal(page.$('.secret-number'),null);
-  press(page);page.win.fire('blur');assert.equal(page.$('.secret-number'),null);
-  press(page);page.doc.hidden=true;page.doc.fire('visibilitychange');assert.equal(page.$('.secret-number'),null);
+  page.doc.fire('keyup',{key:' '});next.fire('click');assert.equal(page.$('.secret-number'),null);assert.equal(page.state().reader,2);
+  press(page);page.win.fire('blur');release(page);assert.equal(page.$('.secret-number'),null);assert.equal(page.state().reader,2);
+  press(page);page.doc.hidden=true;page.doc.fire('visibilitychange');release(page);assert.equal(page.$('.secret-number'),null);assert.equal(page.state().reader,2);
   press(page);page.win.fire('pagehide');assert.equal(page.state().stage,'setup');assert.equal(page.$('.secret-number'),null);
+});
+test('last reader can return from sorting without changing the cards or existing order',()=>{
+  const page=mount();reachSort(page);const cards=page.state().cards;
+  const first=page.state().order[0];page.click(`[data-move="${first}"][data-direction="1"]`);const order=page.state().order;
+  page.click('[data-action="previous-reader"]');assert.equal(page.state().reader,cards.length-1);assert.equal(page.$('.secret-number'),null);
+  press(page);assert.equal(page.$('.secret-number').textContent,String(cards.at(-1).number));release(page);
+  assert.equal(page.state().stage,'sort');assert.deepEqual(page.state().cards,cards);assert.deepEqual(page.state().order,order);
+  page.click('[data-action="previous-reader"]');page.click('[data-action="previous-reader"]');assert.equal(page.state().reader,cards.length-2);
+});
+test('skipping captain starts with the next player; first player cannot go back outside the deal',()=>{
+  const page=mount();page.submit();page.click('[data-action="captain-pass"]');
+  assert.equal(page.state().cards[0].id,1);assert.equal(page.state().reader,0);assert.equal(page.$('[data-action="previous-reader"]').disabled,true);
+  press(page);page.doc.fire('pointerup',{pointerId:2});assert.ok(page.$('.secret-number'));assert.equal(page.state().reader,0);
+  release(page);assert.equal(page.state().reader,1);page.click('[data-action="previous-reader"]');assert.equal(page.state().reader,0);
 });
