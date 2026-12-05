@@ -20,7 +20,7 @@ test('prepare replacements and first team are encoded, active reveals and undo p
 test('independent phones load the same board; captain view is permanent and cannot reveal or replace cards',()=>{
   const table=mount();table.click('[data-card="0"]');table.click('[data-card="10"]');table.click('#start-game');
   let captain=mount();join(captain,table.$('#game-code').value);assert.deepEqual(captain.state().cards,table.state().cards);
-  captain.click('[data-view-button="key"]');
+  captain.click('[data-view-button="key"]');captain.click('#confirm-restart');
   const cards=captain.$('#board').querySelectorAll('.card');cards.forEach((card,i)=>assert.equal(card.getAttribute('data-identity'),table.state().cards[i].identity));
   captain.click('[data-card="0"]');assert.deepEqual(captain.state().history,[]);
   captain.win.fire('blur');captain.doc.fire('visibilitychange');assert.ok(cards[0].getAttribute('data-identity'));
@@ -56,7 +56,7 @@ test('independent phones use date sessions and matching swaps; offset advances a
   assert.deepEqual(a.state().cards,b.state().cards);
   for(const index of [3,9,3]){a.click(`[data-card="${index}"]`);b.click(`[data-card="${index}"]`);assert.deepEqual(a.state().cards,b.state().cards);}
   b=mount(b.storage);a.click('[data-card="7"]');b.click('[data-card="7"]');assert.deepEqual(a.state().cards,b.state().cards);
-  b.click('[data-view-button="key"]');assert.ok(b.$('[data-card="0"]').getAttribute('data-identity'));
+  b.click('[data-view-button="key"]');b.click('#confirm-restart');assert.ok(b.$('[data-card="0"]').getAttribute('data-identity'));
   const before=a.state();a.input('#seed-date','2026-02-29');a.$('#daily-form').fire('submit');assert.deepEqual(a.state(),before);
   a.input('#seed-date','2026-12-05');a.input('#seed-offset','-1');a.$('#daily-form').fire('submit');assert.deepEqual(a.state(),before);
   a.click('#shuffle-words');assert.equal(a.state().daily.offset,4);assert.notDeepEqual(a.state().cards,b.state().cards);
@@ -69,4 +69,47 @@ test('synchronous swaps apply in event order and keep controls mounted',()=>{
   page.click('[data-card="0"]');page.click('[data-card="1"]');
   other.click('[data-card="0"]');other.click('[data-card="1"]');assert.deepEqual(page.state().cards,other.state().cards);
   assert.equal(page.$('[data-card="0"]'),cards[0]);assert.equal(page.$('[data-card="1"]'),cards[1]);assert.equal(page.$('[data-card="1"]').disabled,false);
+});
+
+test('shared link opens the exact replacement board and does not restore old board on refresh',()=>{
+  const host=mount();host.click('[data-card="0"]');host.click('[data-card="24"]');host.click('#start-game');
+  const href=host.$('#game-link').value;
+  const guest=mount(new Map(),false,href);
+  assert.deepEqual(guest.state().cards,host.state().cards);assert.equal(guest.$('[data-card="0"]').getAttribute('data-identity'),null);
+  assert.equal(!!guest.$('#restart-dialog').open,false);guest.click('[data-view-button="key"]');guest.click('#confirm-restart');assert.ok(guest.$('[data-card="0"]').getAttribute('data-identity'));
+  assert.equal(guest.win.location.hash,'');assert.ok(guest.$('#share-message').textContent.includes('桌面'));
+  guest.click('[data-view-button="table"]');guest.click('[data-card="0"]');
+  const reopened=mount(guest.storage,false,guest.win.location.href);assert.equal(reopened.state().history.length,1);
+  guest.click('#new-game');guest.click('#confirm-restart');assert.notEqual(guest.$('#game-link').value,href);
+});
+test('invalid link keeps existing game; same-game link preserves marks and hash navigation loads a new one',()=>{
+  const L=require('../lib/session-link.js');
+  const page=mount();page.click('#start-game');page.click('[data-card="0"]');const before=page.state();
+  const bad=L.create(page.win.location.href,'codenames','{broken');const failed=mount(page.storage,false,bad);
+  assert.deepEqual(failed.state(),before);assert.ok(failed.$('#share-message').textContent.includes('失败'));
+  const same=mount(page.storage,false,page.$('#game-link').value);assert.equal(same.state().history.length,1);
+  const host=mount();host.click('#shuffle-words');same.win.location=new URL(host.$('#game-link').value);same.win.fire('hashchange');
+  assert.deepEqual(same.state().cards,host.state().cards);assert.equal(same.win.location.hash,'');
+});
+
+test('entering captain view requires explicit confirmation; cancel and escape never reveal identities',()=>{
+  const page=mount();page.click('#start-game');const before=page.state();
+  page.click('[data-view-button="key"]');assert.equal(page.$('#restart-dialog').open,true);
+  assert.ok(page.$('#restart-text').textContent.includes('刺客'));assert.equal(page.$('[data-view-button="table"]').getAttribute('aria-pressed'),'true');
+  for(const card of page.$('#board').querySelectorAll('.card'))assert.equal(card.getAttribute('data-identity'),null);
+  assert.equal(page.storage.get('codenames-view'),'table');page.click('#cancel-restart');assert.deepEqual(page.state(),before);
+  page.click('[data-view-button="key"]');page.$('#restart-dialog').fire('cancel');page.$('#restart-dialog').close();
+  page.click('#confirm-restart');assert.equal(page.$('[data-card="0"]').getAttribute('data-identity'),null);
+  page.click('[data-view-button="key"]');page.click('#confirm-restart');assert.ok(page.$('[data-card="0"]').getAttribute('data-identity'));
+  page.click('[data-view-button="table"]');assert.equal(page.$('#restart-dialog').open,false);assert.equal(page.$('[data-card="0"]').getAttribute('data-identity'),null);
+});
+test('links always open in table view, even on a captain device, and only switching views opens confirmation',()=>{
+  const host=mount();host.click('#start-game');const guest=mount(new Map(),false,host.$('#game-link').value);
+  assert.equal(!!guest.$('#restart-dialog').open,false);assert.equal(guest.$('[data-card="0"]').getAttribute('data-identity'),null);
+  assert.equal(guest.storage.get('codenames-view'),'table');
+  guest.click('[data-view-button="key"]');assert.equal(guest.$('#restart-dialog').open,true);guest.click('#confirm-restart');
+  assert.ok(guest.$('[data-card="0"]').getAttribute('data-identity'));
+  guest.win.location=new URL(host.$('#game-link').value);guest.win.fire('hashchange');
+  assert.equal(guest.$('[data-card="0"]').getAttribute('data-identity'),null);assert.equal(!!guest.$('#restart-dialog').open,false);
+  assert.equal(guest.storage.get('codenames-view'),'table');
 });

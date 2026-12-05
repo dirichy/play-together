@@ -2,7 +2,7 @@ FROM python:3.13-alpine AS build
 WORKDIR /site
 COPY scripts/build.py scripts/check_site.py ./scripts/
 COPY index.html ./
-COPY lib/random.js lib/sha256.js ./lib/
+COPY lib/random.js lib/sha256.js lib/session-link.js lib/confirm.js ./lib/
 COPY assets/home.css ./assets/
 COPY topten/index.html topten/style.css topten/game.js topten/dom.js topten/sort.js topten/app.js ./topten/
 COPY decrypto/index.html decrypto/machine.html decrypto/board.html decrypto/style.css decrypto/core.js decrypto/machine.js decrypto/board.js ./decrypto/

@@ -29,6 +29,8 @@ jobs:
           node-version: '22'
       - name: Check game rules and DOM updates
         run: |
+          node --check lib/confirm.js
+          node --check lib/session-link.js
           node --check lib/sha256.js
           node --check lib/random.js
           node --check codenames/core.js

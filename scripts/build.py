@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "dist"
 # Add new games and their assets here when expanding the collection.
 PUBLIC_FILES = (
-    "index.html", "assets/home.css", "lib/random.js", "lib/sha256.js",
+    "index.html", "assets/home.css", "lib/random.js", "lib/sha256.js", "lib/session-link.js", "lib/confirm.js",
     "topten/index.html", "topten/style.css",
     "topten/game.js", "topten/dom.js", "topten/sort.js", "topten/app.js",
     "decrypto/index.html", "decrypto/machine.html", "decrypto/board.html",

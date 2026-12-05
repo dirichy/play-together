@@ -1,9 +1,9 @@
 (() => {
   'use strict';
-  const $=selector=>document.querySelector(selector),D=window.Codenames,R=window.PartyRandom;
+  const $=selector=>document.querySelector(selector),D=window.Codenames,R=window.PartyRandom,L=window.PartyLink;
   const words=window.PartyData.select(['words/common-zh']),KEY='codenames-local',VIEW_KEY='codenames-view';
   const labels={red:'红队',blue:'蓝队',neutral:'路人',assassin:'刺客'};
-  let game=null,view='table',pending=null;
+  let game=null,view='table';
   try{game=D.restore(JSON.parse(localStorage.getItem(KEY)));view=localStorage.getItem(VIEW_KEY)==='key'?'key':'table';}catch{/* Fresh game if storage is invalid. */}
   if(!game){
     try{game=D.dailyGame(words,'red',R.localDate(),0);}catch(error){$('#storage-warning').hidden=false;$('#storage-warning').textContent=error.message;return;}
@@ -41,12 +41,19 @@
       button.setAttribute('aria-label',`${i+1}号 ${card.word}${shown?' '+labels[card.identity]:game.phase==='prepare'?'，点按换词':'，点按揭晓'}`);
       button.setAttribute('aria-disabled',String(isKey));
     }
-    try{$('#game-code').value=D.gameCode(game);$('#copy-code').disabled=false;}
-    catch(error){$('#game-code').value='';$('#copy-code').disabled=true;$('#message').textContent=error.message;}
+    try{$('#game-code').value=D.gameCode(game);$('#copy-code').disabled=false;$('#game-link').value=L.create(window.location.href,'codenames',JSON.stringify({code:D.gameCode(game)}));$('#copy-link').disabled=false;}
+    catch(error){$('#game-code').value='';$('#copy-code').disabled=true;$('#copy-link').disabled=true;$('#message').textContent=error.message;}
   }
   function bind(selector,type,handler){$(selector).addEventListener(type,handler);}
-  function confirmChange(title,text,action){pending=action;$('#restart-title').textContent=title;$('#restart-text').textContent=text;$('#restart-dialog').showModal();}
-  for(const mode of ['table','key'])$(`[data-view-button="${mode}"]`).addEventListener('click',()=>{view=mode;render();save();});
+  const confirmation=window.PartyConfirm.attach({dialog:$('#restart-dialog'),title:$('#restart-title'),message:$('#restart-text'),accept:$('#confirm-restart'),cancel:$('#cancel-restart')});
+  function confirmChange(title,text,action,label='确认'){
+    confirmation.show({title,message:text,confirmLabel:label,onConfirm:()=>{action();save();render();}});
+  }
+  function requestKeyView(){
+    if(view==='key')return;
+    confirmChange('显示全部身份？','切换后会显示所有红队、蓝队、路人和刺客的位置。请确认手机只在队长手中，队友不会看到屏幕。',()=>{view='key';},'确认，我是队长');
+  }
+  for(const mode of ['table','key'])$(`[data-view-button="${mode}"]`).addEventListener('click',()=>{if(mode==='key'){requestKeyView();return;}view='table';render();save();});
   bind('#board','click',event=>{
     const button=event.target.closest('[data-card]');if(!button||view==='key')return;
     try{if(game.phase==='prepare')D.dailyReplace(game,Number(button.dataset.card),words);else D.reveal(game,Number(button.dataset.card));save();render();}
@@ -61,8 +68,6 @@
   bind('#start-game','click',()=>{if(view==='key')return;game.phase='active';save();render();});
   bind('#undo','click',()=>{if(view==='key')return;D.undo(game);save();render();});
   bind('#new-game','click',()=>confirmChange('重新生成词阵？','将清除本机翻牌记录，并把当前日期的偏移加 1。另一台手机也需要使用相同日期和偏移。',()=>{game=D.dailyGame(words,game.first,game.daily?.date||R.localDate(),(game.daily?.offset??0)+1);view='table';}));
-  bind('#cancel-restart','click',()=>{pending=null;$('#restart-dialog').close();});
-  bind('#confirm-restart','click',()=>{if(pending)pending();pending=null;save();render();$('#restart-dialog').close();});
   bind('#daily-form','submit',event=>{
     event.preventDefault();$('#share-message').textContent='';
     try{
@@ -74,11 +79,13 @@
       else{apply();save();render();}
     }catch(error){$('#share-message').textContent=error.message;}
   });
-  $('#copy-code').addEventListener('click',async()=>{
-    const input=$('#game-code');input.focus();input.select?.();
-    try{if(!navigator.clipboard?.writeText)throw new Error();await navigator.clipboard.writeText(input.value);$('#share-message').textContent='局号已复制，发送给另一台手机即可。';}
-    catch{$('#share-message').textContent='请长按上方局号，选择复制。';}
-  });
+  function copyField(selector,message){
+    const input=$(selector);input.focus();input.select?.();
+    $('#share-message').textContent='请长按上方文字复制。';
+    try{window.navigator?.clipboard?.writeText(input.value).then(()=>{$('#share-message').textContent=message;},()=>{});}catch{}
+  }
+  $('#copy-code').addEventListener('click',()=>copyField('#game-code','局号已复制，发送给另一台手机即可。'));
+  $('#copy-link').addEventListener('click',()=>copyField('#game-link','对局链接已复制，打开后默认桌面词阵。'));
   bind('#join-form','submit',event=>{
     event.preventDefault();$('#share-message').textContent='';
     try{
@@ -89,5 +96,18 @@
       else{apply();save();render();}
     }catch(error){$('#share-message').textContent=error.message;}
   });
-  render();save();
+  function loadLink(){
+    try{
+      const raw=L.read(window.location.hash,'codenames');if(raw===null)return '';
+      const linked=JSON.parse(raw);
+      if(!linked||typeof linked.code!=='string')throw new Error('对局链接内容无效。');
+      const next=D.fromCode(linked.code);
+      if(D.gameCode(next)!==D.gameCode(game)||game.phase==='prepare')game=next;
+      confirmation.dismiss();view='table';
+      window.history?.replaceState(null,'',L.clear(window.location.href));
+      return '已打开分享的对局，当前为桌面词阵。';
+    }catch(error){return '链接载入失败：'+error.message;}
+  }
+  window.addEventListener('hashchange',()=>{const message=loadLink();render();save();if(message)$('#share-message').textContent=message;});
+  const linkMessage=loadLink();render();save();if(linkMessage)$('#share-message').textContent=linkMessage;
 })();

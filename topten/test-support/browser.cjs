@@ -44,19 +44,19 @@ Node.prototype.fire=function(type,extra={}){const event={target:this,preventDefa
 Node.prototype.focus=function(){};
 Node.prototype.showModal=function(){this.open=true;};
 Node.prototype.close=function(){this.open=false;};
-function mount(storage=new Map()) {
+function mount(storage=new Map(),href='https://example.test/games/topten/') {
   const doc=parse(fs.readFileSync(base+'index.html','utf8'));
   doc.createElement=tag=>new Node(tag);
-  const win=new Node('window');let scrolls=0;win.scrollTo=()=>scrolls++;
+  const win=new Node('window');win.location=new URL(href);win.history={replaceState:(_state,_title,url)=>{win.location=new URL(url,win.location.href);}};let scrolls=0;win.scrollTo=()=>scrolls++;
   doc.defaultView=win;doc.body=doc.querySelector('body');
   const root=doc.querySelector('#app');root.ownerDocument=doc;
   const frames=new Map();let nextFrame=0;win.innerHeight=600;win.scrollY=0;
   win.requestAnimationFrame=callback=>{frames.set(++nextFrame,callback);return nextFrame;};
   win.cancelAnimationFrame=id=>frames.delete(id);
   win.scrollBy=(x,y)=>{win.scrollY=Math.max(0,win.scrollY+y);};
-  const context=vm.createContext({window:win,document:doc,TextEncoder,TextDecoder,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},console});
-  for(const file of ['../lib/sha256.js','../lib/random.js','../data/catalog.js','../data/questions/scale/general.js','../data/questions/scale/acting.js','../data/questions/scale/adult.js','../data/questions/scale/improv.js','game.js','dom.js','sort.js','app.js']){
-    win.PartyData=context.PartyData;win.PartyRandom=context.PartyRandom;
+  const context=vm.createContext({window:win,document:doc,URL,URLSearchParams,TextEncoder,TextDecoder,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},console});
+  for(const file of ['../lib/confirm.js','../lib/session-link.js','../lib/sha256.js','../lib/random.js','../data/catalog.js','../data/questions/scale/general.js','../data/questions/scale/acting.js','../data/questions/scale/adult.js','../data/questions/scale/improv.js','game.js','dom.js','sort.js','app.js']){
+    win.PartyConfirm=context.PartyConfirm;win.PartyLink=context.PartyLink;win.PartyData=context.PartyData;win.PartyRandom=context.PartyRandom;
     if(file==='app.js'){win.TopTenGame=context.TopTenGame;win.TopTenDOM=context.TopTenDOM;win.TopTenSort=context.TopTenSort;}
     let source=fs.readFileSync(base+file,'utf8');
     if(file==='app.js')source=source.replace(/\}\)\(\);\s*$/, 'window.__testState = () => state; })();');

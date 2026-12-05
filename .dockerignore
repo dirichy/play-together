@@ -43,3 +43,7 @@
 !lib/random.js
 
 !lib/sha256.js
+
+!lib/session-link.js
+
+!lib/confirm.js

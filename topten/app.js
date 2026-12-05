@@ -2,11 +2,12 @@
   'use strict';
   const $ = selector => document.querySelector(selector);
   const app = $('#app');
+  const revealConfirm=window.PartyConfirm.attach({dialog:$('#reveal-dialog'),title:$('#reveal-title'),message:$('#reveal-text'),accept:$('#confirm-reveal'),cancel:$('#cancel-reveal')});
   const { shuffle, deal, score, PLAYER_COLORS, normalizeColors, personalRound, personalConfig } = window.TopTenGame;
   const questions = window.PartyData.select(['scale/general','scale/acting','scale/adult','scale/improv']);
   const categories = [...new Set(questions.map(q => q.category))];
   const SAVE_KEY = 'topten-local-v1', PERSONAL_KEY='topten-personal-settings';
-  const R=window.PartyRandom;
+  const R=window.PartyRandom,L=window.PartyLink;
   const escape = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
   let state = { stage: 'setup', names: ['', '', '', ''], categories: ['普通'], captainPlays: true, round: 0, history: [], used: [], reader: 0, cards: [], order: [], question: null, deviceMode:'shared',date:R.localDate(),offset:0,self:0,captainViewed:false,signature:'' };
   let revealed = false;
@@ -24,12 +25,13 @@
   } catch { storageAvailable = false; }
   try{
     const saved=JSON.parse(localStorage.getItem(PERSONAL_KEY));
-    if(saved){R.dailySeed(saved.date,saved.offset);state.deviceMode=saved.deviceMode==='personal'?'personal':'shared';state.date=saved.date;state.offset=saved.offset;state.self=Number.isInteger(saved.self)&&saved.self>=0&&saved.self<state.names.length?saved.self:0;}
+    if(saved){R.dailySeed(saved.date,saved.offset);state.deviceMode=saved.deviceMode==='personal'?'personal':'shared';state.date=saved.date;state.offset=saved.offset;state.self=Number.isInteger(saved.self)&&saved.self>=-1&&saved.self<state.names.length?saved.self:0;}
   }catch{/* Invalid optional session settings use defaults. */}
   state.colors = normalizeColors(state.names.length, Array.isArray(state.colors) ? state.colors : []);
   function sessionConfig(){return {date:state.date,offset:state.offset,names:state.names.map((_,id)=>name(id)),colors:state.colors,categories:state.categories};}
   function persist() {
     const shared=$('#share-settings');if(shared)shared.value=JSON.stringify(sessionConfig());
+    const link=$('#share-link');if(link)link.value=L.create(window.location.href,'topten',JSON.stringify(sessionConfig()));
     try { localStorage.setItem(SAVE_KEY, JSON.stringify({ names: state.names, categories: state.categories, colors: state.colors }));localStorage.setItem(PERSONAL_KEY,JSON.stringify({deviceMode:state.deviceMode,date:state.date,offset:state.offset,self:state.self})); } catch { storageAvailable = false; }
   }
   const name = id => state.names[id].trim() || `玩家 ${id + 1}`;
@@ -93,14 +95,14 @@
     </section>
 `;
   }
-  function selfOptions(){return state.names.map((_,id)=>`<option value="${id}" ${id===state.self?'selected':''}>${id+1} · ${escape(name(id))}</option>`).join('');}
+  function selfOptions(){return (state.self<0?'<option value="" selected disabled>请选择自己</option>':'')+state.names.map((_,id)=>`<option value="${id}" ${id===state.self?'selected':''}>${id+1} · ${escape(name(id))}</option>`).join('');}
   function personalSharing(){
     const config=JSON.stringify(sessionConfig());
-    return `<section class="personal-sharing"><h2>把同局设置发给朋友</h2><p class="tiny">复制这些设置；朋友粘贴载入后，选择自己的玩家。</p><input id="share-settings" readonly value="${escape(config)}" aria-label="本局设置"><button class="text-button" data-action="copy-settings">复制设置</button><label>载入朋友的设置<input id="join-settings" placeholder="粘贴同局设置" autocomplete="off"></label><button class="secondary" data-action="load-settings">载入设置</button><p id="settings-message" class="tiny" role="status"></p></section>`;
+    return `<section class="personal-sharing"><h2>把同局设置发给朋友</h2><p class="tiny">复制这些设置；朋友粘贴载入后，选择自己的玩家。</p><input id="share-settings" readonly value="${escape(config)}" aria-label="本局设置"><button class="text-button" data-action="copy-settings">复制设置</button><label>朋友打开即载入的对局链接<input id="share-link" readonly value="${escape(L.create(window.location.href,'topten',config))}" aria-label="对局链接"></label><button class="text-button" data-action="copy-link">复制对局链接</button><label>载入朋友的设置<input id="join-settings" placeholder="粘贴同局设置" autocomplete="off"></label><button class="secondary" data-action="load-settings">载入设置</button><p id="settings-message" class="tiny" role="status"></p></section>`;
   }
   function personalView(){
     const isCaptain=state.self===captain(),card=state.cards.find(card=>card.id===state.self);
-    return `<section class="play-panel deal-panel personal-panel"><div class="progress-text">${R.dailySeed(state.date,state.offset)} · 核对 ${state.signature}</div><h2>${badge(state.self)}</h2><form id="personal-round-form" class="personal-round-form"><label>局号<input id="personal-offset" type="number" min="0" step="1" value="${state.offset}" required></label><label>我是<select id="personal-self">${selfOptions()}</select></label><button class="secondary" type="submit">应用</button></form><div class="pass-card player-secret" style="${colorStyle(state.self)}" aria-live="polite"><div class="secret-content">${revealed?`<div class="secret-number">${card.number}</div><div class="secret-caption">松手隐藏，按你的程度回答</div>`:'<strong>只看自己的数字</strong><div class="secret-caption">按住显示 · 松手隐藏 · 可以反复查看</div>'}</div></div><button class="primary full hold-number" data-action="reveal" data-hold-secret>按住查看我的数字</button><button class="secondary full" data-action="${isCaptain?'personal-sort':'next-round'}">${isCaptain?(state.captainViewed?'参与回答，开始排序':'不看数字，直接排序'):'队长宣布后，进入下一局'}</button><p class="personal-note">${isCaptain?'你是本局队长。看过数字则默认一起排序；也可在排序页选择不参加。':'本局队长 '+escape(name(captain()))+'，由队长在自己的手机上排序。'}<br>同日期、局号与核对码即可对齐；跳题时局号加人数，队长不变。没有联网进度同步。</p><p id="round-error" class="error" role="alert"></p></section>`;
+    return `<section class="play-panel deal-panel personal-panel"><div class="progress-text">${R.dailySeed(state.date,state.offset)} · 核对 ${state.signature}</div><h2>${badge(state.self)}</h2><form id="personal-round-form" class="personal-round-form"><label>局号<input id="personal-offset" type="number" min="0" step="1" value="${state.offset}" required></label><label>我是<select id="personal-self">${selfOptions()}</select></label><button class="secondary" type="submit">应用</button></form><div class="pass-card player-secret" style="${colorStyle(state.self)}" aria-live="polite"><div class="secret-content">${revealed?`<div class="secret-number">${card.number}</div><div class="secret-caption">松手隐藏，按你的程度回答</div>`:'<strong>只看自己的数字</strong><div class="secret-caption">按住显示 · 松手隐藏 · 可以反复查看</div>'}</div></div><button class="primary full hold-number" data-action="reveal" data-hold-secret>按住查看我的数字</button><button class="secondary full" data-action="${isCaptain?'personal-sort':'next-round'}">${isCaptain?(state.captainViewed?'参与回答，开始排序':'不看数字，直接排序'):'队长宣布后，进入下一局'}</button><p class="personal-note">${isCaptain?'你是本局队长。看过数字则默认一起排序；也可在排序页选择不参加。':'本局队长 '+escape(name(captain()))+'，由队长在自己的手机上排序。'}<br>同日期、局号与核对码即可对齐；跳题时局号加人数，队长不变。没有联网进度同步。<br><a class="text-button" data-share-current href="${escape(L.create(window.location.href,'topten',JSON.stringify(sessionConfig())))}">分享本局链接</a> <span id="game-share-status" role="status"></span></p><p id="round-error" class="error" role="alert"></p></section>`;
   }
   function questionView() {
     const q = state.question;
@@ -137,6 +139,7 @@
     return `<section class="summary"><div class="eyebrow">COUNTLESS ROUNDS. COUNTLESS WILD IDEAS.</div><h1>${completed > 0 && perfect === completed ? '这默契，简直心有灵犀。' : '脑洞已碰撞，快乐不打烊。'}</h1><p class="muted">已经一起完成 ${completed} 轮，想玩多久都可以。<br>${completed ? '比成绩更有趣的，是刚刚那些意想不到的答案。' : '还没完成一轮，先一起开个脑洞吧。'}</p><div class="summary-stats"><div class="stat"><b>${average()}%</b><span>累计默契值</span></div><div class="stat"><b>${perfect} / ${completed}</b><span>排序全对的轮数</span></div></div><div class="actions stage-actions"><button class="secondary" data-action="back-setup">返回准备，重新开始</button><button class="primary" data-action="continue-game">继续本场</button></div>${state.history.map((h, i) => `<div class="history-row"><span>第 ${h.round??i + 1} 轮 · 队长 ${escape(name(h.captain??i % state.names.length))}</span><strong>${h.perfect ? '完美默契' : `${h.percent}% 默契`}</strong></div>`).join('')}<p class="tiny">成绩只统计已揭晓的轮次；未完成的本轮不计分。<br>本游戏使用简化合作规则；默契值按相对顺序正确的比例计算。</p></section>`;
   }
   function resetGame() {
+    revealConfirm.dismiss();
     clearHold();
     pointerSort?.cancel();
     state.round = 0; state.history = []; state.cards = []; state.order = []; state.reader = 0; state.question = null; state.summaryReturnStage = null;state.captainViewed=false;state.signature='';
@@ -159,7 +162,7 @@
   });
   app.addEventListener('change',event=>{
     if(event.target.id==='setup-self'||event.target.id==='personal-self'){
-      conceal();const id=Number(event.target.value);if(Number.isInteger(id)&&id>=0&&id<state.names.length)state.self=id;persist();render();
+      conceal();const id=event.target.value===''?-1:Number(event.target.value);if(Number.isInteger(id)&&id>=0&&id<state.names.length)state.self=id;persist();render();
     }
   });
   app.addEventListener('submit', event => {
@@ -175,11 +178,20 @@
     if (!state.categories.length) { $('#setup-error').textContent = '至少选一种题库，才能开始游戏。'; return; }
     const names = state.names.map((_, i) => name(i));
     if (new Set(names).size !== names.length) { $('#setup-error').textContent = '名字重复啦，请给每位玩家起个不同的名字。'; return; }
+    if(personal()&&(!Number.isInteger(state.self)||state.self<0||state.self>=state.names.length)){$('#setup-error').textContent='请选择本机玩家。';return;}
     if(personal()){try{R.dailySeed(state.date,state.offset);}catch(error){$('#setup-error').textContent=error.message;return;}}
     state.names = names;
     resetGame(); newRound();
   });
   app.addEventListener('click', event => {
+    const sharedLink=event.target.closest('[data-share-current]');
+    if(sharedLink){
+      event.preventDefault();
+      const notice=text=>{const target=$('#game-share-status');if(target)target.textContent=text;};
+      notice('可长按链接复制');
+      try{window.navigator?.clipboard?.writeText(sharedLink.getAttribute('href')).then(()=>notice('已复制'),()=>{});}catch{}
+      return;
+    }
     const button = event.target.closest('button');
     if (!button || button.disabled) return;
     if (button.hasAttribute('data-hold-secret')) { event.preventDefault(); return; }
@@ -311,16 +323,21 @@
         state.captainPlays=!state.captainPlays;
         if(state.captainPlays){if(!state.order.includes(captain()))state.order.push(captain());}else state.order=state.order.filter(id=>id!==captain());
         render();break;
-      case 'copy-settings': {
-        const field=$('#share-settings');field.focus();field.select?.();
-        try{window.navigator?.clipboard?.writeText(field.value).then(()=>{$('#settings-message').textContent='设置已复制。';},()=>{$('#settings-message').textContent='请长按设置文字复制。';});}catch{}
+      case 'copy-settings':
+      case 'copy-link': {
+        const field=$(type==='copy-link'?'#share-link':'#share-settings');field.focus();field.select?.();
+        try{window.navigator?.clipboard?.writeText(field.value).then(()=>{$('#settings-message').textContent=type==='copy-link'?'对局链接已复制。':'设置已复制。';},()=>{$('#settings-message').textContent='请长按设置文字复制。';});}catch{}
         $('#settings-message').textContent='可复制上方设置，发给其他玩家。';break;
       }
       case 'load-settings':
-        try{const config=personalConfig($('#join-settings').value,categories);Object.assign(state,config);state.deviceMode='personal';state.self=Math.min(state.self,state.names.length-1);render();$('#settings-message').textContent='已载入，请选择本机玩家。';}
+        try{const config=personalConfig($('#join-settings').value,categories);Object.assign(state,config);state.deviceMode='personal';state.self=-1;render();$('#settings-message').textContent='已载入，请选择本机玩家。';}
         catch(error){$('#settings-message').textContent='设置无效：'+error.message;}break;
       case 'score':
-        state.history.push({...score(state.order, answerCards()),...(personal()?{round:state.round,captain:captain()}:{} )}); state.stage = 'result'; render(true); break;
+        if(state.stage!=='sort'||personal()&&state.self!==captain())break;
+        revealConfirm.show({title:'揭晓所有人的数字？',message:'确认后会公开所有答题玩家的数字并计算本局结果。请确认大家都已回答，排序已经完成。',confirmLabel:'确认揭晓',cancelLabel:'继续排序',onConfirm:()=>{
+          if(state.stage!=='sort')return;
+          state.history.push({...score(state.order,answerCards()),...(personal()?{round:state.round,captain:captain()}:{} )});state.stage='result';render(true);
+        }});break;
       case 'next-round': newRound(); break;
       case 'continue-game':
         state.stage = ['topic', 'deal', 'sort', 'result'].includes(state.summaryReturnStage)
@@ -349,5 +366,18 @@
   function leaveGame() { resetGame(); state.stage = 'setup'; render(); }
   window.addEventListener('pagehide', leaveGame);
   window.addEventListener('pageshow', event => { if (event.persisted) leaveGame(); });
-  render();
+  function loadLink(){
+    try{
+      const raw=L.read(window.location.hash,'topten');if(raw===null)return '';
+      const config=personalConfig(raw,categories);
+      resetGame();Object.assign(state,config,{deviceMode:'personal',self:-1,stage:'setup'});
+      window.history?.replaceState(null,'',L.clear(window.location.href));
+      return '已载入分享的对局，请选择本机玩家后开始。';
+    }catch(error){return '链接载入失败：'+error.message;}
+  }
+  function linkNotice(message){
+    const target=$('#settings-message')||$('#setup-error');if(message&&target)target.textContent=message;
+  }
+  window.addEventListener('hashchange',()=>{const message=loadLink();render();linkNotice(message);});
+  const linkMessage=loadLink();render();linkNotice(linkMessage);
 })();

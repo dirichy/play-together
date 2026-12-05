@@ -40,3 +40,15 @@ SHA-256 序列根据种子与内部块编号生成摘要，缓存其中的 8 个
 ## 验证
 
 测试：`node lib/random.test.cjs`。覆盖 SHA-256 标准向量、对照 Node 原生摘要、UTF-8/补位边界、固定序列、无状态取值、日期偏移、拒绝采样与无浏览器 crypto 环境。只有同步 SHA-256 这一套哈希实现。
+
+## 对局链接
+
+`session-link.js` 独立提供 `PartyLink.create(baseUrl, gameId, dataString)`、`read(location.hash, gameId)` 和 `clear(url)`，Node 可直接 require。数据放在 URL 的 `#game=…&data=…` 中，保留域名、子路径和查询参数，不向服务器上传局号。生成与解析不依赖随机库。游戏负责验证数据及决定打开后的用途。成功载入后移除 hash，让后续刷新遵循本机状态，避免旧链接覆盖已经推进的局。复制文本仍是备用入口。
+
+## 危险操作确认
+
+`confirm.js` 提供同步的 `PartyConfirm.attach({dialog, title, message, accept, cancel})`。传入页面自己的 DOM 元素，游戏自行决定样式；返回 `show({title, message, onConfirm, confirmLabel, cancelLabel})` 和 `dismiss()`，不返回 Promise。
+
+只有点确认才执行一次回调。取消、Esc、关闭或主动 dismiss 都清除待执行操作；重新打开会替换旧回调，默认焦点放在取消按钮。文字通过 textContent 写入。适用于揭晓全部数字、切换身份视角、重开等低频危险操作，不用于每次普通点击。
+
+行动代号和脑洞量表已复用。测试：`node lib/confirm.test.cjs`。

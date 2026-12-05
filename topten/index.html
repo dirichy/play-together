@@ -7,7 +7,7 @@
   <meta name="description" content="脑洞量表：手机传阅或各看各的数字，用离谱答案寻找彼此的默契。">
   <title>脑洞量表 · TOP TEN</title>
   <link rel="stylesheet" href="style.css">
-  <script src="../lib/sha256.js" defer></script><script src="../lib/random.js" defer></script><script src="../data/catalog.js" defer></script>
+  <script src="../lib/confirm.js" defer></script><script src="../lib/session-link.js" defer></script><script src="../lib/sha256.js" defer></script><script src="../lib/random.js" defer></script><script src="../data/catalog.js" defer></script>
   <script src="../data/questions/scale/general.js" defer></script>
   <script src="../data/questions/scale/acting.js" defer></script>
   <script src="../data/questions/scale/adult.js" defer></script>
@@ -47,6 +47,10 @@
   <dialog id="exit-dialog">
     <h2>结束这场游戏？</h2><p class="muted">查看已完成轮次的累计成绩。之后可以继续本场，或返回准备重新开始。</p>
     <div class="actions"><button class="secondary" id="cancel-exit">继续玩</button><button class="primary" id="confirm-exit">查看本场成绩</button></div>
+  </dialog>
+  <dialog id="reveal-dialog" aria-labelledby="reveal-title" aria-describedby="reveal-text">
+    <h2 id="reveal-title"></h2><p id="reveal-text" class="muted"></p>
+    <div class="actions"><button id="cancel-reveal" class="secondary">继续排序</button><button id="confirm-reveal" class="primary">确认揭晓</button></div>
   </dialog>
   <noscript>请开启 JavaScript 来玩脑洞量表。</noscript>
 </body>
