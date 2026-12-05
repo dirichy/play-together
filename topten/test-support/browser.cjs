@@ -55,8 +55,8 @@ function mount(storage=new Map(),href='https://example.test/games/topten/') {
   win.cancelAnimationFrame=id=>frames.delete(id);
   win.scrollBy=(x,y)=>{win.scrollY=Math.max(0,win.scrollY+y);};
   const context=vm.createContext({window:win,document:doc,URL,URLSearchParams,TextEncoder,TextDecoder,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},console});
-  for(const file of ['../lib/confirm.js','../lib/session-link.js','../lib/sha256.js','../lib/random.js','../data/catalog.js','../data/questions/scale/general.js','../data/questions/scale/acting.js','../data/questions/scale/adult.js','../data/questions/scale/improv.js','game.js','dom.js','sort.js','app.js']){
-    win.PartyConfirm=context.PartyConfirm;win.PartyLink=context.PartyLink;win.PartyData=context.PartyData;win.PartyRandom=context.PartyRandom;
+  for(const file of ['../lib/confirm.js','../lib/session-link.js','../lib/sha256.js','../lib/random.js','../data/catalog.js','../data/questions/scale/general.js','../data/questions/scale/acting.js','../data/questions/scale/adult.js','../data/questions/scale/improv.js','../lib/players.js','../lib/secret.js','game.js','dom.js','sort.js','app.js']){
+    win.PartyPlayers=context.PartyPlayers;win.PartySecret=context.PartySecret;win.PartyConfirm=context.PartyConfirm;win.PartyLink=context.PartyLink;win.PartyData=context.PartyData;win.PartyRandom=context.PartyRandom;
     if(file==='app.js'){win.TopTenGame=context.TopTenGame;win.TopTenDOM=context.TopTenDOM;win.TopTenSort=context.TopTenSort;}
     let source=fs.readFileSync(base+file,'utf8');
     if(file==='app.js')source=source.replace(/\}\)\(\);\s*$/, 'window.__testState = () => state; })();');

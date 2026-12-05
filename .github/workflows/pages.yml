@@ -29,6 +29,11 @@ jobs:
           node-version: '22'
       - name: Check game rules and DOM updates
         run: |
+          node --check lib/players.js
+          node --check lib/secret.js
+          node --check fakeartist/core.js
+          node --check fakeartist/canvas.js
+          node --check fakeartist/app.js
           node --check lib/confirm.js
           node --check lib/session-link.js
           node --check lib/sha256.js
@@ -39,7 +44,7 @@ jobs:
           node --check decrypto/core.js
           node --check decrypto/machine.js
           node --check decrypto/board.js
-          node --test lib/*.test.cjs data/*.test.cjs topten/*.test.cjs decrypto/*.test.cjs codenames/*.test.cjs
+          node --test lib/*.test.cjs data/*.test.cjs topten/*.test.cjs decrypto/*.test.cjs codenames/*.test.cjs fakeartist/*.test.cjs
       - name: Build and validate public site
         run: |
           python3 scripts/build.py

@@ -47,3 +47,13 @@
 !lib/session-link.js
 
 !lib/confirm.js
+
+!lib/players.js
+!lib/players.css
+!lib/secret.js
+!fakeartist/
+!fakeartist/index.html
+!fakeartist/style.css
+!fakeartist/core.js
+!fakeartist/canvas.js
+!fakeartist/app.js

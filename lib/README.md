@@ -1,6 +1,6 @@
 # 通用基础库
 
-只放游戏无关的能力，不存词库、玩家、轮次或界面状态。浏览器按顺序加载 `lib/sha256.js`、`lib/random.js`，得到 `PartyRandom`；Node 使用 `require('./random.js')`。无需安装依赖。
+只放游戏无关的能力，不存词库、各游戏的玩家名单、轮次或界面状态。浏览器按顺序加载 `lib/sha256.js`、`lib/random.js`，得到 `PartyRandom`；Node 使用 `require('./random.js')`。无需安装依赖。
 
 **所有哈希、取值、洗牌接口都是同步的**，不返回 Promise。SHA-256 为本地纯 JavaScript 实现，按 FIPS 180-4 计算 UTF-8 文本，不依赖异步 Web Crypto 或 HTTPS。仅 `secureInt` 随机源使用 Web Crypto 的同步 `getRandomValues`。
 
@@ -52,3 +52,11 @@ SHA-256 序列根据种子与内部块编号生成摘要，缓存其中的 8 个
 只有点确认才执行一次回调。取消、Esc、关闭或主动 dismiss 都清除待执行操作；重新打开会替换旧回调，默认焦点放在取消按钮。文字通过 textContent 写入。适用于揭晓全部数字、切换身份视角、重开等低频危险操作，不用于每次普通点击。
 
 行动代号和脑洞量表已复用。测试：`node lib/confirm.test.cjs`。
+
+## 玩家设置与秘密传阅
+
+`players.js` 提供 `PartyPlayers`：共享十种玩家颜色、`normalizeColors(count, preferred)`、默认名字 `name(names,id)`、颜色样式 `colorStyle(colors,id)`、名字与颜色字段 `fields(names,colors)`、增减玩家 `resize(names,colors,count)`、颜色互换 `chooseColor(colors,id,chosen)` 和 `attachColorPicker(...)`。后者接收游戏自己的弹窗元素、`getPlayers()` 和 `onChange(colors)`，返回 `show(id)`。配套 `players.css` 提供字段与选色按钮样式，游戏可以覆盖尺寸。游戏负责人数限制、名单验证和各自存储；公共模块不持有全局名单。脑洞量表与冒牌艺术家共同使用。
+
+`secret.js` 提供 `PartySecret.attach(container, {enabled, onReveal, onRelease, onCancel})`。容器内使用 `[data-hold-secret]` 标记按钮，支持主指针和空格/Enter；正常松手才调用 `onRelease`，滑出、失焦、取消、切后台、离页调用 `onCancel`，不会自动交给下一人。返回 `clear()` 静默清除按住状态、`cancel()` 清除并通知游戏隐藏。只保存当前手势，不持有秘密内容或玩家序号。游戏负责固定卡片与按钮尺寸、显示/隐藏秘密和前后玩家导航；同一套交互可用于发数字、发词，也能用于每人一台模式的反复查看。
+
+相关测试：`node --test lib/players.test.cjs lib/secret.test.cjs topten/app.test.cjs`。

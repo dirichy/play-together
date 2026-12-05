@@ -59,8 +59,8 @@ test('dealing starts with the captain or next player and wraps around the player
   assert.deepEqual(deal(4, 3, false).map(c => c.id), [0, 1, 2]);
 });
 
-test('player colors migrate old settings and preserve valid unique choices', () => {
-  const { normalizeColors, PLAYER_COLORS } = require('./game.js');
+test('shared player colors preserve valid unique choices', () => {
+  const { normalizeColors, PLAYER_COLORS } = require('../lib/players.js');
   assert.equal(new Set(normalizeColors(10)).size, 10);
   assert.deepEqual(normalizeColors(3, ['blue','orange','blue']), ['blue','orange','green']);
   assert.deepEqual(normalizeColors(3, ['invalid','green','red']), ['orange','green','red']);

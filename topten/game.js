@@ -1,6 +1,8 @@
 /* Shared, dependency-free game rules. */
 (function (root) {
   'use strict';
+  const P=typeof module!=='undefined'&&module.exports?require('../lib/players.js'):root.PartyPlayers;
+  const {normalizeColors}=P;
   const R=typeof module!=='undefined'&&module.exports?require('../lib/random.js'):root.PartyRandom;
   function shuffle(values,random=Math.random){return R.shuffle(values,count=>Math.floor(random()*count));}
   function deal(playerCount, captain, captainPlays = false) {
@@ -16,33 +18,6 @@
     const total = order.length * (order.length - 1) / 2;
     for (let i = 0; i < order.length; i++) for (let j = i + 1; j < order.length; j++) if (numbers.get(order[i]) < numbers.get(order[j])) correct++;
     return { correct, total, percent: total ? Math.round(correct / total * 100) : 100, perfect: correct === total };
-  }
-  const PLAYER_COLORS = [
-    { id: 'green', name: '森林绿', color: '#32694d', tint: '#e6f0e8' },
-    { id: 'orange', name: '橘子橙', color: '#b65d20', tint: '#fbecdf' },
-    { id: 'blue', name: '海洋蓝', color: '#356bb3', tint: '#e6eefb' },
-    { id: 'pink', name: '莓果粉', color: '#b34b7d', tint: '#f9e6ef' },
-    { id: 'purple', name: '葡萄紫', color: '#8053a8', tint: '#eee6f7' },
-    { id: 'gold', name: '蜂蜜金', color: '#97700d', tint: '#f8f0d3' },
-    { id: 'teal', name: '湖水青', color: '#217b7b', tint: '#def1ef' },
-    { id: 'red', name: '番茄红', color: '#bb4444', tint: '#fbe6e3' },
-    { id: 'slate', name: '石板灰', color: '#536477', tint: '#e8edf1' },
-    { id: 'olive', name: '橄榄绿', color: '#6c762e', tint: '#eff1dd' },
-  ];
-  function normalizeColors(count, preferred = []) {
-    const available = PLAYER_COLORS.map(c => c.id);
-    // Reserve valid existing choices before filling empty or duplicate slots.
-    const used = new Set();
-    const result = Array.from({ length: count }, (_, i) => {
-      const id = preferred[i];
-      if (available.includes(id) && !used.has(id)) { used.add(id); return id; }
-      return null;
-    });
-    return result.map(id => {
-      if (id) return id;
-      const free = available.find(candidate => !used.has(candidate));
-      used.add(free); return free;
-    });
   }
   function personalRound(questions,{date,offset=0,playerCount,categories,names=[]}){
     const session=R.dailySeed(date,offset);
@@ -67,7 +42,7 @@
     if(!Array.isArray(data.categories)||!data.categories.length||data.categories.some(category=>!availableCategories.includes(category)))throw new Error('题库分类无效。');
     return {date:data.date,offset:data.offset,names:data.names.map(name=>name.trim()),colors:normalizeColors(data.names.length,Array.isArray(data.colors)?data.colors:[]),categories:[...new Set(data.categories)]};
   }
-  const api = { shuffle, deal, score, PLAYER_COLORS, normalizeColors, personalRound, personalConfig };
+  const api = { shuffle, deal, score, personalRound, personalConfig };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TopTenGame = api;
 })(globalThis);

@@ -3,7 +3,9 @@
   const $ = selector => document.querySelector(selector);
   const app = $('#app');
   const revealConfirm=window.PartyConfirm.attach({dialog:$('#reveal-dialog'),title:$('#reveal-title'),message:$('#reveal-text'),accept:$('#confirm-reveal'),cancel:$('#cancel-reveal')});
-  const { shuffle, deal, score, PLAYER_COLORS, normalizeColors, personalRound, personalConfig } = window.TopTenGame;
+  const { shuffle, deal, score, personalRound, personalConfig } = window.TopTenGame;
+  const P=window.PartyPlayers;
+  const {normalizeColors}=P;
   const questions = window.PartyData.select(['scale/general','scale/acting','scale/adult','scale/improv']);
   const categories = [...new Set(questions.map(q => q.category))];
   const SAVE_KEY = 'topten-local-v1', PERSONAL_KEY='topten-personal-settings';
@@ -11,9 +13,8 @@
   const escape = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
   let state = { stage: 'setup', names: ['', '', '', ''], categories: ['普通'], captainPlays: true, round: 0, history: [], used: [], reader: 0, cards: [], order: [], question: null, deviceMode:'shared',date:R.localDate(),offset:0,self:0,captainViewed:false,signature:'' };
   let revealed = false;
-  let hold = null;
+  let captainHolding = false;
   let pointerSort = null;
-  let colorPlayer = null;
   let storageAvailable = true;
   try {
     const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
@@ -34,9 +35,8 @@
     const link=$('#share-link');if(link)link.value=L.create(window.location.href,'topten',JSON.stringify(sessionConfig()));
     try { localStorage.setItem(SAVE_KEY, JSON.stringify({ names: state.names, categories: state.categories, colors: state.colors }));localStorage.setItem(PERSONAL_KEY,JSON.stringify({deviceMode:state.deviceMode,date:state.date,offset:state.offset,self:state.self})); } catch { storageAvailable = false; }
   }
-  const name = id => state.names[id].trim() || `玩家 ${id + 1}`;
-  const color = id => PLAYER_COLORS.find(c => c.id === state.colors[id]);
-  const colorStyle = id => `--player-color:${color(id).color};--player-tint:${color(id).tint}`;
+  const name = id => P.name(state.names,id);
+  const colorStyle = id => P.colorStyle(state.colors,id);
   const badge = id => `<span class="player-badge" style="${colorStyle(id)}">${escape(name(id))}</span>`;
   const captain = () => personal()?state.offset%state.names.length:(state.round-1)%state.names.length;
   const personal=()=>state.deviceMode==='personal';
@@ -86,7 +86,7 @@
     const selectedCount = questions.filter(q => state.categories.includes(q.category)).length;
     return `<form id="setup-form" class="setup-panel">
       <section class="device-settings"><div class="mode-switch"><button type="button" data-mode="shared" aria-pressed="${!personal()}">一台手机传阅</button><button type="button" data-mode="personal" aria-pressed="${personal()}">每人一台手机</button></div>${personal()?`<div class="personal-setup"><label>日期<input id="session-date" type="date" value="${escape(state.date)}" required></label><label>局号<input id="session-offset" type="number" min="0" step="1" value="${state.offset}" required></label><label>本机玩家<select id="setup-self">${selfOptions()}</select></label></div><p class="tiny">各手机用相同名单、日期局号与题库；每人选择自己。</p>`:''}</section>
-      <section class="setup-players"><div class="panel-title"><h2>谁来一起玩？</h2><div class="count-control"><button type="button" class="icon-button" data-action="remove-player" aria-label="减少玩家" ${state.names.length <= 3 ? 'disabled' : ''}>−</button><span>${state.names.length} 人</span><button type="button" class="icon-button" data-action="add-player" aria-label="增加玩家" ${state.names.length >= 10 ? 'disabled' : ''}>+</button></div></div><div class="players-grid">${state.names.map((n, i) => `<div class="player-input" style="${colorStyle(i)}"><button type="button" class="player-color-button" data-color-player="${i}" aria-label="为${escape(name(i))}选择颜色，当前${color(i).name}" title="选择颜色：${color(i).name}">${i + 1}</button><input name="player-${i}" data-player="${i}" aria-label="玩家 ${i + 1} 的名字" placeholder="玩家 ${i + 1}" maxlength="16" autocomplete="off" value="${escape(n)}"></div>`).join('')}</div><p class="tiny">点名字旁的色块选择颜色。按顺序轮流当队长，不填名字也能玩。</p></section>
+      <section class="setup-players"><div class="panel-title"><h2>谁来一起玩？</h2><div class="count-control"><button type="button" class="icon-button" data-action="remove-player" aria-label="减少玩家" ${state.names.length <= 3 ? 'disabled' : ''}>−</button><span>${state.names.length} 人</span><button type="button" class="icon-button" data-action="add-player" aria-label="增加玩家" ${state.names.length >= 10 ? 'disabled' : ''}>+</button></div></div><div class="players-grid">${P.fields(state.names,state.colors)}</div><p class="tiny">点名字旁的色块选择颜色。按顺序轮流当队长，不填名字也能玩。</p></section>
       <section class="setup-options"><h2>今天开什么脑洞？</h2><div class="category-list">${categories.map(c => `<button class="chip" type="button" data-category="${escape(c)}" aria-pressed="${state.categories.includes(c)}">${escape(c)}</button>`).join('')}</div><p class="tiny">已选 ${selectedCount} 道题 · 支持多选</p>${state.categories.includes('欲语还休') ? '<p class="tiny">「欲语还休」包含成人或私密话题，请确认大家都愿意参与。</p>' : '<p class="tiny">先从「普通」开始，让脑洞慢慢热起来。</p>'}<div id="setup-error" class="error" role="alert"></div></section>
       <div class="setup-bottom"><p class="tiny">轮数不限 · 每轮换一位队长<br>${storageAvailable ? '名单、颜色和题库选择会保留' : '浏览器存储不可用，设置无法保存'}</p><button type="submit" class="primary">人齐了，开玩！</button></div>
     </form>${personal()?personalSharing():''}<section class="intro">
@@ -110,7 +110,7 @@
   }
   function gameView() {
     const step = state.stage === 'topic' || state.stage === 'deal' ? 0 : state.stage === 'sort' ? 1 : 2;
-    return `<div class="game-top"><div><div class="round-label">${personal()?'局号 '+state.offset:'第 '+state.round+' 局'}</div><div class="tiny">已完成 ${state.history.length} 局</div></div><div class="game-meta">本局队长 ${badge(captain())}<br><button class="text-button" data-action="exit">结束本场</button></div></div><nav class="stepper" aria-label="游戏进度">${['秘密领数字', '回答与排序', '揭晓脑洞'].map((s, i) => `<span class="${i === step ? 'active' : ''}" ${i === step ? 'aria-current="step"' : ''}>${i + 1} · ${s}</span>`).join('')}</nav>${state.stage === 'result' ? resultView() + questionView() : questionView() + (personal() && state.stage==='topic' ? personalView() : state.stage === 'topic' || hold?.captain ? topicView() : state.stage === 'deal' ? dealView() : sortView())}`;
+    return `<div class="game-top"><div><div class="round-label">${personal()?'局号 '+state.offset:'第 '+state.round+' 局'}</div><div class="tiny">已完成 ${state.history.length} 局</div></div><div class="game-meta">本局队长 ${badge(captain())}<br><button class="text-button" data-action="exit">结束本场</button></div></div><nav class="stepper" aria-label="游戏进度">${['秘密领数字', '回答与排序', '揭晓脑洞'].map((s, i) => `<span class="${i === step ? 'active' : ''}" ${i === step ? 'aria-current="step"' : ''}>${i + 1} · ${s}</span>`).join('')}</nav>${state.stage === 'result' ? resultView() + questionView() : questionView() + (personal() && state.stage==='topic' ? personalView() : state.stage === 'topic' || captainHolding ? topicView() : state.stage === 'deal' ? dealView() : sortView())}`;
   }
   function topicView() { return dealView(true); }
   function dealView(topic = false) {
@@ -204,64 +204,19 @@
     } else if (button.hasAttribute('data-action')) action(button.dataset.action);
     else if (button.hasAttribute('data-move')) move(Number(button.dataset.move), Number(button.dataset.direction));
   });
-  function clearHold() {
-    const finished = hold;
-    hold = null;
-    if (finished?.kind === 'pointer' && finished.button.hasPointerCapture?.(finished.id)) finished.button.releasePointerCapture(finished.id);
-  }
-  function finishHold() {
-    if(personal()){conceal();return;}
-    if (!hold || !revealed || state.stage !== 'deal') return;
-    clearHold();
-    action('hide-next');
-  }
-  function startHold(event, kind) {
-    const button = event.target.closest('[data-hold-secret]');
-    if (hold || !button || button.disabled || !['topic','deal'].includes(state.stage)) return;
-    if (kind === 'pointer' && (event.isPrimary === false || (event.button !== undefined && event.button !== 0))) return;
-    if (kind === 'key' && (![' ','Enter'].includes(event.key) || event.repeat)) return;
-    event.preventDefault();
-    hold = {button, kind, id: kind === 'pointer' ? event.pointerId : event.key, captain: !personal()&&state.stage === 'topic'};
-    if (kind === 'pointer') button.setPointerCapture?.(event.pointerId);
-    if(personal()){if(state.self===captain())state.captainViewed=true;revealed=true;render();return;}
-    if (hold.captain) action('captain-draw');
-    else { revealed = true; render(); }
-  }
-  app.addEventListener('pointerdown', event => startHold(event, 'pointer'));
-  app.addEventListener('keydown', event => startHold(event, 'key'));
-  document.addEventListener('pointerup', event => { if (hold?.kind === 'pointer' && hold.id === event.pointerId) finishHold(); });
-  document.addEventListener('pointercancel', event => { if (hold?.kind === 'pointer' && hold.id === event.pointerId) conceal(); });
-  document.addEventListener('keyup', event => { if (hold?.kind === 'key' && hold.id === event.key) { event.preventDefault(); finishHold(); } });
-  document.addEventListener('pointermove', event => {
-    if (hold?.kind !== 'pointer' || hold.id !== event.pointerId) return;
-    const r = hold.button.getBoundingClientRect();
-    if (event.clientX < r.left || event.clientX > r.left + r.width || event.clientY < r.top || event.clientY > r.top + r.height) conceal();
+  const secret=window.PartySecret.attach(app,{
+    enabled:()=>['topic','deal'].includes(state.stage),
+    onReveal:()=>{
+      if(personal()){if(state.self===captain())state.captainViewed=true;revealed=true;render();}
+      else if(state.stage==='topic'){captainHolding=true;action('captain-draw');}
+      else {revealed=true;render();}
+    },
+    onRelease:()=>{if(personal())conceal();else if(revealed&&state.stage==='deal')action('hide-next');},
+    onCancel:()=>conceal(),
   });
-  app.addEventListener('pointerout', event => { if (hold?.kind === 'pointer' && event.target === hold.button && !hold.button.contains(event.relatedTarget)) conceal(); });
-  app.addEventListener('lostpointercapture', event => { if (hold?.kind === 'pointer' && hold.id === event.pointerId) conceal(); });
-  app.addEventListener('focusout', () => { if (hold) conceal(); });
-  app.addEventListener('contextmenu', event => { if (event.target.closest('[data-hold-secret]')) event.preventDefault(); });
-  function showColors(id) {
-    colorPlayer = id;
-    $('#color-title').textContent = `给${name(id)}选个颜色`;
-    $('#color-options').innerHTML = PLAYER_COLORS.map(c => {
-      const owner = state.colors.indexOf(c.id);
-      return `<button type="button" class="color-choice" data-color="${c.id}" style="--player-color:${c.color};--player-tint:${c.tint}" aria-pressed="${state.colors[id] === c.id}"><span class="color-swatch" aria-hidden="true"></span><strong>${c.name}</strong><small>${owner === id ? '当前颜色' : owner >= 0 ? `与${escape(name(owner))}交换` : '可选择'}</small></button>`;
-    }).join('');
-    $('#color-dialog').showModal();
-  }
-  $('#close-colors').addEventListener('click', () => $('#color-dialog').close());
-  $('#color-options').addEventListener('click', event => {
-    const button = event.target.closest('[data-color]');
-    if (!button || colorPlayer === null) return;
-    const chosen = button.dataset.color;
-    if (!PLAYER_COLORS.some(c => c.id === chosen)) return;
-    const owner = state.colors.indexOf(chosen);
-    if (owner >= 0) state.colors[owner] = state.colors[colorPlayer];
-    state.colors[colorPlayer] = chosen;
-    $('#color-dialog').close();
-    render();
-  });
+  function clearHold(){secret.clear();captainHolding=false;}
+  const picker=P.attachColorPicker({dialog:$('#color-dialog'),title:$('#color-title'),options:$('#color-options'),close:$('#close-colors'),getPlayers:()=>state,onChange:colors=>{state.colors=colors;render();}});
+  function showColors(id){picker.show(id);}
   pointerSort = window.TopTenSort.attachPointerSort(app, {
     isEnabled: () => state.stage === 'sort',
     getOrder: () => state.order,
@@ -281,8 +236,8 @@
   }
   function action(type) {
     switch (type) {
-      case 'add-player': if (state.names.length < 10) state.names.push(''); state.colors = normalizeColors(state.names.length, state.colors); render(); break;
-      case 'remove-player': if (state.names.length > 3) state.names.pop();state.self=Math.min(state.self,state.names.length-1); state.colors = normalizeColors(state.names.length, state.colors); render(); break;
+      case 'add-player': Object.assign(state,P.resize(state.names,state.colors,Math.min(10,state.names.length+1))); render(); break;
+      case 'remove-player': Object.assign(state,P.resize(state.names,state.colors,Math.max(3,state.names.length-1)));state.self=Math.min(state.self,state.names.length-1); render(); break;
       case 'skip':
         if(personal()){skipQuestion();break;}
         if (state.stage === 'topic') skipQuestion();

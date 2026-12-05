@@ -32,7 +32,7 @@ const availableTypes = window.PartyData.catalog.filter(type => type.format === '
 
 `select` 合并已加载类型，重复选择同一类型只合并一次；未加载的类型会报错。将返回的条目视为只读；游戏需要附加分组、随机顺序等属性时自行复制/转换，不修改共享条目。Node 可直接 `require` 数据包，返回相同格式的数组。
 
-当前脑洞量表选择四类量表题，行动代号与谍报风云共用中文词语；谍报风云在游戏内转换为其发牌逻辑所需的对象。类型、来源与游戏状态各自独立。
+当前脑洞量表选择四类量表题，行动代号、谍报风云与冒牌艺术家共用中文词语；谍报风云在游戏内转换为其发牌逻辑所需的对象。类型、来源与游戏状态各自独立。
 
 ## 来源与更新
 
@@ -41,4 +41,4 @@ const availableTypes = window.PartyData.catalog.filter(type => type.format === '
 
 新增类型时创建独立包，并在 `catalog.js` 登记 ID、格式、标签、数量、来源和许可。新增游戏只引用合适类型，避免复制整份数据。新增运行时文件需加入 `scripts/build.py` 发布清单；Docker 的数据复制规则按目录提供。原始来源、说明、测试不发布到站点。
 
-检查：`node --test lib/*.test.cjs data/*.test.cjs topten/*.test.cjs decrypto/*.test.cjs codenames/*.test.cjs`，再运行构建与站点检查。
+检查：`node --test lib/*.test.cjs data/*.test.cjs topten/*.test.cjs decrypto/*.test.cjs codenames/*.test.cjs fakeartist/*.test.cjs`，再运行构建与站点检查。

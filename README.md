@@ -5,6 +5,8 @@
 - **[脑洞量表（Top Ten）](topten/README.md)**：3～10 人，一部手机传阅，1,200 道题，支持玩家颜色、触摸排序、队长参与、跳题和不限轮次的合作计分。
 - **[谍报风云（Decrypto）](decrypto/README.md)**：每队两台手机，独立的密码机与情报记录板。747 个去重中文词（采用 ZinkLu 词库）、可选换词点数、秘密密码、双方情报表、回合补录纠错及手动计分。
 
+- **[冒牌艺术家](fakeartist/README.md)**：4～10 人，一部手机秘密发词、轮流添画两轮，讨论指认不知道词语的冒牌者。
+
 网站为纯静态 HTML / CSS / JavaScript，无需账号、API Key、数据库或常驻应用后端。GitHub Pages 和自有服务器使用同一份部署产物。
 
 ## 本地试玩
@@ -123,6 +125,7 @@ assets/                     首页样式
 topten/                     脑洞量表与测试
 decrypto/                   谍报风云密码机、记录板与测试
 codenames/                  行动代号词阵、身份图与测试
+fakeartist/                 冒牌艺术家发词、画布与测试
 lib/                        通用随机、洗牌、日期局号与状态取值
 data/                       按内容类型整理的共享题库、词库与目录
 data/sources/               原始来源与许可（不发布）
@@ -144,7 +147,7 @@ deploy/                     Nginx 配置
 
 ```sh
 node --check topten/app.js
-node --test lib/*.test.cjs data/*.test.cjs topten/*.test.cjs decrypto/*.test.cjs codenames/*.test.cjs
+node --test lib/*.test.cjs data/*.test.cjs topten/*.test.cjs decrypto/*.test.cjs codenames/*.test.cjs fakeartist/*.test.cjs
 python3 scripts/build.py
 python3 scripts/check_site.py
 ```

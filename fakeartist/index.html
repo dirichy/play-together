@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="冒牌艺术家：一部手机，轮流添一笔，找出不知道词语的那个人。">
+  <title>冒牌艺术家 · 一起玩</title>
+  <link rel="stylesheet" href="../lib/players.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../lib/sha256.js" defer></script>
+  <script src="../lib/random.js" defer></script>
+  <script src="../lib/players.js" defer></script>
+  <script src="../lib/secret.js" defer></script>
+  <script src="../lib/confirm.js" defer></script>
+  <script src="../data/catalog.js" defer></script>
+  <script src="../data/words/common-zh.js" defer></script>
+  <script src="core.js" defer></script>
+  <script src="canvas.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><h1>冒牌艺术家</h1><a href="../index.html">游戏大厅</a></header>
+  <main id="app"></main>
+  <dialog id="color-dialog" aria-labelledby="color-title">
+    <div class="heading"><h2 id="color-title">选择颜色</h2><button type="button" id="close-colors" aria-label="关闭颜色选择">×</button></div>
+    <p class="muted">每人一种颜色，选择已占用的颜色会互换。</p><div id="color-options" class="color-options"></div>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <h2 id="confirm-title"></h2><p id="confirm-text"></p>
+    <div class="actions"><button id="cancel-confirm">继续玩</button><button id="accept-confirm" class="primary">确认</button></div>
+  </dialog>
+  <noscript>请开启 JavaScript 来玩冒牌艺术家。</noscript>
+</body>
+</html>
