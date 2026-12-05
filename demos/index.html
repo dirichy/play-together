@@ -8,13 +8,17 @@
 <script src="narration.js" defer></script><script src="scenarios.js" defer></script><script src="player.js" defer></script>
 </head>
 <body>
-<header><a href="../index.html">游戏大厅</a><label>看一局怎么玩<select id="game" aria-label="选择演示游戏"><option value="fakeartist">冒牌艺术家</option><option value="topten">脑洞量表</option><option value="decrypto">谍报风云</option><option value="codenames">行动代号</option></select></label><a id="play-game" href="../fakeartist/">自己玩</a></header>
 <main>
-<div class="scene-heading"><span id="device">演示手机</span><span class="tag">自动演示 · 临时数据</span></div>
+<div class="scene-heading"><span id="device">演示手机</span><span class="tag">自动演示 · 点任意处暂停</span></div>
 <div id="stage" class="stage" aria-label="游戏操作演示"><div id="frames"></div><div class="shield" aria-hidden="true"></div><span id="pointer" class="pointer" hidden aria-hidden="true"></span><div id="loading" class="loading" role="status">正在准备演示…</div></div>
-<section class="narration" aria-label="玩法讲解"><div class="step-heading"><strong id="step-title">准备演示</strong><span id="progress"></span></div><p id="caption" aria-live="polite">页面会自动操作游戏界面，可以随时暂停或返回上一步。</p></section>
-<div class="controls"><button id="previous" aria-label="上一步">上一步</button><button id="toggle" class="primary">暂停</button><button id="next" aria-label="下一步">下一步</button><button id="restart" aria-label="从头重播">重播</button></div>
-<div class="options"><label>跳到<select id="chapter" aria-label="选择演示步骤"></select></label><label>速度<select id="speed" aria-label="播放速度"><option value="1">正常</option><option value="1.5">1.5 倍</option><option value="2">2 倍</option></select></label></div>
-<p id="notice" class="notice" role="status">演示里的名字、身份和画作只在临时页面中使用，不会改动你的游戏存档。切到后台会暂停。</p>
+<section class="narration" aria-label="玩法讲解"><div class="step-heading"><strong id="step-title">准备演示</strong><span id="progress"></span></div><p id="caption" aria-live="polite">页面会自动演示。点击任意位置，暂停并打开播放菜单。</p></section>
 </main>
+<dialog id="playback-menu" aria-labelledby="menu-title">
+<h1 id="menu-title">播放菜单</h1>
+<label class="game-option">演示游戏<select id="game" aria-label="选择演示游戏"><option value="fakeartist">冒牌艺术家</option><option value="topten">脑洞量表</option><option value="decrypto">谍报风云</option><option value="codenames">行动代号</option></select></label>
+<div class="controls"><button id="previous" aria-label="上一步">上一步</button><button id="toggle" class="primary">继续播放</button><button id="next" aria-label="下一步">下一步</button><button id="restart" aria-label="从头重播">重播</button></div>
+<div class="options"><label>跳到<select id="chapter" aria-label="选择演示步骤"></select></label><label>速度<select id="speed" aria-label="播放速度"><option value="0.75">更慢</option><option value="1" selected>正常</option><option value="1.5">1.5 倍</option><option value="2">2 倍</option></select></label></div>
+<p id="notice" class="notice" role="status">演示使用临时数据，不会改动你的游戏存档。切到后台会暂停。</p>
+<nav><a href="../index.html">游戏大厅</a><a id="play-game" href="../fakeartist/">自己玩</a></nav>
+</dialog>
 </body></html>
