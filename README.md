@@ -7,6 +7,8 @@
 
 - **[冒牌艺术家](fakeartist/README.md)**：4～10 人，一部手机秘密发词、轮流添画两轮，讨论指认不知道词语的冒牌者。
 
+打开 [看一局怎么玩](demos/) 可在手机上观看四款游戏的主线自动演示，支持暂停、回看、跳步和调速，不影响本机游戏存档。实现与验证见 [演示播放器说明](demos/README.md)。
+
 网站为纯静态 HTML / CSS / JavaScript，无需账号、API Key、数据库或常驻应用后端。GitHub Pages 和自有服务器使用同一份部署产物。
 
 ## 本地试玩
@@ -134,6 +136,8 @@ scripts/check_site.py       检查发布范围与不同路径下的资源引用
 .github/workflows/pages.yml GitHub Pages 自动发布
 Dockerfile / compose.yaml   Docker 部署
 deploy/                     Nginx 配置
+docs/                       玩法演示与操作测试约定
+demos/                      手机自动演示播放器与主线操作
 .dev/                       开发参考（不提交、不发布）
 ```
 
@@ -141,13 +145,15 @@ deploy/                     Nginx 配置
 
 题库与词库独立于游戏，类型、格式、来源与复用方式见 [共享数据目录](data/README.md)。游戏按类型选用数据，不复制题库。
 
+玩法说明与用户操作测试按 [玩法演示与操作测试约定](docs/game-demos.md) 编排：一份剧本描述真实玩家操作、可见结果、旁白与检查点，自动化和演示沿用同一条主线。四款游戏各自维护完整剧本，包含教学主线与补充短场景，入口见该文档中的剧本索引。
+
 新增游戏时，在首页增加入口，并将游戏资源加入 `scripts/build.py` 的 `PUBLIC_FILES`。构建采用明确的文件列表，避免把参考仓库或本机文件发布出去。
 
 验证：
 
 ```sh
 node --check topten/app.js
-node --test lib/*.test.cjs data/*.test.cjs topten/*.test.cjs decrypto/*.test.cjs codenames/*.test.cjs fakeartist/*.test.cjs
+node --test lib/*.test.cjs data/*.test.cjs topten/*.test.cjs decrypto/*.test.cjs codenames/*.test.cjs fakeartist/*.test.cjs demos/*.test.cjs
 python3 scripts/build.py
 python3 scripts/check_site.py
 ```

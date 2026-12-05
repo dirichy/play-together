@@ -8,6 +8,11 @@ COPY topten/index.html topten/style.css topten/game.js topten/dom.js topten/sort
 COPY decrypto/index.html decrypto/machine.html decrypto/board.html decrypto/style.css decrypto/core.js decrypto/machine.js decrypto/board.js ./decrypto/
 COPY codenames/index.html codenames/style.css codenames/core.js codenames/app.js ./codenames/
 COPY fakeartist/index.html fakeartist/style.css fakeartist/core.js fakeartist/canvas.js fakeartist/app.js ./fakeartist/
+COPY demos/index.html demos/style.css demos/frame.js demos/scenarios.js demos/player.js ./demos/
+COPY topten/demo.md ./topten/
+COPY decrypto/demo.md ./decrypto/
+COPY codenames/demo.md ./codenames/
+COPY fakeartist/demo.md ./fakeartist/
 COPY data/catalog.js ./data/
 COPY data/questions/scale/*.js ./data/questions/scale/
 COPY data/words/*.js ./data/words/

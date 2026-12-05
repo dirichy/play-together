@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#253e36"><title>行动代号 · 一起玩</title><link rel="stylesheet" href="style.css"><script src="../lib/confirm.js" defer></script><script src="../lib/session-link.js" defer></script><script src="../lib/sha256.js" defer></script><script src="../lib/random.js" defer></script><script src="../data/catalog.js" defer></script><script src="../data/words/common-zh.js" defer></script><script src="core.js" defer></script><script src="app.js" defer></script></head>
-<body><header><a href="../">一起玩</a><h1>行动代号</h1><button id="new-game" class="text-button">重开</button></header>
+<body><header><a href="../">一起玩</a><h1>行动代号</h1><a class="text-button" href="../demos/?game=codenames">看一局</a><button id="new-game" class="text-button">重开</button></header>
 <main><p id="storage-warning" class="warning" role="alert" hidden>无法保存，请勿关闭或刷新页面。</p>
 <nav class="view-switch" aria-label="本机用途"><button data-view-button="table" aria-pressed="true">桌面词阵</button><button data-view-button="key" aria-pressed="false">队长身份图</button></nav>
 <section class="score" aria-label="剩余特工"><span class="red">红队 <strong id="red-left">9</strong></span><span id="first-label"></span><span class="blue">蓝队 <strong id="blue-left">8</strong></span></section>

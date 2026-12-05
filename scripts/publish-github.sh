@@ -19,7 +19,7 @@ node --check topten/app.js
 node --check decrypto/core.js
 node --check decrypto/machine.js
 node --check decrypto/board.js
-node --test lib/*.test.cjs data/*.test.cjs topten/*.test.cjs decrypto/*.test.cjs codenames/*.test.cjs fakeartist/*.test.cjs
+node --test lib/*.test.cjs data/*.test.cjs topten/*.test.cjs decrypto/*.test.cjs codenames/*.test.cjs fakeartist/*.test.cjs demos/*.test.cjs
 python3 scripts/build.py
 python3 scripts/check_site.py
 
@@ -77,8 +77,8 @@ if git ls-files --error-unmatch topten.csv >/dev/null 2>&1; then
 fi
 git add -- .gitignore .dockerignore .github/workflows/pages.yml README.md index.html assets/home.css \
     Dockerfile compose.yaml deploy/nginx.conf deploy/nginx-host.conf \
-    scripts/build.py scripts/check_site.py scripts/publish-github.sh \
-    lib codenames fakeartist data topten/index.html topten/style.css \
+    scripts/build.py scripts/check_site.py scripts/publish-github.sh scripts/check_demos_browser.cjs \
+    docs demos lib codenames fakeartist data topten/demo.md decrypto/demo.md topten/index.html topten/style.css \
     topten/app.js topten/game.js topten/dom.js topten/sort.js topten/README.md \
     topten/game.test.cjs topten/dom.test.cjs topten/app.test.cjs \
     topten/test-support/node.cjs topten/test-support/browser.cjs \

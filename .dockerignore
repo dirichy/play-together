@@ -57,3 +57,14 @@
 !fakeartist/core.js
 !fakeartist/canvas.js
 !fakeartist/app.js
+
+!demos/
+!demos/index.html
+!demos/style.css
+!demos/frame.js
+!demos/scenarios.js
+!demos/player.js
+!topten/demo.md
+!decrypto/demo.md
+!codenames/demo.md
+!fakeartist/demo.md
