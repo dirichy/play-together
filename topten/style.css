@@ -18,16 +18,16 @@
 .deal-panel .secret-number{font-size:78px;line-height:1}.deal-panel .secret-caption{margin-top:6px;line-height:1.4}
 .deal-panel [data-hold-secret],.deal-panel>.secondary{height:48px;min-height:48px;max-height:48px;white-space:nowrap;overflow:hidden}
 @media(max-width:700px){
-  body:is([data-stage=topic],[data-stage=deal],[data-stage=sort]){height:100svh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  body:is([data-stage=topic],[data-stage=deal]){height:100svh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
   body:is([data-stage=topic],[data-stage=deal],[data-stage=sort])>.topbar{width:100%;padding:5px 12px;min-height:44px;flex-shrink:0;gap:8px}
   body:is([data-stage=topic],[data-stage=deal],[data-stage=sort]) .brand{font-size:14px;gap:7px}
   body:is([data-stage=topic],[data-stage=deal],[data-stage=sort]) .brand-icon{height:29px;width:29px;border-radius:8px;font-size:17px}
   body:is([data-stage=topic],[data-stage=deal],[data-stage=sort]) .brand small{display:none}
   body:is([data-stage=topic],[data-stage=deal],[data-stage=sort]) .header-actions{gap:13px}
   body:is([data-stage=topic],[data-stage=deal],[data-stage=sort]) .header-actions .text-button{font-size:12px;padding:6px 0}
-  body:is([data-stage=topic],[data-stage=deal],[data-stage=sort])>#app{width:100%;max-width:none;min-height:0;flex:1;padding:6px 10px max(8px,env(safe-area-inset-bottom));overflow:hidden}
+  body:is([data-stage=topic],[data-stage=deal])>#app{width:100%;max-width:none;min-height:0;flex:1;padding:6px 10px max(8px,env(safe-area-inset-bottom));overflow:hidden}
   body:is([data-stage=topic],[data-stage=deal],[data-stage=sort])>footer{display:none}
-  body:is([data-stage=topic],[data-stage=deal],[data-stage=sort]) .game-layout{height:100%;min-height:0;display:grid;grid-template-rows:auto auto minmax(85px,1fr) auto;gap:6px}
+  body:is([data-stage=topic],[data-stage=deal]) .game-layout{height:100%;min-height:0;display:grid;grid-template-rows:auto auto minmax(85px,1fr) auto;gap:6px}
   body:is([data-stage=topic],[data-stage=deal],[data-stage=sort]) .game-top{gap:8px;margin:0;min-height:30px}
   body:is([data-stage=topic],[data-stage=deal],[data-stage=sort]) .game-top .tiny{display:none}
   body:is([data-stage=topic],[data-stage=deal],[data-stage=sort]) .game-meta{display:flex;align-items:center;gap:5px;font-size:11px}
@@ -61,7 +61,7 @@
   .deal-panel [data-hold-secret]{grid-column:1}.deal-panel>.secondary{grid-column:2}
   .deal-panel>.tiny{display:none}
 }
-@media(max-width:700px) and (max-height:460px){body:is([data-stage=topic],[data-stage=deal],[data-stage=sort])>#app{overflow:auto}body:is([data-stage=topic],[data-stage=deal],[data-stage=sort]) .game-layout{min-height:420px}}
+@media(max-width:700px) and (max-height:460px){body:is([data-stage=topic],[data-stage=deal])>#app{overflow:auto}body:is([data-stage=topic],[data-stage=deal]) .game-layout{min-height:420px}}
 
 .sort-actions{display:flex;align-items:center;gap:12px;margin-top:12px}.sort-actions>.primary{flex:1}.sort-actions>.text-button{flex-shrink:0}
 .stage-notes{margin-top:9px;color:var(--muted);font-size:12px}.stage-notes summary{cursor:pointer;min-height:26px;line-height:26px}.stage-notes .note-line{margin:5px 0}
@@ -87,17 +87,19 @@
   .setup-bottom>.tiny{display:none}.setup-bottom>.primary{width:100%;min-height:46px;padding:10px 14px}
   .intro{display:block;padding:4px 2px 10px;margin:0}.intro .eyebrow{font-size:10px;margin-bottom:10px}
   .intro h1{font-size:26px;margin-bottom:10px}.intro p{font-size:13px;line-height:1.7;margin:0}.intro .tags{margin-top:12px;gap:6px}.intro .tag{font-size:11px;padding:5px 8px}.intro .card-art{display:none}
-  body[data-stage=sort] .game-layout{grid-template-rows:auto auto minmax(95px,.55fr) minmax(0,1fr)}
-  .sort-panel{display:flex;flex-direction:column;width:100%;min-height:0;margin:0;gap:6px}
+  body[data-stage=sort]>#app{width:100%;min-height:0;padding:6px 10px max(12px,env(safe-area-inset-bottom))}
+  body[data-stage=sort] .game-layout{display:flex;flex-direction:column;gap:8px;height:auto}
+  body[data-stage=sort] .question-card{overflow:visible;flex:none}
+  .sort-panel{display:flex;flex-direction:column;width:100%;margin:0;gap:8px}
   .sort-panel .sort-title{margin:0;flex-shrink:0}.sort-panel .sort-title h2{font-size:16px;line-height:24px}
-  .sort-panel>.sort-list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;align-content:start;gap:5px;padding:2px}
+  .sort-panel>.sort-list{flex:none;overflow:visible;align-content:start;grid-auto-rows:minmax(48px,auto);gap:5px;padding:2px}
   .sort-row{min-height:48px;padding:4px 6px;gap:7px;border-radius:8px;border-left-width:4px}
   .sort-row .drag-handle{width:32px;height:38px;font-size:22px}.sort-row .avatar{height:28px;width:28px;border-radius:7px;font-size:13px}
   .sort-row .player-name{font-size:14px;line-height:1.4}.sort-row .move-controls{gap:4px}.sort-row .move-controls button{height:34px;width:32px;font-size:15px}
   .sort-actions{flex-shrink:0;gap:8px;margin:0}.sort-actions>.primary{min-height:44px;padding:8px 10px;font-size:13px}
   .sort-actions>.text-button{font-size:11px;min-height:38px;padding:6px 2px}
   .sort-panel .stage-notes{flex-shrink:0;margin:0}.stage-notes summary{font-size:11px;line-height:24px;min-height:24px}
-  .sort-panel .stage-notes[open]{max-height:100px;overflow:auto}.stage-notes .note-line{font-size:11px;line-height:1.5;text-align:left}
+  .sort-panel .stage-notes[open]{overflow:visible}.stage-notes .note-line{font-size:11px;line-height:1.5;text-align:left}
   body[data-stage=result] .game-top{margin:0 0 6px;gap:8px;min-height:30px}
   body[data-stage=result] .game-top .tiny{display:none}body[data-stage=result] .game-meta{font-size:11px}
   body[data-stage=result] .game-meta br{display:none}body[data-stage=result] .game-meta .text-button{font-size:11px;padding:4px 0;margin-left:6px}
