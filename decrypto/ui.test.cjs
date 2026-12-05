@@ -97,17 +97,21 @@ test('old board records and modal drafts migrate to the correct inline team draf
   assert.equal(page.state().version,2);assert.equal(page.state().rounds.own.length,1);assert.equal(page.state().scores.own.intercept,1);
   page.click('[data-team="own"]');assert.equal(page.$('#clue-0').value,'旧草稿');assert.equal(page.$('#record-round').value,'4');
 });
-test('opponent check displays the same code with no keywords and stays covered on reload or background',()=>{
+test('opponent check hides keywords, gives a hand-back reminder and returns directly without a protection page',()=>{
   let page=newMachine();page.click('#start-game');press(page,'draw');
   const code=page.state().lastCode,words=page.state().words;
   release(page);page.click('[data-code="check"]');
   assert.equal(page.$('.secret-code').textContent,code.join('-'));assert.deepEqual(page.state().lastCode,code);
-  assert.equal(page.$('#words').hidden,true);assert.equal(page.$('#words').textContent,'');assert.equal(page.$('[data-code="draw"]'),null);
-  page.win.fire('blur');assert.equal(page.$('.secret-code'),null);assert.equal(page.$('#words').textContent,'');
-  page=mount('machine',page.storage);assert.equal(page.$('.secret-code'),null);assert.equal(page.$('#words').textContent,'');
-  page.click('[data-code="return-team"]');assert.deepEqual(page.$('#words').querySelectorAll('strong').map(n=>n.textContent),words);assert.equal(page.$('.secret-code'),null);
-  page.click('[data-code="check"]');page.click('[data-code="finish-check"]');assert.equal(page.$('#words').textContent,'');assert.equal(page.$('.secret-code'),null);
-  page.click('[data-code="return-team"]');assert.deepEqual(page.state().lastCode,code);
+  assert.equal(page.$('#words').hidden,true);assert.equal(page.$('#words').textContent,'');
+  assert.ok(page.$('#secret-box').textContent.includes('先交回本队'));
+  page.click('[data-code="finish-check"]');assert.equal(page.$('[data-code="return-team"]'),null);
+  assert.deepEqual(page.$('#words').querySelectorAll('strong').map(n=>n.textContent),words);assert.equal(page.$('.secret-code'),null);
+  page.click('[data-code="check"]');page.win.fire('blur');assert.equal(page.$('.secret-code'),null);
+  assert.equal(page.$('#words').textContent,'');page.click('[data-code="show-check"]');assert.equal(page.$('.secret-code').textContent,code.join('-'));
+  page=mount('machine',page.storage);assert.equal(page.$('.secret-code'),null);
+  assert.deepEqual(page.$('#words').querySelectorAll('strong').map(n=>n.textContent),words);
+  const old=page.state();old.covered=true;page.storage.set('decrypto-machine-v1',JSON.stringify(old));
+  page=mount('machine',page.storage);assert.equal(page.$('[data-code="return-team"]'),null);assert.equal(page.$('#words').hidden,false);
 });
 test('vocabulary replacement preserves existing books and draws from ZinkLu only when changing a word or restarting',()=>{
   const old={phase:'prepare',words:['旧词甲','旧词乙','旧词丙','旧词丁'],seen:['旧词甲','旧词乙','旧词丙','旧词丁'],points:3,initialPoints:3,lastCode:null};

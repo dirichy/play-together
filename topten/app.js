@@ -9,6 +9,7 @@
   const escape = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
   let state = { stage: 'setup', names: ['', '', '', ''], categories: ['普通'], captainPlays: true, round: 0, history: [], used: [], reader: 0, cards: [], order: [], question: null };
   let revealed = false;
+  let hold = null;
   let pointerSort = null;
   let colorPlayer = null;
   let storageAvailable = true;
@@ -44,6 +45,7 @@
     state.question = next;
   }
   function newRound() {
+    hold = null;
     state.round++;
     state.stage = 'topic';
     state.reader = 0;
@@ -79,15 +81,15 @@
   }
   function gameView() {
     const step = state.stage === 'topic' || state.stage === 'deal' ? 0 : state.stage === 'sort' ? 1 : 2;
-    return `<div class="game-top"><div><div class="round-label">第 ${state.round} 轮</div><div class="tiny">已完成 ${state.history.length} 轮</div></div><div class="game-meta">本轮队长 ${badge(captain())}<br><button class="text-button" data-action="exit">结束本场</button></div></div><nav class="stepper" aria-label="游戏进度">${['秘密领数字', '回答与排序', '揭晓脑洞'].map((s, i) => `<span class="${i === step ? 'active' : ''}" ${i === step ? 'aria-current="step"' : ''}>${i + 1} · ${s}</span>`).join('')}</nav>${questionView()}${state.stage === 'topic' ? topicView() : state.stage === 'deal' ? dealView() : state.stage === 'sort' ? sortView() : resultView()}`;
+    return `<div class="game-top"><div><div class="round-label">第 ${state.round} 轮</div><div class="tiny">已完成 ${state.history.length} 轮</div></div><div class="game-meta">本轮队长 ${badge(captain())}<br><button class="text-button" data-action="exit">结束本场</button></div></div><nav class="stepper" aria-label="游戏进度">${['秘密领数字', '回答与排序', '揭晓脑洞'].map((s, i) => `<span class="${i === step ? 'active' : ''}" ${i === step ? 'aria-current="step"' : ''}>${i + 1} · ${s}</span>`).join('')}</nav>${questionView()}${state.stage === 'topic' || hold?.captain ? topicView() : state.stage === 'deal' ? dealView() : state.stage === 'sort' ? sortView() : resultView()}`;
   }
   function topicView() {
     const nextPlayer = (captain() + 1) % state.names.length;
-    return `<section class="play-panel"><h2>${badge(captain())}，这轮你来当队长</h2><p class="muted">先把题目读给大家听。<br>想一起回答，就查看自己的数字；也可以直接传给下一人。</p><div class="actions captain-actions"><button class="primary" data-action="captain-draw">查看队长数字</button><button class="secondary" data-action="captain-pass">不抽，传给下一人</button></div><p class="tiny">下一位：${escape(name(nextPlayer))} · 查看数字前，请其他人先移开视线。</p></section>`;
+    return `<section class="play-panel"><h2>${badge(captain())}，这轮你来当队长</h2><p class="muted">先把题目读给大家听。<br>想一起回答，就按住查看自己的数字；也可以直接传给下一人。</p><div class="actions captain-actions"><button class="primary" data-action="captain-draw" data-hold-secret>按住查看队长数字</button><button class="secondary" data-action="captain-pass">不抽，传给下一人</button></div>${revealed ? `<div class="pass-card player-secret captain-secret" style="${colorStyle(captain())}"><div class="secret-number">${cardNumber(captain())}</div><div class="secret-caption">松手即隐藏</div></div>` : ''}<p class="tiny">下一位：${escape(name(nextPlayer))} · 查看数字前，请其他人先移开视线。</p></section>`;
   }
   function dealView() {
     const player = state.cards[state.reader];
-    return `<section class="play-panel deal-panel"><div class="progress-text">秘密领数字 · ${state.reader + 1} / ${state.cards.length}</div><h2>${badge(player.id)}，${revealed ? '记住你的数字' : '请接过手机'}</h2><p class="muted">${revealed ? '根据上面的量表想一个答案，不要说出数字。' : '确认只有你能看见屏幕，再点开数字。'}</p><div class="pass-card player-secret" style="${colorStyle(player.id)}" aria-live="polite">${revealed ? `<div class="secret-number">${player.number}</div><div class="secret-caption">${player.number <= 3 ? `更靠近「${escape(state.question.low)}」` : player.number >= 8 ? `更靠近「${escape(state.question.high)}」` : '在量表中间找找感觉'}</div>` : '<div class="pass-icon" aria-hidden="true">✳</div><strong>你的数字，只给你看</strong><div class="secret-caption">其他人先转过头去哦</div>'}</div><button class="primary full" data-action="${revealed ? 'hide-next' : 'reveal'}">${revealed ? state.reader === state.cards.length - 1 ? '记住了，隐藏并交给队长' : `记住了，隐藏并传给${escape(name(state.cards[state.reader + 1].id))}` : '查看我的秘密数字'}</button><p class="tiny">数字互不重复；不一定包含 1 或 10。</p></section>`;
+    return `<section class="play-panel deal-panel"><div class="progress-text">秘密领数字 · ${state.reader + 1} / ${state.cards.length}</div><h2>${badge(player.id)}，请接过手机</h2><p class="muted">按住查看，松手隐藏。记住后再传给下一人。</p><div class="pass-card player-secret" style="${colorStyle(player.id)}" aria-live="polite">${revealed ? `<div class="secret-number">${player.number}</div><div class="secret-caption">${player.number <= 3 ? `更靠近「${escape(state.question.low)}」` : player.number >= 8 ? `更靠近「${escape(state.question.high)}」` : '在量表中间找找感觉'}</div>` : '<div class="pass-icon" aria-hidden="true">✳</div><strong>你的数字，只给你看</strong><div class="secret-caption">其他人先转过头去哦</div>'}</div><button class="primary full hold-number" data-action="reveal" data-hold-secret>按住查看我的数字</button><button class="secondary full" data-action="hide-next">${state.reader === state.cards.length - 1 ? '记住了，交给队长' : `记住了，传给${escape(name(state.cards[state.reader + 1].id))}`}</button><p class="tiny">数字互不重复；不一定包含 1 或 10。</p></section>`;
   }
   function playerRow(id, index, result = false) {
     const correctOrder = [...state.cards].sort((a, b) => a.number - b.number);
@@ -107,6 +109,7 @@
     return `<section class="summary"><div class="eyebrow">COUNTLESS ROUNDS. COUNTLESS WILD IDEAS.</div><h1>${completed > 0 && perfect === completed ? '这默契，简直心有灵犀。' : '脑洞已碰撞，快乐不打烊。'}</h1><p class="muted">已经一起完成 ${completed} 轮，想玩多久都可以。<br>${completed ? '比成绩更有趣的，是刚刚那些意想不到的答案。' : '还没完成一轮，先一起开个脑洞吧。'}</p><div class="summary-stats"><div class="stat"><b>${average()}%</b><span>累计默契值</span></div><div class="stat"><b>${perfect} / ${completed}</b><span>排序全对的轮数</span></div></div>${state.history.map((h, i) => `<div class="history-row"><span>第 ${i + 1} 轮 · 队长 ${escape(name(i % state.names.length))}</span><strong>${h.perfect ? '完美默契' : `${h.percent}% 默契`}</strong></div>`).join('')}<div class="actions"><button class="secondary" data-action="back-setup">返回准备，重新开始</button><button class="primary" data-action="continue-game">继续本场</button></div><p class="tiny">成绩只统计已揭晓的轮次；未完成的本轮不计分。<br>本游戏使用简化合作规则；默契值按相对顺序正确的比例计算。</p></section>`;
   }
   function resetGame() {
+    hold = null;
     pointerSort?.cancel();
     state.round = 0; state.history = []; state.cards = []; state.order = []; state.reader = 0; state.question = null; state.summaryReturnStage = null;
     revealed = false;
@@ -136,6 +139,7 @@
   app.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button || button.disabled) return;
+    if (button.hasAttribute('data-hold-secret')) { event.preventDefault(); return; }
     if (button.hasAttribute('data-color-player')) { showColors(Number(button.dataset.colorPlayer));
     } else if (button.hasAttribute('data-category')) {
       const c = button.dataset.category;
@@ -144,6 +148,29 @@
     } else if (button.hasAttribute('data-action')) action(button.dataset.action);
     else if (button.hasAttribute('data-move')) move(Number(button.dataset.move), Number(button.dataset.direction));
   });
+  function startHold(event, kind) {
+    const button = event.target.closest('[data-hold-secret]');
+    if (hold || !button || button.disabled || !['topic','deal'].includes(state.stage)) return;
+    if (kind === 'pointer' && (event.isPrimary === false || (event.button !== undefined && event.button !== 0))) return;
+    if (kind === 'key' && (![' ','Enter'].includes(event.key) || event.repeat)) return;
+    event.preventDefault();
+    hold = {button, kind, id: kind === 'pointer' ? event.pointerId : event.key, captain: state.stage === 'topic'};
+    if (hold.captain) action('captain-draw');
+    else { revealed = true; render(); }
+  }
+  app.addEventListener('pointerdown', event => startHold(event, 'pointer'));
+  app.addEventListener('keydown', event => startHold(event, 'key'));
+  document.addEventListener('pointerup', event => { if (hold?.kind === 'pointer' && hold.id === event.pointerId) conceal(); });
+  document.addEventListener('pointercancel', event => { if (hold?.kind === 'pointer' && hold.id === event.pointerId) conceal(); });
+  document.addEventListener('keyup', event => { if (hold?.kind === 'key' && hold.id === event.key) { event.preventDefault(); conceal(); } });
+  document.addEventListener('pointermove', event => {
+    if (hold?.kind !== 'pointer' || hold.id !== event.pointerId) return;
+    const r = hold.button.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.left + r.width || event.clientY < r.top || event.clientY > r.top + r.height) conceal();
+  });
+  app.addEventListener('pointerout', event => { if (hold?.kind === 'pointer' && event.target === hold.button && !hold.button.contains(event.relatedTarget)) conceal(); });
+  app.addEventListener('focusout', () => { if (hold) conceal(); });
+  app.addEventListener('contextmenu', event => { if (event.target.closest('[data-hold-secret]')) event.preventDefault(); });
   function showColors(id) {
     colorPlayer = id;
     $('#color-title').textContent = `给${name(id)}选个颜色`;
@@ -172,6 +199,7 @@
     onEnd: () => render(),
   });
   function skipQuestion() {
+    hold = null;
     pickQuestion();
     state.stage = 'topic';
     state.reader = 0;
@@ -198,8 +226,9 @@
         state.stage = 'deal';
         revealed = state.captainPlays;
         render(); break;
-      case 'reveal': revealed = true; render(); break;
+      case 'reveal': break;
       case 'hide-next':
+        hold = null;
         revealed = false;
         state.reader++;
         if (state.reader >= state.cards.length) state.stage = 'sort';
@@ -228,7 +257,7 @@
     state.stage = 'summary';
     render(true);
   });
-  function conceal() { if (revealed) { revealed = false; render(); } }
+  function conceal() { const wasVisible = revealed; hold = null; revealed = false; if (wasVisible) render(); }
   document.addEventListener('visibilitychange', () => { if (document.hidden) { pointerSort.cancel(); conceal(); } });
   window.addEventListener('blur', () => { pointerSort.cancel(); conceal(); });
   function leaveGame() { resetGame(); state.stage = 'setup'; render(); }

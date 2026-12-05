@@ -3,11 +3,14 @@ const assert = require('node:assert/strict');
 const { mount } = require('./test-support/browser.cjs');
 const SAVE_KEY = 'topten-local-v1';
 
+function press(page,action='reveal',extra={}){page.$(`[data-action="${action}"]`).fire('pointerdown',{pointerId:1,isPrimary:true,button:0,...extra});}
+function release(page){page.doc.fire('pointerup',{pointerId:1});}
+function chooseCaptain(page,participate){if(participate){press(page,'captain-draw');release(page);}else page.click('[data-action="captain-pass"]');}
 function reachSort(page, participate = true) {
   page.submit();
-  page.click(`[data-action="${participate ? 'captain-draw' : 'captain-pass'}"]`);
+  chooseCaptain(page,participate);
   while (page.state().stage === 'deal') {
-    if (!page.$('.secret-number')) page.click('[data-action="reveal"]');
+    if (!page.$('.secret-number')) {press(page);release(page);}
     page.click('[data-action="hide-next"]');
   }
   assert.equal(page.state().stage, 'sort');
@@ -49,7 +52,7 @@ test('page leave, browser back and reload clear the game while keeping player se
   reachSort(page);page.win.fire('pagehide');
   assert.equal(page.state().stage, 'setup');assert.equal(page.state().cards.length, 0);
   page.win.fire('pageshow', {persisted:true});assert.equal(page.state().history.length, 0);
-  page.submit(); page.click('[data-action="captain-draw"]');
+  page.submit(); press(page,'captain-draw');release(page);
   page.win.fire('blur');assert.equal(page.$('.secret-number'), null);assert.equal(page.state().stage, 'deal');
   page.win.fire('pageshow', {persisted:true});assert.equal(page.state().stage, 'setup');
 });
@@ -119,11 +122,11 @@ test('twelve rounds keep rotating captains and player colors, then a fresh visit
   const page = mount();page.submit();const colors = page.state().colors;
   for (let round=1;round<=12;round++) {
     assert.equal(page.state().round, round);
-    page.click(`[data-action="${round%2 ? 'captain-draw' : 'captain-pass'}"]`);
+    chooseCaptain(page,round%2);
     const expected = round%2 ? (round-1)%4 : round%4;
     assert.equal(page.state().cards[0].id, expected);
     while (page.state().stage === 'deal') {
-      if (!page.$('.secret-number')) page.click('[data-action="reveal"]');
+      if (!page.$('.secret-number')) {press(page);release(page);}
       page.click('[data-action="hide-next"]');
     }
     const target = [...page.state().cards].sort((a,b)=>a.number-b.number).map(c=>c.id);
@@ -135,4 +138,23 @@ test('twelve rounds keep rotating captains and player colors, then a fresh visit
   }
   assert.equal(page.state().round,13);assert.equal(page.state().history.length,12);
   const reopened = mount(page.storage);assert.equal(reopened.state().round,0);assert.deepEqual(reopened.state().colors,colors);
+});
+
+test('captain and players hold to reveal; release does not pass the phone or expose the next player',()=>{
+  const page=mount();page.submit();page.click('[data-action="captain-draw"]');assert.equal(page.state().stage,'topic');
+  const button=page.$('[data-action="captain-draw"]');press(page,'captain-draw');
+  assert.ok(page.$('.secret-number'));assert.equal(page.$('[data-action="captain-draw"]'),button);
+  const cards=page.state().cards;release(page);assert.equal(page.$('.secret-number'),null);assert.equal(page.state().reader,0);
+  page.click('[data-action="reveal"]');assert.equal(page.$('.secret-number'),null);
+  const reveal=page.$('[data-action="reveal"]');press(page);assert.ok(page.$('.secret-number'));assert.equal(page.$('[data-action="reveal"]'),reveal);
+  press(page);assert.deepEqual(page.state().cards,cards);release(page);assert.equal(page.$('.secret-number'),null);
+  page.click('[data-action="hide-next"]');assert.equal(page.state().reader,1);assert.equal(page.$('.secret-number'),null);
+  press(page);page.doc.fire('pointercancel',{pointerId:1});assert.equal(page.$('.secret-number'),null);
+  const next=page.$('[data-action="reveal"]');next.getBoundingClientRect=()=>({top:0,left:0,width:100,height:50});
+  press(page);page.doc.fire('pointermove',{pointerId:1,clientX:200,clientY:20});assert.equal(page.$('.secret-number'),null);
+  next.fire('keydown',{key:' '});assert.ok(page.$('.secret-number'));next.fire('keydown',{key:' ',repeat:true});
+  page.doc.fire('keyup',{key:' '});next.fire('click');assert.equal(page.$('.secret-number'),null);
+  press(page);page.win.fire('blur');assert.equal(page.$('.secret-number'),null);
+  press(page);page.doc.hidden=true;page.doc.fire('visibilitychange');assert.equal(page.$('.secret-number'),null);
+  press(page);page.win.fire('pagehide');assert.equal(page.state().stage,'setup');assert.equal(page.$('.secret-number'),null);
 });

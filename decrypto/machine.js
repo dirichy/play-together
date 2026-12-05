@@ -11,11 +11,11 @@
       machine.lastCode=saved.lastCode ? D.parseCode(saved.lastCode.join('')) : null;
     }
   } catch { /* Invalid or unavailable storage starts a fresh book without showing a secret. */ }
-  if(machine?.covered)screen='covered';
+  if(machine)delete machine.covered;
   function save() { try{localStorage.setItem(KEY,JSON.stringify(machine));}catch{$('#storage-warning').hidden=false;} }
   function render() {
     if(!machine)return;
-    $('#phase-label').textContent=screen==='check'?'对方核对 / 词库已隐藏':screen==='covered'?'交接中 / 全部已隐藏':machine.phase==='prepare'?'准备中 / 可换词':'已锁定 / 本队机密';
+    $('#phase-label').textContent=screen==='check'?'对方核对 / 词库已隐藏':machine.phase==='prepare'?'准备中 / 可换词':'已锁定 / 本队机密';
     $('#machine-hint').textContent=screen!=='team'?'请在手机回到本队后，再返回密码本。':machine.phase==='prepare'?'一起检查词语。开始后整局不能再换词。':'四个编号整局不变。请勿让敌方看到关键词。';
     $('#words').hidden=screen!=='team';
     $('#new-machine').disabled=screen!=='team';
@@ -28,13 +28,8 @@
   function renderSecret(){
     const box=$('#secret-box'), buttons=$('#code-buttons');
     if(screen==='check'){
-      box.innerHTML=`<span class="tiny">本次密码 · 请对方核对</span><div class="secret-code">${D.formatCode(machine.lastCode)}</div><span class="tiny">四个关键词已隐藏 · 密码未重新抽取</span>`;
-      buttons.innerHTML='<button class="primary" data-code="finish-check">核对结束，隐藏全部</button>';
-      return;
-    }
-    if(screen==='covered'){
-      box.innerHTML='<p class="mono">交接保护 / 全部已隐藏</p><p class="muted">手机回到本队后，再打开密码本。</p>';
-      buttons.innerHTML='<button class="primary" data-code="return-team">返回本队密码本</button>';
+      box.innerHTML=`<span class="tiny">本次密码 · 请对方核对</span><div class="${visible?'secret-code':'mono'}">${visible?D.formatCode(machine.lastCode):'•-•-•'}</div><span class="tiny">核对后请先交回本队，再返回密码本</span>`;
+      buttons.innerHTML=(visible?'':'<button data-code="show-check">显示本次密码</button>')+'<button class="primary" data-code="finish-check">核对结束，返回密码本</button>';
       return;
     }
     box.innerHTML=visible&&machine?.lastCode?`<span class="tiny">仅供本轮传密者查看</span><div class="secret-code">${D.formatCode(machine.lastCode)}</div><span class="tiny">松手即隐藏 · 四个关键词始终保留</span>`:'<p class="mono">SECRET CODE / 密码已隐藏</p><p class="muted">传密者拿起手机，按住下方按钮查看。</p>';
@@ -44,7 +39,7 @@
     buttons.querySelector('[data-code="review"]').disabled=!machine?.lastCode;
     buttons.querySelector('[data-code="check"]').disabled=!machine?.lastCode;
   }
-  function conceal(){hold=null;visible=false;if(screen==='check'){screen='covered';render();}else renderSecret();}
+  function conceal(){hold=null;visible=false;renderSecret();}
   function startHold(event,kind){
     const button=event.target.closest('[data-code]');
     if(hold||!button||button.disabled||screen!=='team'||machine?.phase!=='active'||!['draw','review'].includes(button.dataset.code))return;
@@ -78,10 +73,10 @@
   $('#code-buttons').addEventListener('click',e=>{
     const button=e.target.closest('[data-code]');if(!button||button.disabled||machine?.phase!=='active')return;
     const action=button.dataset.code;
-    if(action==='return-team'&&screen==='covered'){screen='team';machine.covered=false;visible=false;save();render();return;}
-    if(action==='finish-check'&&screen==='check'){screen='covered';visible=false;render();return;}
+    if(action==='finish-check'&&screen==='check'){screen='team';visible=false;render();return;}
+    if(action==='show-check'&&screen==='check'){visible=true;renderSecret();return;}
     if(screen!=='team')return;
-    if(action==='check'&&machine.lastCode){hold=null;screen='check';machine.covered=true;visible=true;save();render();return;}
+    if(action==='check'&&machine.lastCode){hold=null;screen='check';visible=true;render();return;}
     // A release can generate a click; it must never reveal or draw again.
     if(['draw','review'].includes(action))return;
     renderSecret();
