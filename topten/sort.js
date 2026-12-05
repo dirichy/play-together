@@ -24,10 +24,19 @@
     }
     function tick() {
       if (!gesture?.active) return;
-      const edge = 70;
-      const speed = gesture.y < edge ? -Math.ceil((edge - gesture.y) / 7)
-        : gesture.y > view.innerHeight - edge ? Math.ceil((gesture.y - view.innerHeight + edge) / 7) : 0;
-      if (speed) { view.scrollBy(0, Math.max(-14, Math.min(14, speed))); place(); }
+      const list = gesture.row.parentNode;
+      const scrollList = list.scrollHeight > list.clientHeight;
+      const bounds = scrollList ? list.getBoundingClientRect() : {top:0,height:view.innerHeight};
+      const top = Math.max(0,bounds.top), bottom = Math.min(view.innerHeight,bounds.top + bounds.height);
+      const edge = Math.min(70,(bottom-top)/3);
+      const speed = gesture.y < top + edge ? -Math.ceil((top + edge - gesture.y) / 7)
+        : gesture.y > bottom - edge ? Math.ceil((gesture.y - bottom + edge) / 7) : 0;
+      if (speed) {
+        const step = Math.max(-14, Math.min(14, speed));
+        if (scrollList) list.scrollTop += step;
+        else view.scrollBy(0, step);
+        place();
+      }
       frame = view.requestAnimationFrame(tick);
     }
     function finish(cancelled = false, notify = true) {

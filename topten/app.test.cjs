@@ -182,3 +182,19 @@ test('skipping captain starts with the next player; first player cannot go back 
   press(page);page.doc.fire('pointerup',{pointerId:2});assert.ok(page.$('.secret-number'));assert.equal(page.state().reader,0);
   release(page);assert.equal(page.state().reader,1);page.click('[data-action="previous-reader"]');assert.equal(page.state().reader,0);
 });
+
+test('drag sorting scrolls the player list near its own edge and stops on cancellation',()=>{
+  const page=mount();reachSort(page);
+  const list=page.$('.sort-panel').querySelector('.sort-list');
+  Object.assign(list,{scrollTop:0,scrollHeight:480,clientHeight:180});
+  list.getBoundingClientRect=()=>({top:240,height:180,left:10,width:340});
+  const rows=list.querySelectorAll('[data-sortable]');
+  rows.forEach(row=>{row.getBoundingClientRect=()=>({top:240+list.querySelectorAll('[data-sortable]').indexOf(row)*48-list.scrollTop,height:48,left:10,width:340});});
+  const original=page.state().order;
+  page.pointer('pointerdown',rows[0].querySelector('[data-drag-handle]'),260);
+  page.pointer('pointermove',page.root,410);page.frame();
+  assert.ok(list.scrollTop>0);assert.equal(page.win.scrollY,0);
+  page.pointer('pointercancel',page.root,410);
+  const stopped=list.scrollTop;page.frame();assert.equal(list.scrollTop,stopped);
+  assert.deepEqual(page.state().order,original);assert.equal(page.$('.sort-ghost'),null);
+});
