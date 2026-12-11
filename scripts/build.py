@@ -23,7 +23,7 @@ PUBLIC_FILES = (
     "decrypto/machine.js", "decrypto/board.js",
     "codenames/index.html", "codenames/style.css", "codenames/core.js", "codenames/app.js",
     "data/catalog.js", "data/questions/scale/general.js", "data/questions/scale/acting.js",
-    "data/questions/scale/adult.js", "data/questions/scale/improv.js", "data/words/common-zh.js",
+    "data/questions/scale/adult.js", "data/questions/scale/improv.js", "data/words/common-zh.js", "data/words/drawing-zh.js",
 )
 
 

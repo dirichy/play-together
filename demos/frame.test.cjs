@@ -6,7 +6,7 @@ function mount(config){
   vm.runInContext('window=globalThis',context);vm.runInContext(source,context);if(config)vm.runInContext('PartyDemoFrame.install(frameElement.partyDemo)',context);return {context,storage};
 }
 function script(context,file){vm.runInContext(fs.readFileSync(path.join(__dirname,'..',file),'utf8'),context,{filename:file});}
-function data(context){script(context,'lib/random.js');script(context,'data/catalog.js');script(context,'data/words/common-zh.js');}
+function data(context){script(context,'lib/random.js');script(context,'data/catalog.js');}
 test('normal game pages keep their real storage and random source',()=>{
  const {context,storage}=mount();assert.equal(context.localStorage,storage);assert.equal(context.PartyRandom,undefined);assert.equal(context.sessionStorage,storage);
 });
@@ -17,13 +17,13 @@ test('every replay frame has private, resettable temporary storage and synthetic
  vm.runInContext('const el=new Element();el.setPointerCapture(701);if(!el.hasPointerCapture(701))throw Error();el.releasePointerCapture(701);if(el.hasPointerCapture(701))throw Error()',a.context);
 });
 test('fake artist demo fixes only the random source and still uses the real deal',()=>{
- const {context}=mount({game:'fakeartist'});data(context);script(context,'fakeartist/core.js');
- const round=vm.runInContext("FakeArtist.newRound(PartyData.select(['words/common-zh']),5)",context);
+ const {context}=mount({game:'fakeartist'});data(context);script(context,'data/words/drawing-zh.js');script(context,'fakeartist/core.js');
+ const round=vm.runInContext("FakeArtist.newRound(PartyData.select(['words/drawing-zh']),5)",context);
  assert.equal(round.word,'苹果');assert.equal(round.fake,2);assert.deepEqual([...round.order],[0,1,2,3,4]);
 });
 test('both Decrypto machines use shared words and independently selected codes',()=>{
  for(const team of ['own','enemy']){
-  const {context}=mount({game:'decrypto',team});data(context);script(context,'decrypto/core.js');
+  const {context}=mount({game:'decrypto',team});data(context);script(context,'data/words/common-zh.js');script(context,'decrypto/core.js');
   const result=vm.runInContext("({machine:Decrypto.makeMachine(PartyData.select(['words/common-zh']).map(text=>({text,group:'zinklu'}))),code:Decrypto.CODES[Decrypto.randomIndex(24)]})",context);
   assert.deepEqual([...result.machine.words],team==='own'?['银行','苹果','海盗','月亮']:['火车','猫','火山','面包']);assert.equal(result.code.join(''),team==='own'?'314':'241');
  }

@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const G=require('./core.js'),R=require('../lib/random.js'),words=require('../data/words/common-zh.js');
+const G=require('./core.js'),R=require('../lib/random.js'),words=require('../data/words/drawing-zh.js');
 test('all seats participate twice, with exactly one secret fake and an independently shuffled order',()=>{
   for(let count=4;count<=10;count++)for(let sample=0;sample<30;sample++){
     const round=G.newRound(words,count,null,R.create([count,sample]).int);

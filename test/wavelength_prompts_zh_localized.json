@@ -1,0 +1,3982 @@
+[
+  {
+    "left": "冷",
+    "right": "热",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Cold",
+    "right_en": "Hot"
+  },
+  {
+    "left": "小得可怜",
+    "right": "大得惊人",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Tiny",
+    "right_en": "Enormous"
+  },
+  {
+    "left": "安静",
+    "right": "震耳欲聋",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Quiet",
+    "right_en": "Deafening"
+  },
+  {
+    "left": "古老",
+    "right": "崭新",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Ancient",
+    "right_en": "Brand new"
+  },
+  {
+    "left": "无聊",
+    "right": "刺激",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Boring",
+    "right_en": "Thrilling"
+  },
+  {
+    "left": "慢吞吞",
+    "right": "快如闪电",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Slow",
+    "right_en": "Lightning fast"
+  },
+  {
+    "left": "丑",
+    "right": "美",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Ugly",
+    "right_en": "Beautiful"
+  },
+  {
+    "left": "轻得像羽毛",
+    "right": "重得像冰箱",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Light as a feather",
+    "right_en": "Heavy as a fridge"
+  },
+  {
+    "left": "甜口",
+    "right": "咸口",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Sweet",
+    "right_en": "Savoury"
+  },
+  {
+    "left": "平静",
+    "right": "混乱",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Calm",
+    "right_en": "Chaotic"
+  },
+  {
+    "left": "幼稚",
+    "right": "成熟",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Childish",
+    "right_en": "Grown-up"
+  },
+  {
+    "left": "简单",
+    "right": "复杂",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Simple",
+    "right_en": "Complicated"
+  },
+  {
+    "left": "室内",
+    "right": "室外",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Indoors",
+    "right_en": "Outdoors"
+  },
+  {
+    "left": "出门玩很省钱",
+    "right": "出门玩很烧钱",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Cheap night out",
+    "right_en": "Pricey night out"
+  },
+  {
+    "left": "老古董",
+    "right": "未来科技",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Old-fashioned",
+    "right_en": "Futuristic"
+  },
+  {
+    "left": "放松",
+    "right": "压力山大",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Relaxing",
+    "right_en": "Stressful"
+  },
+  {
+    "left": "一尘不染",
+    "right": "脏得离谱",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Spotless",
+    "right_en": "Filthy"
+  },
+  {
+    "left": "柔软",
+    "right": "扎手",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Soft",
+    "right_en": "Spiky"
+  },
+  {
+    "left": "一天就没了",
+    "right": "永远不会消失",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Gone in a day",
+    "right_en": "Lasts forever"
+  },
+  {
+    "left": "天然",
+    "right": "人工",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Natural",
+    "right_en": "Artificial"
+  },
+  {
+    "left": "随处可见",
+    "right": "稀奇少见",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Everyday",
+    "right_en": "Exotic"
+  },
+  {
+    "left": "很好画",
+    "right": "根本画不出来",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Easy to draw",
+    "right_en": "Impossible to draw"
+  },
+  {
+    "left": "公平",
+    "right": "不公平",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Fair",
+    "right_en": "Unfair"
+  },
+  {
+    "left": "早上做的事",
+    "right": "晚上做的事",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Morning thing",
+    "right_en": "Night-time thing"
+  },
+  {
+    "left": "温柔",
+    "right": "粗暴",
+    "category": "Easy cards to start with",
+    "source": "guezzer",
+    "left_en": "Gentle",
+    "right_en": "Brutal"
+  },
+  {
+    "left": "学校食堂水平",
+    "right": "米其林餐厅水平",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "School dinner",
+    "right_en": "Michelin star"
+  },
+  {
+    "left": "早餐",
+    "right": "晚餐",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Breakfast food",
+    "right_en": "Dinner food"
+  },
+  {
+    "left": "零食",
+    "right": "正餐",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Snack",
+    "right_en": "Proper meal"
+  },
+  {
+    "left": "一点也不辣",
+    "right": "辣到怀疑人生",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Mild",
+    "right_en": "Blow-your-head-off spicy"
+  },
+  {
+    "left": "小孩爱吃",
+    "right": "只有大人才爱吃",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Kids love it",
+    "right_en": "Only adults like it"
+  },
+  {
+    "left": "适合夹进三明治",
+    "right": "夹进三明治简直是黑暗料理",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Fine in a sandwich",
+    "right_en": "Wrong in a sandwich"
+  },
+  {
+    "left": "健康食品",
+    "right": "纯纯垃圾食品",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Healthy",
+    "right_en": "Pure junk"
+  },
+  {
+    "left": "高级餐厅",
+    "right": "凌晨两点的烧烤摊",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Fancy restaurant",
+    "right_en": "Kebab shop at 2am"
+  },
+  {
+    "left": "趁热吃更好",
+    "right": "凉着吃更好",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Better hot",
+    "right_en": "Better cold"
+  },
+  {
+    "left": "聚会小食",
+    "right": "坐下来慢慢吃的菜",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Party food",
+    "right_en": "Sit-down food"
+  },
+  {
+    "left": "童年的味道",
+    "right": "吃习惯了才觉得好吃",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Tastes like childhood",
+    "right_en": "Acquired taste"
+  },
+  {
+    "left": "可以直接上手吃",
+    "right": "必须用刀叉吃",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Eat it with your hands",
+    "right_en": "Needs a knife and fork"
+  },
+  {
+    "left": "吃得满身都是",
+    "right": "吃得很优雅",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Messy to eat",
+    "right_en": "Neat to eat"
+  },
+  {
+    "left": "年夜饭",
+    "right": "夏天露天烧烤",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Christmas dinner",
+    "right_en": "Summer barbecue"
+  },
+  {
+    "left": "平价超市",
+    "right": "精品进口食品店",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Budget supermarket",
+    "right_en": "Posh deli"
+  },
+  {
+    "left": "基本算饮料",
+    "right": "基本算一顿饭",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Basically a drink",
+    "right_en": "Basically a meal"
+  },
+  {
+    "left": "解酒神器",
+    "right": "宿醉元凶",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Hangover cure",
+    "right_en": "Hangover cause"
+  },
+  {
+    "left": "吃了能安慰自己",
+    "right": "吃了能发朋友圈炫耀",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Comfort food",
+    "right_en": "Show-off food"
+  },
+  {
+    "left": "闻着比吃着香",
+    "right": "吃着比闻着香",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Smells better than it tastes",
+    "right_en": "Tastes better than it smells"
+  },
+  {
+    "left": "绝对是水果",
+    "right": "绝对是蔬菜",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Definitely a fruit",
+    "right_en": "Definitely a vegetable"
+  },
+  {
+    "left": "电影院卖这个价简直抢钱",
+    "right": "电影院卖这个价很良心",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Daylight robbery at the cinema",
+    "right_en": "Fair price at the cinema"
+  },
+  {
+    "left": "奇怪的搭配",
+    "right": "经典搭配",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Weird combination",
+    "right_en": "Classic combination"
+  },
+  {
+    "left": "野餐必备",
+    "right": "野餐千万别带",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Perfect for a picnic",
+    "right_en": "Never take it on a picnic"
+  },
+  {
+    "left": "适合下午茶",
+    "right": "适合下酒",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Afternoon tea",
+    "right_en": "Pub"
+  },
+  {
+    "left": "乐意分享",
+    "right": "拼命护食",
+    "category": "Food and drink",
+    "source": "guezzer",
+    "left_en": "Happy to share",
+    "right_en": "Guard it with your life"
+  },
+  {
+    "left": "有点烦",
+    "right": "毁了我一整天",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Mildly annoying",
+    "right_en": "Ruins my whole day"
+  },
+  {
+    "left": "大家都觉得正常",
+    "right": "大家都觉得很怪",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Socially acceptable",
+    "right_en": "Deeply weird"
+  },
+  {
+    "left": "管用的借口",
+    "right": "鬼都不信的借口",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Excuse that works",
+    "right_en": "Excuse nobody believes"
+  },
+  {
+    "left": "礼貌",
+    "right": "粗鲁",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Polite",
+    "right_en": "Rude"
+  },
+  {
+    "left": "婚礼上可以做",
+    "right": "会被赶出婚礼现场",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Fine at a wedding",
+    "right_en": "Gets you thrown out of a wedding"
+  },
+  {
+    "left": "能活过丧尸末日",
+    "right": "第一个领盒饭",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Survives the zombie apocalypse",
+    "right_en": "First to go"
+  },
+  {
+    "left": "糟糕的初次约会安排",
+    "right": "完美的初次约会安排",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Terrible first date idea",
+    "right_en": "Perfect first date idea"
+  },
+  {
+    "left": "尴尬到抠脚",
+    "right": "经典名场面",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Cringe",
+    "right_en": "Iconic"
+  },
+  {
+    "left": "奶奶看了会开心",
+    "right": "奶奶看了会吓晕",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Your nan would love it",
+    "right_en": "Your nan would faint"
+  },
+  {
+    "left": "健身房的味道",
+    "right": "面包店的味道",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Smells like a gym",
+    "right_en": "Smells like a bakery"
+  },
+  {
+    "left": "可以放心搜索",
+    "right": "搜完必须清除记录",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Normal thing to google",
+    "right_en": "Clear your search history"
+  },
+  {
+    "left": "鸡肋超能力",
+    "right": "神级超能力",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Useless superpower",
+    "right_en": "Brilliant superpower"
+  },
+  {
+    "left": "正常的收藏品",
+    "right": "奇怪的收藏品",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Normal thing to collect",
+    "right_en": "Strange thing to collect"
+  },
+  {
+    "left": "聚会绝活",
+    "right": "聚会翻车节目",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Great party trick",
+    "right_en": "Awful party trick"
+  },
+  {
+    "left": "凌晨三点的正常想法",
+    "right": "凌晨三点才想得出的离谱想法",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Normal 3am thought",
+    "right_en": "Unhinged 3am thought"
+  },
+  {
+    "left": "猫会赞同",
+    "right": "狗会赞同",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "A cat would approve",
+    "right_en": "A dog would approve"
+  },
+  {
+    "left": "适合悄悄说",
+    "right": "适合大声喊",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Best whispered",
+    "right_en": "Best shouted"
+  },
+  {
+    "left": "办公室里很正常",
+    "right": "只有在家才正常",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Normal at the office",
+    "right_en": "Only normal at home"
+  },
+  {
+    "left": "偷偷喜欢",
+    "right": "大方炫耀",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Guilty pleasure",
+    "right_en": "Proud of it"
+  },
+  {
+    "left": "礼貌性捧场",
+    "right": "笑到肚子疼",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Polite groan",
+    "right_en": "Belly laugh"
+  },
+  {
+    "left": "给十块钱就干",
+    "right": "给一百万也不干",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "I’d do it for a tenner",
+    "right_en": "Not for a million"
+  },
+  {
+    "left": "感觉闹鬼",
+    "right": "感觉很温馨",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Feels haunted",
+    "right_en": "Feels cosy"
+  },
+  {
+    "left": "反派气质",
+    "right": "英雄气质",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Villain energy",
+    "right_en": "Hero energy"
+  },
+  {
+    "left": "说出来很好玩",
+    "right": "说出口很尴尬",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Fun to say",
+    "right_en": "Awkward to say"
+  },
+  {
+    "left": "主角",
+    "right": "背景板",
+    "category": "Funny cards",
+    "source": "guezzer",
+    "left_en": "Main character",
+    "right_en": "Background extra"
+  },
+  {
+    "left": "适合独自看",
+    "right": "适合和朋友看",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Watch it alone",
+    "right_en": "Watch it with friends"
+  },
+  {
+    "left": "续集不如原作",
+    "right": "续集超越原作",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Sequel worse than the original",
+    "right_en": "Sequel better than the original"
+  },
+  {
+    "left": "早就猜到反转",
+    "right": "谁也没猜到反转",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Saw the twist coming",
+    "right_en": "Nobody saw it coming"
+  },
+  {
+    "left": "治愈系电影",
+    "right": "毁掉一晚上心情的电影",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Feel-good film",
+    "right_en": "Ruined my evening"
+  },
+  {
+    "left": "动画片",
+    "right": "纪录片",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Cartoon",
+    "right_en": "Documentary"
+  },
+  {
+    "left": "一首歌吃一辈子的歌手",
+    "right": "乐坛传奇",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "One-hit wonder",
+    "right_en": "Legend"
+  },
+  {
+    "left": "适合婚礼放的歌",
+    "right": "适合葬礼放的歌",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Wedding song",
+    "right_en": "Funeral song"
+  },
+  {
+    "left": "KTV灾难现场",
+    "right": "KTV必唱神曲",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Karaoke disaster",
+    "right_en": "Karaoke banger"
+  },
+  {
+    "left": "小众神作",
+    "right": "商业大片",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Cult classic",
+    "right_en": "Blockbuster"
+  },
+  {
+    "left": "综艺真人秀",
+    "right": "高口碑电视剧",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Reality TV",
+    "right_en": "Prestige drama"
+  },
+  {
+    "left": "原著更好",
+    "right": "电影更好",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Better as a book",
+    "right_en": "Better as a film"
+  },
+  {
+    "left": "适合大声唱",
+    "right": "只敢戴耳机听",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Sing it out loud",
+    "right_en": "Headphones only"
+  },
+  {
+    "left": "少儿频道能播",
+    "right": "只能深夜播",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Children’s TV",
+    "right_en": "After the watershed"
+  },
+  {
+    "left": "英雄",
+    "right": "反派",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Hero",
+    "right_en": "Villain"
+  },
+  {
+    "left": "周末一口气追完",
+    "right": "每周看一集",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Binge it in a weekend",
+    "right_en": "One episode a week"
+  },
+  {
+    "left": "适合过年看的电影",
+    "right": "完全没有过年气氛的电影",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Christmas film",
+    "right_en": "Not a Christmas film"
+  },
+  {
+    "left": "火一个星期",
+    "right": "永远流传",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Famous for a week",
+    "right_en": "Famous forever"
+  },
+  {
+    "left": "适合自驾游听",
+    "right": "适合学习时听",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Road-trip song",
+    "right_en": "Study music"
+  },
+  {
+    "left": "桌游",
+    "right": "电子游戏",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Board game",
+    "right_en": "Video game"
+  },
+  {
+    "left": "想去的虚构世界",
+    "right": "绝对不想去的虚构世界",
+    "category": "Films, music and TV",
+    "source": "guezzer",
+    "left_en": "Fictional place I’d visit",
+    "right_en": "Fictional place I’d avoid"
+  },
+  {
+    "left": "社恐的天堂",
+    "right": "社牛的天堂",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Introvert’s dream",
+    "right_en": "Extrovert’s dream"
+  },
+  {
+    "left": "早起星人",
+    "right": "夜猫子",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Early bird",
+    "right_en": "Night owl"
+  },
+  {
+    "left": "事事有计划",
+    "right": "全凭心情",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Plans everything",
+    "right_en": "Totally spontaneous"
+  },
+  {
+    "left": "害羞",
+    "right": "爱出风头",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Shy",
+    "right_en": "Show-off"
+  },
+  {
+    "left": "交往加分项",
+    "right": "交往危险信号",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Green flag",
+    "right_en": "Red flag"
+  },
+  {
+    "left": "很好伺候",
+    "right": "特别难伺候",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Low maintenance",
+    "right_en": "High maintenance"
+  },
+  {
+    "left": "整洁",
+    "right": "乱成一团",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Tidy",
+    "right_en": "Chaotic"
+  },
+  {
+    "left": "幸运",
+    "right": "倒霉",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Lucky",
+    "right_en": "Unlucky"
+  },
+  {
+    "left": "什么秘密都往外说",
+    "right": "把秘密带进坟墓",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Spills every secret",
+    "right_en": "Takes secrets to the grave"
+  },
+  {
+    "left": "永远迟到",
+    "right": "永远提前到",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Late to everything",
+    "right_en": "Always early"
+  },
+  {
+    "left": "群里潜水",
+    "right": "一分钟发四十条消息",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Quiet in the group chat",
+    "right_en": "Forty messages a minute"
+  },
+  {
+    "left": "想太多",
+    "right": "从不过脑子",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Overthinker",
+    "right_en": "Never thinks twice"
+  },
+  {
+    "left": "糟糕的礼物",
+    "right": "完美的礼物",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Terrible gift",
+    "right_en": "Perfect gift"
+  },
+  {
+    "left": "负责做旅行攻略",
+    "right": "只负责到场",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Plans the holiday",
+    "right_en": "Just turns up"
+  },
+  {
+    "left": "理智",
+    "right": "莽撞",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Sensible",
+    "right_en": "Reckless"
+  },
+  {
+    "left": "乐观主义",
+    "right": "悲观主义",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Optimist",
+    "right_en": "Pessimist"
+  },
+  {
+    "left": "随便就能惊艳到",
+    "right": "什么都看不上眼",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Easy to impress",
+    "right_en": "Impossible to impress"
+  },
+  {
+    "left": "出门准备半天",
+    "right": "五分钟就能出门",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Takes ages to get ready",
+    "right_en": "Ready in five minutes"
+  },
+  {
+    "left": "善于倾听",
+    "right": "能说会道",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Good listener",
+    "right_en": "Good talker"
+  },
+  {
+    "left": "开明有趣的长辈",
+    "right": "严厉的班主任",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Cool aunt",
+    "right_en": "Strict teacher"
+  },
+  {
+    "left": "胜负欲爆棚",
+    "right": "输赢无所谓",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Ultra-competitive",
+    "right_en": "Couldn’t care less who wins"
+  },
+  {
+    "left": "看广告都能哭",
+    "right": "铁石心肠",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Cries at adverts",
+    "right_en": "Heart of stone"
+  },
+  {
+    "left": "喜欢打电话",
+    "right": "只愿意发消息",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Phone call person",
+    "right_en": "Text-only person"
+  },
+  {
+    "left": "胆小",
+    "right": "无所畏惧",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Easily scared",
+    "right_en": "Fearless"
+  },
+  {
+    "left": "天生爱带头",
+    "right": "乐意跟着别人走",
+    "category": "Friends and personality",
+    "source": "guezzer",
+    "left_en": "Born leader",
+    "right_en": "Happy to follow"
+  },
+  {
+    "left": "浪漫",
+    "right": "实用",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Romantic",
+    "right_en": "Practical"
+  },
+  {
+    "left": "可爱得让人心动",
+    "right": "尴尬得让人抠脚",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Cute",
+    "right_en": "Cringe"
+  },
+  {
+    "left": "糟糕的纪念日礼物",
+    "right": "完美的纪念日礼物",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Bad anniversary gift",
+    "right_en": "Perfect anniversary gift"
+  },
+  {
+    "left": "宅在家过一晚",
+    "right": "出门嗨一晚",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Night in",
+    "right_en": "Night out"
+  },
+  {
+    "left": "值得吵一架",
+    "right": "不值得吵架",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Worth an argument",
+    "right_en": "Not worth an argument"
+  },
+  {
+    "left": "可以共享",
+    "right": "绝不共享",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Fine to share",
+    "right_en": "Never share"
+  },
+  {
+    "left": "从背后抱着对方睡",
+    "right": "被对方从背后抱着睡",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Big spoon",
+    "right_en": "Little spoon"
+  },
+  {
+    "left": "热恋期",
+    "right": "结婚二十年",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Honeymoon phase",
+    "right_en": "Married for twenty years"
+  },
+  {
+    "left": "遇到就想分手",
+    "right": "完全可以接受",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Dealbreaker",
+    "right_en": "Totally fine"
+  },
+  {
+    "left": "叫起来很甜的爱称",
+    "right": "叫出口就社死的爱称",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Sweet nickname",
+    "right_en": "Embarrassing nickname"
+  },
+  {
+    "left": "肉麻",
+    "right": "撩得自然",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Cheesy",
+    "right_en": "Smooth"
+  },
+  {
+    "left": "精心策划的惊喜",
+    "right": "临时抱佛脚",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Planned surprise",
+    "right_en": "Last-minute panic"
+  },
+  {
+    "left": "爱吃醋",
+    "right": "很淡定",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Jealous",
+    "right_en": "Relaxed"
+  },
+  {
+    "left": "让人羡慕的情侣行为",
+    "right": "让人担心的情侣行为",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Couple goals",
+    "right_en": "Couple warning sign"
+  },
+  {
+    "left": "牵牵小手",
+    "right": "你们还是去开房吧",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Holding hands",
+    "right_en": "Get a room"
+  },
+  {
+    "left": "一起度假",
+    "right": "各自度假",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Holiday together",
+    "right_en": "Holiday apart"
+  },
+  {
+    "left": "很容易原谅",
+    "right": "永远无法原谅",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Easy to forgive",
+    "right_en": "Never forgiven"
+  },
+  {
+    "left": "适合约会看的电影",
+    "right": "不适合约会看的电影",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Good date-night film",
+    "right_en": "Bad date-night film"
+  },
+  {
+    "left": "第一次约会就能说",
+    "right": "交往一年后才能说",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Tell it on the first date",
+    "right_en": "Tell it after a year"
+  },
+  {
+    "left": "悠闲周日",
+    "right": "忙碌周日",
+    "category": "For couples",
+    "source": "guezzer",
+    "left_en": "Lazy Sunday",
+    "right_en": "Busy Sunday"
+  },
+  {
+    "left": "发条消息就能解决",
+    "right": "非得开个会才能解决",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Could have been an email",
+    "right_en": "Needs a meeting"
+  },
+  {
+    "left": "轻松工作",
+    "right": "世界上最难的工作",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Easy job",
+    "right_en": "Hardest job in the world"
+  },
+  {
+    "left": "梦中情岗",
+    "right": "噩梦般的工作",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Dream job",
+    "right_en": "Nightmare job"
+  },
+  {
+    "left": "周一的心情",
+    "right": "周五的心情",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Monday feeling",
+    "right_en": "Friday feeling"
+  },
+  {
+    "left": "适合在公司微波炉加热",
+    "right": "一加热全办公室都受不了",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Fine to microwave at work",
+    "right_en": "Banned from the office microwave"
+  },
+  {
+    "left": "适合跟同事闲聊",
+    "right": "跟同事聊这个太私密了",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Office small talk",
+    "right_en": "Too personal for work"
+  },
+  {
+    "left": "适合写进简历",
+    "right": "绝不能写进简历",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Put it on your CV",
+    "right_en": "Keep it off your CV"
+  },
+  {
+    "left": "五分钟搞定",
+    "right": "耗掉整个下午",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Five-minute task",
+    "right_en": "Eats the whole afternoon"
+  },
+  {
+    "left": "专业",
+    "right": "不专业",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Professional",
+    "right_en": "Unprofessional"
+  },
+  {
+    "left": "团队合作",
+    "right": "独来独往",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Team player",
+    "right_en": "Lone wolf"
+  },
+  {
+    "left": "工位友好食品",
+    "right": "工位生化武器",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Desk snack",
+    "right_en": "Desk crime"
+  },
+  {
+    "left": "早退的好借口",
+    "right": "早退的烂借口",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Good excuse to leave early",
+    "right_en": "Bad excuse to leave early"
+  },
+  {
+    "left": "吵闹的工作",
+    "right": "安静的工作",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Noisy job",
+    "right_en": "Silent job"
+  },
+  {
+    "left": "需要多年训练",
+    "right": "一个下午就能学会",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Needs years of training",
+    "right_en": "Learn it in an afternoon"
+  },
+  {
+    "left": "看起来光鲜的工作",
+    "right": "看起来灰头土脸的工作",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Glamorous job",
+    "right_en": "Unglamorous job"
+  },
+  {
+    "left": "老式工具",
+    "right": "尖端工具",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Old-school tool",
+    "right_en": "Cutting-edge tool"
+  },
+  {
+    "left": "正常的公司福利",
+    "right": "好到不敢相信的公司福利",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Normal office perk",
+    "right_en": "Over-the-top office perk"
+  },
+  {
+    "left": "适合居家办公",
+    "right": "必须亲自到场",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Easy to do from home",
+    "right_en": "Has to be in person"
+  },
+  {
+    "left": "容易自动化",
+    "right": "机器人永远做不了",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Easy to automate",
+    "right_en": "Robots will never do it"
+  },
+  {
+    "left": "痛苦通勤",
+    "right": "愉快通勤",
+    "category": "For work (safe for the office)",
+    "source": "guezzer",
+    "left_en": "Stressful commute",
+    "right_en": "Pleasant commute"
+  },
+  {
+    "left": "运气",
+    "right": "努力",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Luck",
+    "right_en": "Hard work"
+  },
+  {
+    "left": "物有所值",
+    "right": "浪费钱",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Worth the money",
+    "right_en": "Waste of money"
+  },
+  {
+    "left": "应该立法禁止",
+    "right": "应该立法强制执行",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Should be illegal",
+    "right_en": "Should be compulsory"
+  },
+  {
+    "left": "被吹得太过了",
+    "right": "应该得到更多关注",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Overhyped",
+    "right_en": "Deserves more love"
+  },
+  {
+    "left": "一个人更好",
+    "right": "一起更好",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Better alone",
+    "right_en": "Better together"
+  },
+  {
+    "left": "善意的小谎",
+    "right": "弥天大谎",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Little white lie",
+    "right_en": "Big lie"
+  },
+  {
+    "left": "艺术",
+    "right": "不是艺术",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Art",
+    "right_en": "Not art"
+  },
+  {
+    "left": "改变世界",
+    "right": "什么都改变不了",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Changes the world",
+    "right_en": "Changes nothing"
+  },
+  {
+    "left": "勇敢",
+    "right": "愚蠢",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Brave",
+    "right_en": "Foolish"
+  },
+  {
+    "left": "真正的人生智慧",
+    "right": "老一辈的迷信说法",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Real wisdom",
+    "right_en": "Old wives’ tale"
+  },
+  {
+    "left": "圆满结局",
+    "right": "悲伤结局",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Happy ending",
+    "right_en": "Sad ending"
+  },
+  {
+    "left": "经久不衰",
+    "right": "火一阵就没人提了",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Here to stay",
+    "right_en": "Passing trend"
+  },
+  {
+    "left": "善良",
+    "right": "自私",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Kind",
+    "right_en": "Selfish"
+  },
+  {
+    "left": "值得保留的传统",
+    "right": "应该淘汰的传统",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Tradition to keep",
+    "right_en": "Tradition to drop"
+  },
+  {
+    "left": "算得上正经爱好",
+    "right": "根本算不上爱好",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Real hobby",
+    "right_en": "Not a real hobby"
+  },
+  {
+    "left": "运动",
+    "right": "不算运动",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Sport",
+    "right_en": "Not a sport"
+  },
+  {
+    "left": "自由",
+    "right": "安全",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Freedom",
+    "right_en": "Safety"
+  },
+  {
+    "left": "不得不做的坏事",
+    "right": "纯粹的坏事",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Necessary evil",
+    "right_en": "Just evil"
+  },
+  {
+    "left": "人人都该知道",
+    "right": "知道了也不错",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Everyone should know it",
+    "right_en": "Nice to know"
+  },
+  {
+    "left": "越老越好",
+    "right": "越老越糟",
+    "category": "Deep and debatable",
+    "source": "guezzer",
+    "left_en": "Gets better with age",
+    "right_en": "Gets worse with age"
+  },
+  {
+    "left": "恐怖怪兽",
+    "right": "想抱抱的怪兽",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Scary monster",
+    "right_en": "Cuddly monster"
+  },
+  {
+    "left": "绝佳宠物",
+    "right": "糟糕宠物",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Great pet",
+    "right_en": "Terrible pet"
+  },
+  {
+    "left": "有趣的家务",
+    "right": "最讨厌的家务",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Fun chore",
+    "right_en": "Worst chore"
+  },
+  {
+    "left": "小朋友的玩具",
+    "right": "大孩子的玩具",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Toy for little kids",
+    "right_en": "Toy for big kids"
+  },
+  {
+    "left": "一念就会",
+    "right": "念着念着就嘴瓢",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Easy to say",
+    "right_en": "Tongue-twister"
+  },
+  {
+    "left": "动物园里常见的动物",
+    "right": "农村常见的家畜",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Zoo animal",
+    "right_en": "Farm animal"
+  },
+  {
+    "left": "想抱住它",
+    "right": "想逃离它",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Would hug it",
+    "right_en": "Would run from it"
+  },
+  {
+    "left": "适合去海边玩",
+    "right": "适合去雪地玩",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Beach day",
+    "right_en": "Snow day"
+  },
+  {
+    "left": "在学校很好玩",
+    "right": "在学校很无聊",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Fun at school",
+    "right_en": "Boring at school"
+  },
+  {
+    "left": "睡前故事",
+    "right": "鬼故事",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Bedtime story",
+    "right_en": "Ghost story"
+  },
+  {
+    "left": "童话",
+    "right": "真实故事",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Fairy tale",
+    "right_en": "True story"
+  },
+  {
+    "left": "奖励",
+    "right": "惩罚",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Treat",
+    "right_en": "Punishment"
+  },
+  {
+    "left": "爷爷奶奶最爱",
+    "right": "小朋友最爱",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Grandparents’ favourite",
+    "right_en": "Kids’ favourite"
+  },
+  {
+    "left": "吵闹的动物",
+    "right": "安静的动物",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Loud animal",
+    "right_en": "Quiet animal"
+  },
+  {
+    "left": "宅家过假期",
+    "right": "出国过假期",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Holiday at home",
+    "right_en": "Holiday abroad"
+  },
+  {
+    "left": "正常聚会主题",
+    "right": "奇怪聚会主题",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Normal party theme",
+    "right_en": "Strange party theme"
+  },
+  {
+    "left": "丛林",
+    "right": "沙漠",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Jungle",
+    "right_en": "Desert"
+  },
+  {
+    "left": "雨天玩的游戏",
+    "right": "晴天玩的游戏",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Rainy-day game",
+    "right_en": "Sunny-day game"
+  },
+  {
+    "left": "恶心",
+    "right": "可爱",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Yucky",
+    "right_en": "Lovely"
+  },
+  {
+    "left": "黏糊糊",
+    "right": "滑溜溜",
+    "category": "For kids and families",
+    "source": "guezzer",
+    "left_en": "Sticky",
+    "right_en": "Slippery"
+  },
+  {
+    "left": "有点邪门",
+    "right": "邪门到家",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Slightly cursed",
+    "right_en": "Deeply cursed"
+  },
+  {
+    "left": "好礼物",
+    "right": "坏礼物",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Good gift",
+    "right_en": "Bad gift"
+  },
+  {
+    "left": "故意搞笑",
+    "right": "无意间搞笑",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Funny on purpose",
+    "right_en": "Funny by accident"
+  },
+  {
+    "left": "长辈爱讲的冷笑话",
+    "right": "真正能把人逗笑的段子",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Dad joke",
+    "right_en": "Actual comedy"
+  },
+  {
+    "left": "炫耀的点很奇怪",
+    "right": "不动声色地凡尔赛",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Weird flex",
+    "right_en": "Humble brag"
+  },
+  {
+    "left": "聚会时表演的绝活",
+    "right": "酒桌上打赌才会干的事",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Party trick",
+    "right_en": "Bar bet"
+  },
+  {
+    "left": "有点乱但挺好玩",
+    "right": "乱到真的会出事",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Nicely chaotic",
+    "right_en": "Genuinely dangerous"
+  },
+  {
+    "left": "糟糕的主意",
+    "right": "值得讲一辈子的故事",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Bad idea",
+    "right_en": "Great story"
+  },
+  {
+    "left": "尴尬的沉默",
+    "right": "舒服的沉默",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Awkward silence",
+    "right_en": "Comfortable silence"
+  },
+  {
+    "left": "KTV歌神",
+    "right": "应该禁止唱歌",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Good at karaoke",
+    "right_en": "Should not sing"
+  },
+  {
+    "left": "无意中夸到了人",
+    "right": "听着像夸人其实在损人",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Accidental compliment",
+    "right_en": "Backhanded compliment"
+  },
+  {
+    "left": "有点违规",
+    "right": "绝对违规",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Slightly against the rules",
+    "right_en": "Definitely against the rules"
+  },
+  {
+    "left": "小丑",
+    "right": "喜剧演员",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Clown",
+    "right_en": "Comedian"
+  },
+  {
+    "left": "过了多年依然好笑的梗",
+    "right": "现在看已经不好笑的梗",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Meme that aged well",
+    "right_en": "Meme that aged badly"
+  },
+  {
+    "left": "解释半天的笑话",
+    "right": "恰到好处的笑话",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Overexplained joke",
+    "right_en": "Perfectly timed joke"
+  },
+  {
+    "left": "让人尴尬",
+    "right": "让人着迷",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Cringe",
+    "right_en": "Charming"
+  },
+  {
+    "left": "第一次约会",
+    "right": "十周年纪念日",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "First date",
+    "right_en": "Tenth anniversary"
+  },
+  {
+    "left": "心动到小鹿乱撞",
+    "right": "相处久了的安心感",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Butterflies",
+    "right_en": "Comfortable routine"
+  },
+  {
+    "left": "五分钟回消息",
+    "right": "五天回消息",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Text back in 5 minutes",
+    "right_en": "Text back in 5 days"
+  },
+  {
+    "left": "见家长",
+    "right": "同居",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Meet the parents",
+    "right_en": "Move in together"
+  },
+  {
+    "left": "鸡毛蒜皮的争吵",
+    "right": "足以分手的争吵",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Petty argument",
+    "right_en": "Relationship-ending fight"
+  },
+  {
+    "left": "耳边悄悄说的情话",
+    "right": "大张旗鼓的浪漫举动",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Sweet nothing",
+    "right_en": "Grand romantic gesture"
+  },
+  {
+    "left": "共用歌单",
+    "right": "共用银行卡",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Shared playlist",
+    "right_en": "Shared bank account"
+  },
+  {
+    "left": "宅家看电影",
+    "right": "惊喜周末旅行",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Movie night at home",
+    "right_en": "Surprise weekend away"
+  },
+  {
+    "left": "忍不住吃醋",
+    "right": "真心支持对方",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Jealous",
+    "right_en": "Supportive"
+  },
+  {
+    "left": "暧昧撩人",
+    "right": "熟悉自在",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Flirty",
+    "right_en": "Familiar"
+  },
+  {
+    "left": "当众秀恩爱",
+    "right": "只有两个人懂的梗",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Public display of affection",
+    "right_en": "Private inside joke"
+  },
+  {
+    "left": "筹备婚礼",
+    "right": "婚礼当天",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Wedding planning",
+    "right_en": "Wedding day"
+  },
+  {
+    "left": "失恋歌曲",
+    "right": "情歌",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Breakup song",
+    "right_en": "Love song"
+  },
+  {
+    "left": "暗恋对象",
+    "right": "终身伴侣",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Crush",
+    "right_en": "Life partner"
+  },
+  {
+    "left": "尴尬初吻",
+    "right": "完美初吻",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Awkward first kiss",
+    "right_en": "Perfect first kiss"
+  },
+  {
+    "left": "出门穿的情侣装",
+    "right": "在家穿的同款睡衣",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Couple costume",
+    "right_en": "Matching pyjamas"
+  },
+  {
+    "left": "西兰花",
+    "right": "冰淇淋",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Broccoli",
+    "right_en": "Ice cream"
+  },
+  {
+    "left": "睡觉时间",
+    "right": "玩耍时间",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Bedtime",
+    "right_en": "Playtime"
+  },
+  {
+    "left": "正常上学日",
+    "right": "下大雪停课的日子",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "School day",
+    "right_en": "Snow day"
+  },
+  {
+    "left": "兄弟姐妹",
+    "right": "最好的朋友",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Sibling",
+    "right_en": "Best friend"
+  },
+  {
+    "left": "动画片里的坏蛋",
+    "right": "现实中真正的坏人",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Cartoon villain",
+    "right_en": "Real villain"
+  },
+  {
+    "left": "家庭作业",
+    "right": "课间休息",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Homework",
+    "right_en": "Recess"
+  },
+  {
+    "left": "恐怖电影",
+    "right": "睡前故事",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Scary movie",
+    "right_en": "Bedtime story"
+  },
+  {
+    "left": "弄丢的玩具",
+    "right": "新玩具",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Lost toy",
+    "right_en": "New toy"
+  },
+  {
+    "left": "大人",
+    "right": "小孩",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Grown-up",
+    "right_en": "Kid"
+  },
+  {
+    "left": "意大利面",
+    "right": "披萨",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Spaghetti",
+    "right_en": "Pizza"
+  },
+  {
+    "left": "在泥坑里打滚",
+    "right": "在泡泡浴里泡澡",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Mud puddle",
+    "right_en": "Bubble bath"
+  },
+  {
+    "left": "小声说话",
+    "right": "放开嗓门",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Quiet voice",
+    "right_en": "Outside voice"
+  },
+  {
+    "left": "蔬菜",
+    "right": "水果",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Vegetable",
+    "right_en": "Fruit"
+  },
+  {
+    "left": "家务",
+    "right": "奖励",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Chore",
+    "right_en": "Treat"
+  },
+  {
+    "left": "下雨只能宅家",
+    "right": "晴天去海边玩",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Rainy day",
+    "right_en": "Beach day"
+  },
+  {
+    "left": "傻乎乎",
+    "right": "一本正经",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Silly",
+    "right_en": "Serious"
+  },
+  {
+    "left": "全家一起吃家常饭",
+    "right": "全家一起点外卖",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Family dinner",
+    "right_en": "Takeout night"
+  },
+  {
+    "left": "一家人玩桌游",
+    "right": "一家人看电影",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Board game night",
+    "right_en": "Movie night"
+  },
+  {
+    "left": "自驾游",
+    "right": "坐飞机",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Road trip",
+    "right_en": "Flight"
+  },
+  {
+    "left": "家庭群聊天",
+    "right": "打电话",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Family group chat",
+    "right_en": "Phone call"
+  },
+  {
+    "left": "奶奶家",
+    "right": "主题乐园",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Grandma's house",
+    "right_en": "Theme park"
+  },
+  {
+    "left": "家务值日表",
+    "right": "零花钱",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Chore chart",
+    "right_en": "Allowance"
+  },
+  {
+    "left": "家庭合照",
+    "right": "抓拍照片",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Family photo",
+    "right_en": "Candid photo"
+  },
+  {
+    "left": "周末家庭聚餐",
+    "right": "生日蛋糕",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Sunday roast",
+    "right_en": "Birthday cake"
+  },
+  {
+    "left": "表亲",
+    "right": "陌生人",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Cousin",
+    "right_en": "Stranger"
+  },
+  {
+    "left": "家里传下来的老规矩",
+    "right": "刚开始的新习惯",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Family tradition",
+    "right_en": "New ritual"
+  },
+  {
+    "left": "露营",
+    "right": "住酒店",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Camping",
+    "right_en": "Hotel"
+  },
+  {
+    "left": "手写贺卡",
+    "right": "购物卡",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Handwritten card",
+    "right_en": "Gift card"
+  },
+  {
+    "left": "家常菜",
+    "right": "餐厅菜",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Home cooking",
+    "right_en": "Restaurant"
+  },
+  {
+    "left": "正式家庭会议",
+    "right": "家庭群里吵架",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Family meeting",
+    "right_en": "Group chat argument"
+  },
+  {
+    "left": "宠物",
+    "right": "兄弟姐妹",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Pet",
+    "right_en": "Sibling"
+  },
+  {
+    "left": "全家旅行",
+    "right": "独自旅行",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Family holiday",
+    "right_en": "Solo trip"
+  },
+  {
+    "left": "暧昧消息",
+    "right": "深夜煲电话粥",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Flirty text",
+    "right_en": "Late-night call"
+  },
+  {
+    "left": "初次约会穿搭",
+    "right": "宅家穿搭",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "First date outfit",
+    "right_en": "Stay-in outfit"
+  },
+  {
+    "left": "浪漫慢舞",
+    "right": "夜店蹦迪",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Slow dance",
+    "right_en": "Club dance"
+  },
+  {
+    "left": "秘密暗恋",
+    "right": "公开喜欢",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Secret crush",
+    "right_en": "Public crush"
+  },
+  {
+    "left": "调侃对方",
+    "right": "真心夸奖对方",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Teasing",
+    "right_en": "Compliment"
+  },
+  {
+    "left": "真心话",
+    "right": "大冒险",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Truth",
+    "right_en": "Dare"
+  },
+  {
+    "left": "酒店酒吧",
+    "right": "酒店房间",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Hotel bar",
+    "right_en": "Hotel room"
+  },
+  {
+    "left": "一见面就来电",
+    "right": "相处起来很舒服",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Chemistry",
+    "right_en": "Comfort"
+  },
+  {
+    "left": "坏名声",
+    "right": "好名声",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Bad reputation",
+    "right_en": "Good reputation"
+  },
+  {
+    "left": "暗示得很含蓄",
+    "right": "暗示得不能再明显",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Subtle",
+    "right_en": "Obvious"
+  },
+  {
+    "left": "转酒瓶游戏",
+    "right": "“我从来没有”游戏",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Spin the bottle",
+    "right_en": "Never have I ever"
+  },
+  {
+    "left": "手搭在对方膝盖上",
+    "right": "搂住对方的腰",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Hand on the knee",
+    "right_en": "Hand around the waist"
+  },
+  {
+    "left": "情侣约会之夜",
+    "right": "朋友聚会之夜",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Date night",
+    "right_en": "Friends' night out"
+  },
+  {
+    "left": "禁止",
+    "right": "允许",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Forbidden",
+    "right_en": "Allowed"
+  },
+  {
+    "left": "单纯好奇才问",
+    "right": "明显话里有话",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Innocent question",
+    "right_en": "Loaded question"
+  },
+  {
+    "left": "午夜之后",
+    "right": "午夜之前",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "After midnight",
+    "right_en": "Before midnight"
+  },
+  {
+    "left": "商业大片",
+    "right": "独立电影",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Blockbuster",
+    "right_en": "Indie film"
+  },
+  {
+    "left": "好预告片",
+    "right": "好电影",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Good trailer",
+    "right_en": "Good movie"
+  },
+  {
+    "left": "续集更好",
+    "right": "原作更好",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Sequel better",
+    "right_en": "Original better"
+  },
+  {
+    "left": "冲着拿奖拍的电影",
+    "right": "小众影迷奉为神作的电影",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Oscar bait",
+    "right_en": "Cult classic"
+  },
+  {
+    "left": "剧情大反转",
+    "right": "一眼看穿的结局",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Plot twist",
+    "right_en": "Predictable ending"
+  },
+  {
+    "left": "小说改编",
+    "right": "原创剧本",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Book adaptation",
+    "right_en": "Original screenplay"
+  },
+  {
+    "left": "恐怖片",
+    "right": "喜剧片",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Horror",
+    "right_en": "Comedy"
+  },
+  {
+    "left": "值得反复看",
+    "right": "看一次就够了",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Rewatchable",
+    "right_en": "One-time watch"
+  },
+  {
+    "left": "电影院零食",
+    "right": "宅家零食",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Cinema snack",
+    "right_en": "Home snack"
+  },
+  {
+    "left": "字幕版",
+    "right": "配音版",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Subtitles",
+    "right_en": "Dubbed"
+  },
+  {
+    "left": "超级英雄电影",
+    "right": "艺术电影",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Superhero film",
+    "right_en": "Arthouse film"
+  },
+  {
+    "left": "连刷多部电影",
+    "right": "只看一部",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Movie marathon",
+    "right_en": "Single film"
+  },
+  {
+    "left": "电影院大银幕",
+    "right": "手机小屏幕",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Cinema screen",
+    "right_en": "Phone screen"
+  },
+  {
+    "left": "看着爽就行的商业片",
+    "right": "需要细品的艺术片",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Popcorn movie",
+    "right_en": "Art film"
+  },
+  {
+    "left": "电影开场字幕",
+    "right": "电影结束字幕",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Opening credits",
+    "right_en": "End credits"
+  },
+  {
+    "left": "剧透",
+    "right": "预告",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Spoiler",
+    "right_en": "Teaser"
+  },
+  {
+    "left": "披萨加菠萝",
+    "right": "披萨不加菠萝",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Pineapple on pizza",
+    "right_en": "No pineapple"
+  },
+  {
+    "left": "咖啡",
+    "right": "茶",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Coffee",
+    "right_en": "Tea"
+  },
+  {
+    "left": "早餐",
+    "right": "晚餐",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Breakfast",
+    "right_en": "Dinner"
+  },
+  {
+    "left": "街边小吃",
+    "right": "高级料理",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Street food",
+    "right_en": "Fine dining"
+  },
+  {
+    "left": "酥脆",
+    "right": "泡得软塌塌",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Crispy",
+    "right_en": "Soggy"
+  },
+  {
+    "left": "辣",
+    "right": "清淡",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Spicy",
+    "right_en": "Mild"
+  },
+  {
+    "left": "自家做的",
+    "right": "外卖",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Homemade",
+    "right_en": "Takeaway"
+  },
+  {
+    "left": "番茄酱",
+    "right": "芥末酱",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Ketchup",
+    "right_en": "Mustard"
+  },
+  {
+    "left": "牛排全熟",
+    "right": "牛排一分熟",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Well done",
+    "right_en": "Rare"
+  },
+  {
+    "left": "零食",
+    "right": "正餐",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Snack",
+    "right_en": "Meal"
+  },
+  {
+    "left": "巧克力",
+    "right": "香草",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Chocolate",
+    "right_en": "Vanilla"
+  },
+  {
+    "left": "有甜味的汽水",
+    "right": "无糖气泡水",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Soft drink",
+    "right_en": "Sparkling water"
+  },
+  {
+    "left": "早午餐",
+    "right": "宵夜",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Brunch",
+    "right_en": "Midnight snack"
+  },
+  {
+    "left": "吃货",
+    "right": "挑食鬼",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Foodie",
+    "right_en": "Picky eater"
+  },
+  {
+    "left": "独家秘方",
+    "right": "超市自有品牌食品",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Secret recipe",
+    "right_en": "Supermarket brand"
+  },
+  {
+    "left": "不错",
+    "right": "了不起",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Good",
+    "right_en": "Great"
+  },
+  {
+    "left": "出名",
+    "right": "受人喜爱",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Famous",
+    "right_en": "Beloved"
+  },
+  {
+    "left": "有天赋",
+    "right": "很努力",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Talented",
+    "right_en": "Hardworking"
+  },
+  {
+    "left": "破纪录的人",
+    "right": "最受观众喜爱的人",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Record holder",
+    "right_en": "Fan favourite"
+  },
+  {
+    "left": "世界第一",
+    "right": "全场第一",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Best in the world",
+    "right_en": "Best in the room"
+  },
+  {
+    "left": "天才",
+    "right": "非常优秀",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Genius",
+    "right_en": "Very good"
+  },
+  {
+    "left": "经典",
+    "right": "潮流",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Iconic",
+    "right_en": "Trendy"
+  },
+  {
+    "left": "历史最佳",
+    "right": "冉冉升起的新星",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Greatest of all time",
+    "right_en": "Rising star"
+  },
+  {
+    "left": "公认的杰作",
+    "right": "不好意思承认自己喜欢的作品",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Masterpiece",
+    "right_en": "Guilty pleasure"
+  },
+  {
+    "left": "被高估",
+    "right": "被低估",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Overrated",
+    "right_en": "Underrated"
+  },
+  {
+    "left": "巅峰发挥",
+    "right": "稳定发挥",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Peak performance",
+    "right_en": "Consistent"
+  },
+  {
+    "left": "全场最佳选手",
+    "right": "默默为团队付出的选手",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "MVP",
+    "right_en": "Team player"
+  },
+  {
+    "left": "足以载入史册",
+    "right": "表现很不错但不至于载入史册",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Hall of fame",
+    "right_en": "Hall of very good"
+  },
+  {
+    "left": "一代人里才出一个",
+    "right": "每个赛季都能出一个",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Once in a generation",
+    "right_en": "Once a season"
+  },
+  {
+    "left": "伟大到值得铭记",
+    "right": "能用就行",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Greatness",
+    "right_en": "Good enough"
+  },
+  {
+    "left": "闹钟响",
+    "right": "再睡五分钟",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Alarm",
+    "right_en": "Snooze"
+  },
+  {
+    "left": "攒了一堆衣服等着洗",
+    "right": "衣服全洗干净了",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Laundry day",
+    "right_en": "Clean clothes"
+  },
+  {
+    "left": "消息全部读完",
+    "right": "消息未读999+",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Inbox zero",
+    "right_en": "1,000 unread"
+  },
+  {
+    "left": "通勤",
+    "right": "居家办公",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Commute",
+    "right_en": "Work from home"
+  },
+  {
+    "left": "早起星人",
+    "right": "夜猫子",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Morning person",
+    "right_en": "Night owl"
+  },
+  {
+    "left": "计划",
+    "right": "随机应变",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Plan",
+    "right_en": "Improvise"
+  },
+  {
+    "left": "每张小票都留着",
+    "right": "小票拿到就扔",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Keep the receipt",
+    "right_en": "No receipt"
+  },
+  {
+    "left": "小组作业",
+    "right": "个人作业",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Group project",
+    "right_en": "Solo project"
+  },
+  {
+    "left": "安静的地铁车厢",
+    "right": "早高峰挤爆的地铁车厢",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Quiet carriage",
+    "right_en": "Rush hour"
+  },
+  {
+    "left": "按购物清单买",
+    "right": "冲动消费",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Grocery list",
+    "right_en": "Impulse buy"
+  },
+  {
+    "left": "养植物高手",
+    "right": "植物杀手",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Plant parent",
+    "right_en": "Plant killer"
+  },
+  {
+    "left": "新手机",
+    "right": "碎屏手机",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "New phone",
+    "right_en": "Cracked screen"
+  },
+  {
+    "left": "桌面干净整齐",
+    "right": "桌面乱但自己找得到东西",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Clean desk",
+    "right_en": "Organised chaos"
+  },
+  {
+    "left": "提前到",
+    "right": "准时到",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Early",
+    "right_en": "On time"
+  },
+  {
+    "left": "寒暄",
+    "right": "深度聊天",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Small talk",
+    "right_en": "Deep talk"
+  },
+  {
+    "left": "周日收拾得井井有条",
+    "right": "周一就乱成一团",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Sunday reset",
+    "right_en": "Monday mess"
+  },
+  {
+    "left": "时光机",
+    "right": "瞬移装置",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Time machine",
+    "right_en": "Teleporter"
+  },
+  {
+    "left": "隐身",
+    "right": "飞行",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Invisibility",
+    "right_en": "Flight"
+  },
+  {
+    "left": "读心术",
+    "right": "预知未来",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Read minds",
+    "right_en": "See the future"
+  },
+  {
+    "left": "荒岛",
+    "right": "空间站",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Desert island",
+    "right_en": "Space station"
+  },
+  {
+    "left": "一个愿望",
+    "right": "三个愿望",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "One wish",
+    "right_en": "Three wishes"
+  },
+  {
+    "left": "出名",
+    "right": "有钱",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Famous",
+    "right_en": "Rich"
+  },
+  {
+    "left": "永远不用睡觉",
+    "right": "永远不用吃饭",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Never sleep",
+    "right_en": "Never eat"
+  },
+  {
+    "left": "完美记忆力",
+    "right": "完美运气",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Perfect memory",
+    "right_en": "Perfect luck"
+  },
+  {
+    "left": "生活在过去",
+    "right": "生活在未来",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Live in the past",
+    "right_en": "Live in the future"
+  },
+  {
+    "left": "能和动物说话",
+    "right": "会所有语言",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Talk to animals",
+    "right_en": "Speak every language"
+  },
+  {
+    "left": "不能上网",
+    "right": "不能旅行",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "No internet",
+    "right_en": "No travel"
+  },
+  {
+    "left": "吃饭免费",
+    "right": "房租免费",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Free food",
+    "right_en": "Free rent"
+  },
+  {
+    "left": "机器人管家",
+    "right": "机器狗",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Robot butler",
+    "right_en": "Robot dog"
+  },
+  {
+    "left": "应对丧尸入侵的办法",
+    "right": "应对外星人入侵的办法",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Zombie plan",
+    "right_en": "Alien plan"
+  },
+  {
+    "left": "成为最聪明的人",
+    "right": "成为最善良的人",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Be the smartest",
+    "right_en": "Be the kindest"
+  },
+  {
+    "left": "中彩票",
+    "right": "见到偶像",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Win the lottery",
+    "right_en": "Meet your hero"
+  },
+  {
+    "left": "有点尴尬",
+    "right": "尴尬到必须移民",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Mildly embarrassing",
+    "right_en": "Move to another country"
+  },
+  {
+    "left": "无伤大雅的恶作剧",
+    "right": "友谊到此为止",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Harmless prank",
+    "right_en": "Friendship over"
+  },
+  {
+    "left": "笑出声",
+    "right": "礼貌微笑",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Laugh out loud",
+    "right_en": "Polite smile"
+  },
+  {
+    "left": "烂谐音梗",
+    "right": "巧妙谐音梗",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Bad pun",
+    "right_en": "Clever pun"
+  },
+  {
+    "left": "土得掉渣的毛衣",
+    "right": "穿出去就是时尚潮流",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Ugly sweater",
+    "right_en": "Fashion statement"
+  },
+  {
+    "left": "合照闭眼",
+    "right": "完美合照",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Group photo blink",
+    "right_en": "Perfect group photo"
+  },
+  {
+    "left": "输入法自动纠错害我社死",
+    "right": "输入法自动纠错救我一命",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Autocorrect fail",
+    "right_en": "Autocorrect save"
+  },
+  {
+    "left": "搞怪帽子",
+    "right": "正经帽子",
+    "category": "funny",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Silly hat",
+    "right_en": "Serious hat"
+  },
+  {
+    "left": "手机满电",
+    "right": "手机只剩百分之一",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Phone at 100%",
+    "right_en": "Phone at 1%"
+  },
+  {
+    "left": "便宜凑合用的雨伞",
+    "right": "质量过硬的雨伞",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Cheap umbrella",
+    "right_en": "Good umbrella"
+  },
+  {
+    "left": "排队很快轮到",
+    "right": "排队排到怀疑人生",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Short queue",
+    "right_en": "Long queue"
+  },
+  {
+    "left": "刚换好床单的床",
+    "right": "乱糟糟没收拾的床",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Fresh sheets",
+    "right_en": "Unmade bed"
+  },
+  {
+    "left": "实用应用",
+    "right": "没用的应用",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Useful app",
+    "right_en": "Useless app"
+  },
+  {
+    "left": "先看说明书",
+    "right": "自己摸索",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Read the manual",
+    "right_en": "Figure it out"
+  },
+  {
+    "left": "熟悉的邻居",
+    "right": "躲着走的邻居",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Neighbour you know",
+    "right_en": "Neighbour you avoid"
+  },
+  {
+    "left": "快速冲澡",
+    "right": "慢慢泡澡",
+    "category": "everyday",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Quick shower",
+    "right_en": "Long bath"
+  },
+  {
+    "left": "嘎嘣脆",
+    "right": "越嚼越有劲",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Crunchy",
+    "right_en": "Chewy"
+  },
+  {
+    "left": "吃了心情好的食物",
+    "right": "吃了身体好的食物",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Comfort food",
+    "right_en": "Health food"
+  },
+  {
+    "left": "冷披萨",
+    "right": "热披萨",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Cold pizza",
+    "right_en": "Hot pizza"
+  },
+  {
+    "left": "先倒麦片再倒牛奶",
+    "right": "先倒牛奶再倒麦片",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Cereal first",
+    "right_en": "Milk first"
+  },
+  {
+    "left": "太咸",
+    "right": "盐不够",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Too salty",
+    "right_en": "Not enough salt"
+  },
+  {
+    "left": "水果当零食",
+    "right": "垃圾食品当零食",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Fruit snack",
+    "right_en": "Junk snack"
+  },
+  {
+    "left": "汤",
+    "right": "炖菜",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Soup",
+    "right_en": "Stew"
+  },
+  {
+    "left": "好吃到想给厨师点赞",
+    "right": "难吃到想退菜",
+    "category": "food",
+    "difficulty": "easy",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Chef's kiss",
+    "right_en": "Send it back"
+  },
+  {
+    "left": "正统英雄",
+    "right": "不走寻常路的英雄",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Hero",
+    "right_en": "Antihero"
+  },
+  {
+    "left": "出彩的反派",
+    "right": "毫无存在感的反派",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Good villain",
+    "right_en": "Forgettable villain"
+  },
+  {
+    "left": "票房大卖",
+    "right": "票房惨败",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Box office hit",
+    "right_en": "Box office flop"
+  },
+  {
+    "left": "动画",
+    "right": "真人出演",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Animated",
+    "right_en": "Live action"
+  },
+  {
+    "left": "过耳不忘的配乐",
+    "right": "听完就忘的配乐",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Soundtrack you remember",
+    "right_en": "Soundtrack you forget"
+  },
+  {
+    "left": "看完被治愈的电影",
+    "right": "看完哭到妆都花了的电影",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Feel-good film",
+    "right_en": "Ugly cry film"
+  },
+  {
+    "left": "短片",
+    "right": "三小时史诗大片",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Short film",
+    "right_en": "Three-hour epic"
+  },
+  {
+    "left": "重新翻拍同一部电影",
+    "right": "推倒重来开启新系列",
+    "category": "movies",
+    "difficulty": "medium",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Remake",
+    "right_en": "Reboot"
+  },
+  {
+    "left": "小狗",
+    "right": "龙",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Puppy",
+    "right_en": "Dragon"
+  },
+  {
+    "left": "小不点",
+    "right": "巨人",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Tiny",
+    "right_en": "Giant"
+  },
+  {
+    "left": "慢如蜗牛",
+    "right": "快如猎豹",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Slow like a snail",
+    "right_en": "Fast like a cheetah"
+  },
+  {
+    "left": "好吃",
+    "right": "难吃",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Yummy",
+    "right_en": "Yucky"
+  },
+  {
+    "left": "恐龙",
+    "right": "机器人",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Dinosaur",
+    "right_en": "Robot"
+  },
+  {
+    "left": "昏昏欲睡",
+    "right": "活蹦乱跳",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Sleepy",
+    "right_en": "Bouncy"
+  },
+  {
+    "left": "小孩画的蜡笔画",
+    "right": "美术馆里展出的画",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Crayon drawing",
+    "right_en": "Museum painting"
+  },
+  {
+    "left": "洗澡时间",
+    "right": "游泳时间",
+    "category": "kids",
+    "difficulty": "easy",
+    "audience": "kids",
+    "source": "wavelengthgame.pro",
+    "left_en": "Bath time",
+    "right_en": "Pool time"
+  },
+  {
+    "left": "全家都能笑的梗",
+    "right": "全家都不能外传的秘密",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Family joke",
+    "right_en": "Family secret"
+  },
+  {
+    "left": "节日大餐",
+    "right": "普通工作日的晚饭",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Holiday dinner",
+    "right_en": "Weeknight dinner"
+  },
+  {
+    "left": "婴儿照",
+    "right": "毕业照",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Baby photo",
+    "right_en": "Graduation photo"
+  },
+  {
+    "left": "上下铺",
+    "right": "独立房间",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Bunk bed",
+    "right_en": "Own room"
+  },
+  {
+    "left": "家用车",
+    "right": "梦想座驾",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Family car",
+    "right_en": "Dream car"
+  },
+  {
+    "left": "家规",
+    "right": "国家法律",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "House rule",
+    "right_en": "Law of the land"
+  },
+  {
+    "left": "长辈讲的往事",
+    "right": "哄孩子睡觉的故事",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Grandparent story",
+    "right_en": "Bedtime story"
+  },
+  {
+    "left": "备用钥匙",
+    "right": "丢失的钥匙",
+    "category": "family",
+    "difficulty": "easy",
+    "audience": "family",
+    "source": "wavelengthgame.pro",
+    "left_en": "Spare key",
+    "right_en": "Lost key"
+  },
+  {
+    "left": "早起抱一下对方",
+    "right": "早起先喝杯咖啡",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Morning cuddle",
+    "right_en": "Morning coffee"
+  },
+  {
+    "left": "两个人分着吃一份甜点",
+    "right": "两个人各点各的甜点",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Shared dessert",
+    "right_en": "Own dessert"
+  },
+  {
+    "left": "情书",
+    "right": "示爱短信",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Love letter",
+    "right_en": "Love text"
+  },
+  {
+    "left": "爱称",
+    "right": "真名",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Pet name",
+    "right_en": "Real name"
+  },
+  {
+    "left": "纪念日才送的礼物",
+    "right": "没什么理由也会送的礼物",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Anniversary gift",
+    "right_en": "Just-because gift"
+  },
+  {
+    "left": "牵手",
+    "right": "拥抱",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Holding hands",
+    "right_en": "Hugging"
+  },
+  {
+    "left": "相同爱好",
+    "right": "不同爱好",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Same hobby",
+    "right_en": "Different hobbies"
+  },
+  {
+    "left": "一起做饭",
+    "right": "一起点外卖",
+    "category": "couples",
+    "difficulty": "medium",
+    "audience": "couples",
+    "source": "wavelengthgame.pro",
+    "left_en": "Cook together",
+    "right_en": "Order together"
+  },
+  {
+    "left": "经久不衰的老经典",
+    "right": "刚诞生不久的新经典",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Classic",
+    "right_en": "Modern classic"
+  },
+  {
+    "left": "开创先河的人",
+    "right": "把前人成果做到极致的人",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Pioneer",
+    "right_en": "Perfecter"
+  },
+  {
+    "left": "东山再起",
+    "right": "一直站在巅峰",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Comeback story",
+    "right_en": "Never left"
+  },
+  {
+    "left": "金牌",
+    "right": "银牌",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Gold medal",
+    "right_en": "Silver medal"
+  },
+  {
+    "left": "首张专辑",
+    "right": "精选金曲",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Debut album",
+    "right_en": "Greatest hits"
+  },
+  {
+    "left": "导师",
+    "right": "学生",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Mentor",
+    "right_en": "Student"
+  },
+  {
+    "left": "一夜成名",
+    "right": "十年苦功",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Overnight success",
+    "right_en": "Ten-year grind"
+  },
+  {
+    "left": "被铭记",
+    "right": "被遗忘",
+    "category": "greatness",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Remembered",
+    "right_en": "Forgotten"
+  },
+  {
+    "left": "住在水下",
+    "right": "住在火星",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Live underwater",
+    "right_en": "Live on Mars"
+  },
+  {
+    "left": "暂停时间",
+    "right": "倒流时间",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Pause time",
+    "right_en": "Rewind time"
+  },
+  {
+    "left": "永远太热",
+    "right": "永远太冷",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Always too hot",
+    "right_en": "Always too cold"
+  },
+  {
+    "left": "知道所有答案",
+    "right": "能问出所有问题",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Know every answer",
+    "right_en": "Ask every question"
+  },
+  {
+    "left": "超级英雄",
+    "right": "超级反派",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Superhero",
+    "right_en": "Supervillain"
+  },
+  {
+    "left": "每天多一小时",
+    "right": "每周多一天",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "One more hour a day",
+    "right_en": "One more day a week"
+  },
+  {
+    "left": "缩成蚂蚁大小",
+    "right": "变成巨人",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Shrink to ant size",
+    "right_en": "Grow to giant size"
+  },
+  {
+    "left": "当一天猫",
+    "right": "当一天狗",
+    "category": "hypothetical",
+    "difficulty": "hard",
+    "audience": "everyone",
+    "source": "wavelengthgame.pro",
+    "left_en": "Be a cat for a day",
+    "right_en": "Be a dog for a day"
+  },
+  {
+    "left": "俏皮地眨一下眼",
+    "right": "直勾勾盯着对方",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Wink",
+    "right_en": "Stare"
+  },
+  {
+    "left": "日久生情",
+    "right": "一见钟情",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Slow burn",
+    "right_en": "Instant spark"
+  },
+  {
+    "left": "接吻高手",
+    "right": "接吻菜鸟",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Good kisser",
+    "right_en": "Bad kisser"
+  },
+  {
+    "left": "神秘莫测",
+    "right": "一眼看透",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Mysterious",
+    "right_en": "Open book"
+  },
+  {
+    "left": "交友软件认识",
+    "right": "现实中认识",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Dating app",
+    "right_en": "Meet in person"
+  },
+  {
+    "left": "撩得恰到好处",
+    "right": "撩得让人脚趾抠地",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Smooth line",
+    "right_en": "Cringe line"
+  },
+  {
+    "left": "深夜约会",
+    "right": "大清早约会",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Late date",
+    "right_en": "Early date"
+  },
+  {
+    "left": "还会想念的前任",
+    "right": "恨不得全网拉黑的前任",
+    "category": "spicy",
+    "difficulty": "medium",
+    "audience": "18+",
+    "source": "wavelengthgame.pro",
+    "left_en": "Ex you miss",
+    "right_en": "Ex you block"
+  }
+]

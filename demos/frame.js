@@ -41,7 +41,7 @@
       random.secureInt=count=>{
         const n=at++;
         if(config.game==='fakeartist'){
-          if(n===0)return window.PartyData.select(['words/common-zh']).indexOf('苹果');
+          if(n===0)return window.PartyData.select(['words/drawing-zh']).indexOf('苹果');
           if(n===1)return 2;
           return count-1;
         }

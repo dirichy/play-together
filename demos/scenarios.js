@@ -7,6 +7,13 @@
   const arc=(cx,cy,rx,ry,start,end,count=20)=>Array.from({length:count},(_,i)=>{const a=start+(end-start)*i/(count-1);return [cx+Math.cos(a)*rx,cy+Math.sin(a)*ry];});
   const lines=[arc(.48,.52,.23,.28,Math.PI*1.45,Math.PI*.5),arc(.48,.52,.23,.28,-Math.PI*.45,Math.PI*.5),[[.42,.56],[.45,.59],[.48,.57]],[[.49,.27],[.51,.18],[.55,.13]],[[.52,.22],[.63,.13],[.67,.18],[.52,.22]],[[.33,.48],[.32,.54]],[[.61,.48],[.63,.55]],[[.44,.64],[.48,.65]],[[.51,.2],[.5,.13]],[[.57,.19],[.62,.17]]];
   async function finishStroke(c,points){await c.draw(points);c.check('[data-action="next-artist"]',node=>!node.disabled,'画完应能交接');await c.click('[data-action="next-artist"]');}
+  function checkArtistColors(c){
+    const colors=['#356bb3','#b65d20','#32694d','#b34b7d','#8053a8'];
+    c.check('.player-legend',node=>{
+      const badges=[...node.querySelectorAll('.player-badge')];
+      return badges.length===names.length&&badges.every((badge,i)=>badge.textContent===names[i]&&badge.style.getPropertyValue('--player-color')===colors[i]);
+    },'画布旁应保留每位玩家的名字和颜色');
+  }
   async function record(c,team,clues,correct,sender=''){
     await c.click(`#tab-${team}`);for(let i=0;i<3;i++)await c.input(`#clue-${i}`,clues[i]);await c.input('#record-correct',correct);
     if(sender){if(!c.node('#optional-guesses').open)await c.click('#optional-guesses summary');await c.input('#record-sender',sender);}
@@ -19,9 +26,9 @@
       step('2',async c=>{await c.hold('[data-hold-secret]','#secret-content','苹果');await c.hold('[data-hold-secret]','#secret-content','苹果');await click(c,'[data-action="previous-reader"]');await c.hold('[data-hold-secret]','#secret-content','苹果');c.check('#reader-name',n=>n.textContent.includes('小周'),'补看后轮到小周');}),
       step('3',async c=>{await c.hold('[data-hold-secret]','#secret-content','你是冒牌艺术家');await c.hold('[data-hold-secret]','#secret-content','苹果');await c.hold('[data-hold-secret]','#secret-content','苹果');c.check('#drawing',()=>true,'最后一人松手进入画布');}),
       step('4',async c=>{await c.draw(lines[0]);await click(c,'[data-action="undo"]');c.check('[data-action="next-artist"]',n=>n.disabled,'撤回后需要重画');await finishStroke(c,lines[0]);}),
-      step('5',async c=>{for(let i=1;i<10;i++)await finishStroke(c,lines[i]);c.check('#suspect',()=>true,'十笔后进入讨论');}),
-      step('6',async c=>{await c.input('#suspect','2');await click(c,'[data-action="reveal-identity"]');await click(c,'#cancel-confirm');c.check('#suspect',()=>true,'取消仍可投票');await click(c,'[data-action="reveal-identity"]');await click(c,'#accept-confirm');c.check('main',n=>n.textContent.includes('抓到了')&&!n.textContent.includes('苹果'),'只揭晓身份');}),
-      step('7',async c=>{await click(c,'[data-action="reveal-word"]');await click(c,'#accept-confirm');c.check('main h2',n=>n.textContent.includes('苹果'),'显示正确答案');c.view('main h2');})
+      step('5',async c=>{for(let i=1;i<10;i++)await finishStroke(c,lines[i]);c.check('#suspect',()=>true,'十笔后进入讨论');checkArtistColors(c);}),
+      step('6',async c=>{await c.input('#suspect','2');await click(c,'[data-action="reveal-identity"]');await click(c,'#cancel-confirm');c.check('#suspect',()=>true,'取消仍可投票');await click(c,'[data-action="reveal-identity"]');await click(c,'#accept-confirm');c.check('main',n=>n.textContent.includes('抓到了')&&!n.textContent.includes('苹果'),'只揭晓身份');checkArtistColors(c);}),
+      step('7',async c=>{await click(c,'[data-action="reveal-word"]');await click(c,'#accept-confirm');c.check('main h2',n=>n.textContent.includes('苹果'),'显示正确答案');checkArtistColors(c);c.view('main h2');})
     ]},
     topten:{title:'脑洞量表 · 手机传阅',url:'../topten/',captionGame:'topten',devices:{phone:{label:'大家轮流使用的手机',url:'../topten/',game:'topten'}},steps:[
       step('A0',async c=>{c.check('#setup-form',()=>true,'准备页可用');}),

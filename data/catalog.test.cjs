@@ -9,7 +9,8 @@ test('every catalog type has complete, unique data matching its declared format 
   for(const type of catalog){
     const items=require('./'+type.file);
     assert.equal(items.length,type.count,type.id);
-    assert.ok(type.tags.length && type.source.license && fs.existsSync(path.join(__dirname,type.source.file)));
+    assert.ok(type.tags.length && type.source.license && (type.source.file || type.source.url));
+    if(type.source.file)assert.ok(fs.existsSync(path.join(__dirname,type.source.file)));
     if(type.format==='word'){
       assert.ok(items.every(word=>typeof word==='string' && word.trim()===word && word.length>0));
       assert.equal(new Set(items).size,items.length);
