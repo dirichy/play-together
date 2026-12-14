@@ -52,9 +52,9 @@
       step('0',async c=>{await c.input('#seed-date','2026-12-05');await c.input('#seed-offset','0');await c.submit('#daily-form');c.check('[data-card="19"] .word',n=>n.textContent==='烧烤','同局样例正确');}),
       step('1',async c=>{await click(c,'#start-game');const link=c.value('#game-link');await c.open('key',link);c.check('[data-view-button="table"]',n=>n.getAttribute('aria-pressed')==='true','打开链接默认桌面');}),
       step('2',async c=>{await click(c,'[data-view-button="key"]');await click(c,'#cancel-restart');c.check('body',n=>n.dataset.view==='table','取消不显示身份');await click(c,'[data-view-button="key"]');await click(c,'#confirm-restart');c.check('[data-card="19"]',n=>n.dataset.identity==='red','队长能看身份');}),
-      step('3',async c=>{await click(c,'[data-card="19"]');c.check('#red-left',n=>n.textContent==='9','队长图只读');await c.wait(1600);}),
-      step('4',async c=>{c.actor('table');await click(c,'[data-card="7"]');await click(c,'#undo');await click(c,'[data-card="19"]');c.check('#red-left',n=>n.textContent==='8','找到第一个红队特工');}),
-      step('5',async c=>{await click(c,'[data-card="21"]');c.check('#red-left',n=>n.textContent==='7','找到第二个特工');c.actor('key');c.check('#red-left',n=>n.textContent==='9','队长图没有自动同步翻牌');await c.wait(1000);c.actor('table');c.view('#board');})
+      step('3',async c=>{c.check('[data-card="19"]',n=>n.dataset.revealed==='false','讨论时尚未翻牌');c.check('#red-left',n=>n.textContent==='9','红队尚未找到特工');await c.wait(1600);}),
+      step('4',async c=>{c.actor('table');await click(c,'[data-card="7"]');await click(c,'#undo');await click(c,'[data-card="19"]');c.check('#red-left',n=>n.textContent==='8','找到第一个红队特工');c.actor('key');c.check('[data-card="19"]',n=>n.dataset.revealed==='false','队长需手动记录');await click(c,'[data-card="19"]');c.check('#red-left',n=>n.textContent==='8','队长已记录第一张牌');c.check('[data-card="19"]',n=>n.dataset.covered==='true','默认盖住已翻的词');await click(c,'#show-revealed');c.check('[data-card="19"] .word',n=>n.textContent==='烧烤','可查看已翻的词');await click(c,'#show-revealed');c.check('[data-card="19"]',n=>n.dataset.covered==='true','关闭后恢复色块');}),
+      step('5',async c=>{c.actor('table');await click(c,'[data-card="21"]');c.check('#red-left',n=>n.textContent==='7','找到第二个特工');c.actor('key');c.check('#red-left',n=>n.textContent==='8','队长图保留本机进度');await click(c,'[data-card="21"]');c.check('#red-left',n=>n.textContent==='7','队长已记录第二张牌');await c.wait(1000);c.actor('table');c.view('#board');})
     ]}
   };
   root.PartyDemoScenarios=scenarios;

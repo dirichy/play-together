@@ -45,7 +45,7 @@ Node.prototype.fire=function(type,extra={}){const event={target:this,preventDefa
 Node.prototype.focus=function(){};
 Node.prototype.showModal=function(){this.open=true;};
 Node.prototype.close=function(){this.open=false;};
-function mount(storage=new Map(), failStorage=false,href='https://example.test/games/codenames/') {
+function mount(storage=new Map(), failStorage=false,href='https://example.test/games/codenames/',today) {
   const doc=parse(fs.readFileSync(base+'index.html','utf8'));
   doc.createElement=tag=>new Node(tag);
   const win=new Node('window');win.location=new URL(href);win.history={replaceState:(_state,_title,url)=>{win.location=new URL(url,win.location.href);}};
@@ -56,6 +56,7 @@ function mount(storage=new Map(), failStorage=false,href='https://example.test/g
   const files=['../lib/confirm.js','../lib/session-link.js','../lib/sha256.js','../lib/random.js','../data/catalog.js','../data/words/common-zh.js','core.js','app.js'];
   for(const file of files){
     win.PartyConfirm=context.PartyConfirm;win.PartyLink=context.PartyLink;win.PartyData=context.PartyData;win.PartyRandom=context.PartyRandom;win.Codenames=context.Codenames;
+    if(file==='app.js'&&today)win.PartyRandom.localDate=today;
     vm.runInContext(fs.readFileSync(base+file,'utf8'),context,{filename:file});
   }
   const $=s=>doc.querySelector(s), click=s=>{const el=$(s);assert.ok(el,`Missing ${s}`);if(!el.disabled)el.fire('click');};

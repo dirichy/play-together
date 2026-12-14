@@ -12,6 +12,7 @@
   const R=window.PartyRandom,L=window.PartyLink;
   const escape = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
   let state = { stage: 'setup', names: ['', '', '', ''], categories: ['普通'], captainPlays: true, round: 0, history: [], used: [], reader: 0, cards: [], order: [], question: null, deviceMode:'shared',date:R.localDate(),offset:0,self:0,captainViewed:false,signature:'' };
+  let configuredOn=state.date;
   let revealed = false;
   let captainHolding = false;
   let pointerSort = null;
@@ -26,14 +27,14 @@
   } catch { storageAvailable = false; }
   try{
     const saved=JSON.parse(localStorage.getItem(PERSONAL_KEY));
-    if(saved){R.dailySeed(saved.date,saved.offset);state.deviceMode=saved.deviceMode==='personal'?'personal':'shared';state.date=saved.date;state.offset=saved.offset;state.self=Number.isInteger(saved.self)&&saved.self>=-1&&saved.self<state.names.length?saved.self:0;}
+    if(saved){R.dailySeed(saved.date,saved.offset);configuredOn=saved.configuredOn??saved.date;state.deviceMode=saved.deviceMode==='personal'?'personal':'shared';state.date=saved.date;state.offset=saved.offset;state.self=Number.isInteger(saved.self)&&saved.self>=-1&&saved.self<state.names.length?saved.self:0;}
   }catch{/* Invalid optional session settings use defaults. */}
   state.colors = normalizeColors(state.names.length, Array.isArray(state.colors) ? state.colors : []);
   function sessionConfig(){return {date:state.date,offset:state.offset,names:state.names.map((_,id)=>name(id)),colors:state.colors,categories:state.categories};}
   function persist() {
     const shared=$('#share-settings');if(shared)shared.value=JSON.stringify(sessionConfig());
     const link=$('#share-link');if(link)link.value=L.create(window.location.href,'topten',JSON.stringify(sessionConfig()));
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ names: state.names, categories: state.categories, colors: state.colors }));localStorage.setItem(PERSONAL_KEY,JSON.stringify({deviceMode:state.deviceMode,date:state.date,offset:state.offset,self:state.self})); } catch { storageAvailable = false; }
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ names: state.names, categories: state.categories, colors: state.colors }));localStorage.setItem(PERSONAL_KEY,JSON.stringify({deviceMode:state.deviceMode,date:state.date,offset:state.offset,self:state.self,configuredOn})); } catch { storageAvailable = false; }
   }
   const name = id => P.name(state.names,id);
   const colorStyle = id => P.colorStyle(state.colors,id);
@@ -72,7 +73,14 @@
     pickQuestion();
     render(true);
   }
+  function refreshPreparation(){
+    const today=R.localDate();
+    if(state.stage!=='setup'||configuredOn===today)return false;
+    configuredOn=today;state.date=today;state.offset=0;
+    return true;
+  }
   function render(scroll = false) {
+    refreshPreparation();
     pointerSort?.cancel();
     persist();
     document.body.setAttribute('data-stage', state.stage);
@@ -154,7 +162,7 @@
   }
   // Bind once on the persistent main element; patched controls keep working without rebinding.
   app.addEventListener('input', event => {
-    if(event.target.id==='session-date'){state.date=event.target.value;persist();return;}
+    if(event.target.id==='session-date'){configuredOn=R.localDate();state.date=event.target.value;persist();return;}
     if(event.target.id==='session-offset'){state.offset=Number(event.target.value);persist();return;}
     if (!event.target.matches('[data-player]')) return;
     state.names[Number(event.target.dataset.player)] = event.target.value;
@@ -175,6 +183,7 @@
     }
     if (event.target.id !== 'setup-form') return;
     event.preventDefault();
+    if(refreshPreparation()&&personal()){render();return;}
     if (!state.categories.length) { $('#setup-error').textContent = '至少选一种题库，才能开始游戏。'; return; }
     const names = state.names.map((_, i) => name(i));
     if (new Set(names).size !== names.length) { $('#setup-error').textContent = '名字重复啦，请给每位玩家起个不同的名字。'; return; }
@@ -285,7 +294,7 @@
         $('#settings-message').textContent='可复制上方设置，发给其他玩家。';break;
       }
       case 'load-settings':
-        try{const config=personalConfig($('#join-settings').value,categories);Object.assign(state,config);state.deviceMode='personal';state.self=-1;render();$('#settings-message').textContent='已载入，请选择本机玩家。';}
+        try{const config=personalConfig($('#join-settings').value,categories);Object.assign(state,config);configuredOn=R.localDate();state.deviceMode='personal';state.self=-1;render();$('#settings-message').textContent='已载入，请选择本机玩家。';}
         catch(error){$('#settings-message').textContent='设置无效：'+error.message;}break;
       case 'score':
         if(state.stage!=='sort'||personal()&&state.self!==captain())break;
@@ -316,7 +325,7 @@
     render(true);
   });
   function conceal() { const wasVisible = revealed; clearHold(); revealed = false; if (wasVisible) render(); }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { pointerSort.cancel(); conceal(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { pointerSort.cancel(); conceal(); } else if(refreshPreparation())render(); });
   window.addEventListener('blur', () => { pointerSort.cancel(); conceal(); });
   function leaveGame() { resetGame(); state.stage = 'setup'; render(); }
   window.addEventListener('pagehide', leaveGame);
@@ -325,7 +334,7 @@
     try{
       const raw=L.read(window.location.hash,'topten');if(raw===null)return '';
       const config=personalConfig(raw,categories);
-      resetGame();Object.assign(state,config,{deviceMode:'personal',self:-1,stage:'setup'});
+      resetGame();configuredOn=R.localDate();Object.assign(state,config,{deviceMode:'personal',self:-1,stage:'setup'});
       window.history?.replaceState(null,'',L.clear(window.location.href));
       return '已载入分享的对局，请选择本机玩家后开始。';
     }catch(error){return '链接载入失败：'+error.message;}

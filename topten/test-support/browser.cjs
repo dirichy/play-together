@@ -44,7 +44,7 @@ Node.prototype.fire=function(type,extra={}){const event={target:this,preventDefa
 Node.prototype.focus=function(){};
 Node.prototype.showModal=function(){this.open=true;};
 Node.prototype.close=function(){this.open=false;};
-function mount(storage=new Map(),href='https://example.test/games/topten/') {
+function mount(storage=new Map(),href='https://example.test/games/topten/',today) {
   const doc=parse(fs.readFileSync(base+'index.html','utf8'));
   doc.createElement=tag=>new Node(tag);
   const win=new Node('window');win.location=new URL(href);win.history={replaceState:(_state,_title,url)=>{win.location=new URL(url,win.location.href);}};let scrolls=0;win.scrollTo=()=>scrolls++;
@@ -58,6 +58,7 @@ function mount(storage=new Map(),href='https://example.test/games/topten/') {
   for(const file of ['../lib/confirm.js','../lib/session-link.js','../lib/sha256.js','../lib/random.js','../data/catalog.js','../data/questions/scale/general.js','../data/questions/scale/acting.js','../data/questions/scale/adult.js','../data/questions/scale/improv.js','../lib/players.js','../lib/secret.js','game.js','dom.js','sort.js','app.js']){
     win.PartyPlayers=context.PartyPlayers;win.PartySecret=context.PartySecret;win.PartyConfirm=context.PartyConfirm;win.PartyLink=context.PartyLink;win.PartyData=context.PartyData;win.PartyRandom=context.PartyRandom;
     if(file==='app.js'){win.TopTenGame=context.TopTenGame;win.TopTenDOM=context.TopTenDOM;win.TopTenSort=context.TopTenSort;}
+    if(file==='app.js'&&today)win.PartyRandom.localDate=today;
     let source=fs.readFileSync(base+file,'utf8');
     if(file==='app.js')source=source.replace(/\}\)\(\);\s*$/, 'window.__testState = () => state; })();');
     vm.runInContext(source,context,{filename:file});

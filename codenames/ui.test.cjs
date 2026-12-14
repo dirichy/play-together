@@ -12,22 +12,44 @@ test('prepare replacements and first team are encoded, active reveals and undo p
   assert.deepEqual(D.fromCode(page.$('#game-code').value).cards,page.state().cards);
   page.click('#start-game');assert.equal(page.$('#prepare').hidden,true);
   const activeCode=page.$('#game-code').value;page.click('[data-card="0"]');assert.equal(page.state().history.length,1);
+  const card=page.$('[data-card="0"]');
+  assert.equal(card.getAttribute('data-covered'),'true');assert.equal(card.querySelector('.word').textContent,'');
+  const toggle=page.$('#show-revealed');toggle.checked=true;toggle.fire('change');
+  assert.equal(card.getAttribute('data-covered'),'false');assert.equal(card.querySelector('.word').textContent,page.state().cards[0].word);
+  toggle.checked=false;toggle.fire('change');assert.equal(card.getAttribute('data-covered'),'true');
   assert.equal(page.$('#game-code').value,activeCode);
   page.click('[data-card="0"]');assert.equal(page.state().history.length,1);page.click('#undo');assert.equal(page.state().history.length,0);
   assert.equal(page.$('[data-card="0"]').getAttribute('data-identity'),null);
   page=mount(page.storage);assert.equal(page.state().phase,'active');assert.equal(page.$('[data-card="0"]').getAttribute('data-identity'),null);
 });
-test('independent phones load the same board; captain view is permanent and cannot reveal or replace cards',()=>{
+test('captain marks and undoes reveals locally while keeping identities visible',()=>{
   const table=mount();table.click('[data-card="0"]');table.click('[data-card="10"]');table.click('#start-game');
   let captain=mount();join(captain,table.$('#game-code').value);assert.deepEqual(captain.state().cards,table.state().cards);
   captain.click('[data-view-button="key"]');captain.click('#confirm-restart');
   const cards=captain.$('#board').querySelectorAll('.card');cards.forEach((card,i)=>assert.equal(card.getAttribute('data-identity'),table.state().cards[i].identity));
-  captain.click('[data-card="0"]');assert.deepEqual(captain.state().history,[]);
+  const red=table.state().cards.findIndex(card=>card.identity==='red'),selector=`[data-card="${red}"]`;
+  captain.click(selector);captain.click(selector);assert.deepEqual(captain.state().history,[red]);
+  assert.equal(captain.$(selector).getAttribute('data-revealed'),'true');
+  assert.equal(captain.$(selector).getAttribute('data-covered'),'true');
+  assert.equal(captain.$('#red-left').textContent,'8');assert.equal(table.$('#red-left').textContent,'9');
   captain.win.fire('blur');captain.doc.fire('visibilitychange');assert.ok(cards[0].getAttribute('data-identity'));
-  captain=mount(captain.storage);assert.ok(captain.$('[data-card="0"]').getAttribute('data-identity'));
-  table.click('[data-card="0"]');assert.equal(table.state().history.length,1);assert.equal(captain.state().history.length,0);
-  captain.click('[data-view-button="table"]');assert.equal(captain.$('[data-card="0"]').getAttribute('data-identity'),null);
+  captain=mount(captain.storage);assert.equal(captain.$(selector).getAttribute('data-revealed'),'true');
+  assert.equal(captain.$(selector).getAttribute('data-identity'),'red');
+  captain.click('#undo');assert.deepEqual(captain.state().history,[]);
+  assert.equal(captain.$(selector).getAttribute('data-covered'),'false');
+  assert.equal(captain.$(selector).getAttribute('data-identity'),'red');
+  assert.equal(captain.$('#red-left').textContent,'9');
+  table.click(selector);assert.deepEqual(table.state().history,[red]);assert.deepEqual(captain.state().history,[]);
+  captain.click('[data-view-button="table"]');assert.equal(captain.$(selector).getAttribute('data-identity'),null);
   table.click('#new-game');table.click('#confirm-restart');assert.notEqual(table.$('#game-code').value,captain.$('#game-code').value);
+});
+test('captain can start a date-generated board from the identity view',()=>{
+  const captain=mount();const initial=captain.state();
+  captain.click('[data-view-button="key"]');captain.click('#confirm-restart');
+  captain.click('[data-card="0"]');assert.deepEqual(captain.state(),initial);
+  assert.equal(captain.$('#prepare').hidden,false);
+  captain.click('#start-game');captain.click('[data-card="0"]');
+  assert.equal(captain.state().phase,'active');assert.deepEqual(captain.state().history,[0]);
 });
 test('joining same code preserves marks, changed code confirms replacement, errors do not erase the game',()=>{
   const page=mount();page.click('#start-game');page.click('[data-card="0"]');const current=page.state(),ownCode=page.$('#game-code').value;
@@ -112,4 +134,50 @@ test('links always open in table view, even on a captain device, and only switch
   guest.win.location=new URL(host.$('#game-link').value);guest.win.fire('hashchange');
   assert.equal(guest.$('[data-card="0"]').getAttribute('data-identity'),null);assert.equal(!!guest.$('#restart-dialog').open,false);
   assert.equal(guest.storage.get('codenames-view'),'table');
+});
+
+test('restarting, regenerating, or joining another round clears captain view',()=>{
+  const next=D.dailyGame(words,'red','2026-12-05',67);
+  const generate=page=>{
+    page.input('#seed-date',next.daily.date);page.input('#seed-offset',String(next.daily.offset));
+    page.$('#daily-form').fire('submit');
+  };
+  for(const begin of [page=>page.click('#new-game'),generate,page=>join(page,D.gameCode(next))]){
+    const page=mount();page.click('#start-game');page.click('[data-card="0"]');
+    page.click('[data-view-button="key"]');page.click('#confirm-restart');
+    const current=page.$('#game-code').value;
+    join(page,current);assert.equal(page.storage.get('codenames-view'),'key');
+    begin(page);page.click('#cancel-restart');
+    assert.equal(page.$('#game-code').value,current);assert.equal(page.storage.get('codenames-view'),'key');
+    begin(page);page.click('#confirm-restart');
+    assert.notEqual(page.$('#game-code').value,current);assert.equal(page.storage.get('codenames-view'),'table');
+    for(const device of [page,mount(page.storage)]){
+      assert.equal(device.$('[data-view-button="table"]').getAttribute('aria-pressed'),'true');
+      assert.ok(device.$('#board').querySelectorAll('.card').every(card=>card.getAttribute('data-identity')===null));
+    }
+    page.click('[data-view-button="key"]');assert.equal(page.$('#restart-dialog').open,true);
+  }
+});
+
+test('date rollover refreshes preparation and restart while keeping active and linked boards',()=>{
+  let date='2026-12-05';const today=()=>date;
+  const prepare=mount(new Map(),false,undefined,today);
+  prepare.click('#shuffle-words');
+  const active=mount(new Map(),false,undefined,today);
+  active.click('#start-game');active.click('[data-card="0"]');
+  const previous=active.state(),link=active.$('#game-link').value;
+  date='2026-12-06';
+  const reopened=mount(prepare.storage,false,undefined,today);
+  const expected={date,offset:0};
+  assert.deepEqual(reopened.state().daily,expected);
+  const resumed=mount(active.storage,false,undefined,today);
+  resumed.doc.fire('visibilitychange');assert.deepEqual(resumed.state(),previous);
+  resumed.click('#new-game');resumed.click('#confirm-restart');
+  assert.deepEqual(resumed.state().daily,expected);assert.deepEqual(resumed.state().history,[]);
+  resumed.click('#new-game');resumed.click('#confirm-restart');assert.equal(resumed.state().daily.offset,1);
+  const guest=mount(new Map(),false,link,today);
+  assert.deepEqual(guest.state().daily,previous.daily);
+  assert.equal(guest.state().phase,'active');
+  date='2026-12-07';reopened.doc.fire('visibilitychange');
+  assert.deepEqual(reopened.state().daily,{date,offset:0});
 });

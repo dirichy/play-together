@@ -285,3 +285,24 @@ test('leaving a game dismisses a pending reveal so later clicks cannot expose an
   assert.equal(page.$('#reveal-dialog').open,false);assert.equal(page.state().stage,'setup');
   page.click('#confirm-reveal');assert.equal(page.state().stage,'setup');assert.equal(page.$('.result-number'),null);assert.equal(page.state().history.length,0);
 });
+
+test('new preparation uses today across midnight while active and shared sessions keep their date',()=>{
+  let date='2026-12-05';const today=()=>date;
+  const page=mount(new Map(),undefined,today);
+  page.click('[data-mode="personal"]');
+  page.$('#session-offset').value='3';page.$('#session-offset').fire('input');
+  const link=page.$('#share-link').value;
+  page.submit();
+  const active=page.state();
+  date='2026-12-06';page.doc.fire('visibilitychange');
+  assert.equal(page.state().date,active.date);assert.equal(page.state().offset,3);
+  const reopened=mount(new Map(page.storage),undefined,today);
+  assert.equal(reopened.state().date,date);assert.equal(reopened.state().offset,0);
+  page.click('[data-action="exit"]');page.click('#confirm-exit');page.click('[data-action="back-setup"]');
+  assert.equal(page.state().date,date);assert.equal(page.state().offset,0);
+  assert.deepEqual(page.state().names,active.names);assert.equal(page.state().self,active.self);
+  const guest=mount(new Map(),link,today);
+  assert.equal(guest.state().date,active.date);assert.equal(guest.state().offset,3);
+  date='2026-12-07';guest.doc.fire('visibilitychange');
+  assert.equal(guest.state().date,date);assert.equal(guest.state().offset,0);
+});
