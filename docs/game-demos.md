@@ -72,7 +72,7 @@
 
 | 游戏 | 剧本 | 主线 |
 | --- | --- | --- |
-| 脑洞量表 | [topten/demo.md](../topten/demo.md) | 手机传阅领数字、回答排序；每人一台的同局玩法 |
+| 脑洞量表 | [topten/demo.md](../topten/demo.md) | 手机传阅领数字、现场回答与公开核对；每人一台的同局玩法 |
 | 谍报风云 | [decrypto/demo.md](../decrypto/demo.md) | 密码机与记录板配合，双方各传密一次并归档 |
 | 行动代号 | [codenames/demo.md](../codenames/demo.md) | 两台设备对齐词阵，队长提示、桌面翻牌 |
 | 冒牌艺术家 | [fakeartist/demo.md](../fakeartist/demo.md) | 秘密领词、两轮添画、指认与猜词 |

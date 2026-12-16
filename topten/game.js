@@ -11,14 +11,6 @@
     const numbers = shuffle(Array.from({ length: 10 }, (_, i) => i + 1));
     return Array.from({ length: playerCount }, (_, offset) => (captain + offset) % playerCount).filter(id => captainPlays || id !== captain).map((id, i) => ({ id, number: numbers[i] }));
   }
-  function score(order, cards) {
-    if (order.length !== cards.length || new Set(order).size !== cards.length || order.some(id => !cards.some(c => c.id === id))) throw new Error('排序必须包含全部答题玩家，且不能重复');
-    const numbers = new Map(cards.map(c => [c.id, c.number]));
-    let correct = 0;
-    const total = order.length * (order.length - 1) / 2;
-    for (let i = 0; i < order.length; i++) for (let j = i + 1; j < order.length; j++) if (numbers.get(order[i]) < numbers.get(order[j])) correct++;
-    return { correct, total, percent: total ? Math.round(correct / total * 100) : 100, perfect: correct === total };
-  }
   function personalRound(questions,{date,offset=0,playerCount,categories,names=[]}){
     const session=R.dailySeed(date,offset);
     if(!Number.isInteger(playerCount)||playerCount<3||playerCount>10)throw new Error('需要 3～10 位玩家。');
@@ -31,9 +23,8 @@
     const question=questionOrder[offset%pool.length];
     const numbers=R.shuffle(Array.from({length:10},(_,i)=>i+1),R.create({session,playerCount,domain:'topten:numbers'}).int);
     const cards=Array.from({length:playerCount},(_,id)=>({id,number:numbers[id]}));
-    const order=R.shuffle(cards.map(card=>card.id),R.create({session,playerCount,domain:'topten:order'}).int);
     const signature=Array.from(R.sha256(JSON.stringify({session,playerCount,poolHash,names})).slice(0,4),byte=>byte.toString(16).padStart(2,'0')).join('');
-    return {question,cards,order,signature};
+    return {question,cards,signature};
   }
   function personalConfig(input,availableCategories){
     const data=typeof input==='string'?JSON.parse(input):input;
@@ -42,7 +33,7 @@
     if(!Array.isArray(data.categories)||!data.categories.length||data.categories.some(category=>!availableCategories.includes(category)))throw new Error('题库分类无效。');
     return {date:data.date,offset:data.offset,names:data.names.map(name=>name.trim()),colors:normalizeColors(data.names.length,Array.isArray(data.colors)?data.colors:[]),categories:[...new Set(data.categories)]};
   }
-  const api = { shuffle, deal, score, personalRound, personalConfig };
+  const api = { shuffle, deal, personalRound, personalConfig };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TopTenGame = api;
 })(globalThis);

@@ -6,13 +6,13 @@ const SAVE_KEY = 'topten-local-v1';
 function press(page,action='reveal',extra={}){page.$(`[data-action="${action}"]`).fire('pointerdown',{pointerId:1,isPrimary:true,button:0,...extra});}
 function release(page){page.doc.fire('pointerup',{pointerId:1});}
 function chooseCaptain(page,participate){if(participate){press(page,'captain-draw');release(page);}else page.click('[data-action="captain-pass"]');}
-function reachSort(page, participate = true) {
+function reachDiscussion(page, participate = true) {
   page.submit();
   chooseCaptain(page,participate);
   while (page.state().stage === 'deal') {
     if (!page.$('.secret-number')) {press(page);release(page);}
   }
-  assert.equal(page.state().stage, 'sort');
+  assert.equal(page.state().stage, 'discuss');
 }
 function colorize(page, player, color) {
   page.click(`[data-color-player="${player}"]`);
@@ -29,7 +29,7 @@ test('players choose unique colors; occupied colors swap and settings survive re
   for (let count = 4; count < 10; count++) page.click('[data-action="add-player"]');
   assert.equal(new Set(page.state().colors).size, 10);
   const chosen = page.state().colors;
-  reachSort(page);
+  reachDiscussion(page);
   page = mount(page.storage);
   assert.equal(page.state().stage, 'setup');
   assert.deepEqual(page.state().colors, chosen);
@@ -40,17 +40,17 @@ test('page leave, browser back and reload clear the game while keeping player se
   let page = mount();
   const input = page.$('[data-player="0"]'); input.value = '小明'; input.fire('input');
   colorize(page, 0, 'purple');
-  reachSort(page);
-  page.click('[data-action="score"]');page.click('#confirm-reveal'); page.click('[data-action="next-round"]');
+  reachDiscussion(page);
+  page.click('[data-action="reveal-round"]');page.click('#confirm-reveal'); page.click('[data-action="next-round"]');
   assert.equal(page.state().round, 2);
   const preferences = JSON.parse(page.storage.get(SAVE_KEY));
   assert.deepEqual(Object.keys(preferences).sort(), ['categories','colors','names']);
   page = mount(page.storage);
   assert.equal(page.state().stage, 'setup');assert.equal(page.state().round, 0);
   assert.equal(page.state().names[0], '小明');assert.equal(page.state().colors[0], 'purple');
-  reachSort(page);page.win.fire('pagehide');
+  reachDiscussion(page);page.win.fire('pagehide');
   assert.equal(page.state().stage, 'setup');assert.equal(page.state().cards.length, 0);
-  page.win.fire('pageshow', {persisted:true});assert.equal(page.state().history.length, 0);
+  page.win.fire('pageshow', {persisted:true});assert.equal(page.state().round, 0);
   page.submit(); press(page,'captain-draw');release(page);
   page.win.fire('blur');assert.equal(page.$('.secret-number'), null);assert.equal(page.state().stage, 'deal');
   page.win.fire('pageshow', {persisted:true});assert.equal(page.state().stage, 'setup');
@@ -64,57 +64,21 @@ test('old saved sessions import only names and categories, never previous game p
   assert.equal(new Set(page.state().colors).size, 3);
 });
 
-test('touch handle sorting works in both directions, cleans the ghost and can be cancelled', () => {
-  const page = mount();reachSort(page);
-  const original = page.state().order;
-  const first = page.$(`[data-id="${original[0]}"]`), handle = first.querySelector('[data-drag-handle]');
-  page.pointer('pointerdown', handle, 120);
-  page.pointer('pointermove', page.root, 370);
-  assert.deepEqual(page.state().order, [...original.slice(1), original[0]]);
-  assert.ok(page.$('.sort-ghost'));assert.equal(page.root.hasPointerCapture(1), true);
-  page.pointer('pointerup', page.root, 370);
-  assert.equal(page.$('.sort-ghost'), null);assert.equal(page.root.hasPointerCapture(1), false);
-  assert.equal(page.$(`[data-id="${original[0]}"]`), first);
-  page.pointer('pointerdown', first.querySelector('[data-drag-handle]'), 370);
-  page.pointer('pointermove', page.root, 100);
-  assert.deepEqual(page.state().order, original);
-  page.pointer('pointercancel', page.root, 100);
-  assert.deepEqual(page.state().order, [...original.slice(1), original[0]]);
-  assert.equal(page.$('.sort-ghost'), null);
-});
-
-test('touching the player name permits scrolling; mouse and movement buttons still sort', () => {
-  const page = mount();reachSort(page);
-  const original = page.state().order;
-  const name = page.$(`[data-id="${original[0]}"]`).querySelector('.player-name');
-  page.pointer('pointerdown', name, 120);page.pointer('pointermove', page.root, 370);
-  assert.deepEqual(page.state().order, original);assert.equal(page.root.hasPointerCapture(1), false);
-  page.pointer('pointerdown', name, 120, {pointerType:'mouse'});
-  page.pointer('pointermove', page.root, 370, {pointerType:'mouse'});
-  page.pointer('pointerup', page.root, 370, {pointerType:'mouse'});
-  assert.equal(page.state().order.at(-1), original[0]);
-  page.click(`[data-move="${original[0]}"][data-direction="-1"]`);
-  assert.equal(page.state().order.indexOf(original[0]), original.length-2);
-});
-
-test('touch sorting auto-scrolls near the viewport edge and stops after release', () => {
-  const page = mount();reachSort(page);
-  const handle = page.$(`[data-id="${page.state().order[0]}"]`).querySelector('[data-drag-handle]');
-  page.pointer('pointerdown', handle, 120);page.pointer('pointermove', page.root, 590);
-  page.frame();assert.ok(page.win.scrollY > 0);
-  page.pointer('pointerup', page.root, 590);const scroll = page.win.scrollY;
-  page.frame();assert.equal(page.win.scrollY, scroll);assert.equal(page.$('.sort-ghost'), null);
-});
-
-test('leaving during a touch drag removes floating cards, stops scrolling and clears the round', () => {
-  const page = mount();reachSort(page);
-  const handle = page.$(`[data-id="${page.state().order[0]}"]`).querySelector('[data-drag-handle]');
-  page.pointer('pointerdown', handle, 120);page.pointer('pointermove', page.root, 590);
-  assert.ok(page.$('.sort-ghost'));
-  page.win.fire('pagehide');
-  assert.equal(page.$('.sort-ghost'), null);assert.equal(page.state().stage, 'setup');
-  assert.deepEqual(page.state().order, []);assert.deepEqual(page.state().cards, []);
-  const scroll = page.win.scrollY;page.frame();assert.equal(page.win.scrollY, scroll);
+test('skipping during discussion preserves the deal on cancel and keeps the same captain on confirm', () => {
+  const page = mount();
+  reachDiscussion(page, false);
+  const {cards, question} = page.state();
+  assert.deepEqual(cards.map(card => card.id), [1, 2, 3]);
+  page.click('[data-action="skip"]');
+  page.click('#cancel-skip');
+  assert.deepEqual(page.state().cards, cards);
+  assert.equal(page.state().question.id, question.id);
+  page.click('[data-action="skip"]');
+  page.click('#confirm-skip');
+  assert.equal(page.state().stage, 'topic');
+  assert.equal(page.state().round, 1);
+  assert.notEqual(page.state().question.id, question.id);
+  assert.equal(page.$('.secret-number'), null);
 });
 
 test('twelve rounds keep rotating captains and player colors, then a fresh visit starts over', () => {
@@ -127,14 +91,12 @@ test('twelve rounds keep rotating captains and player colors, then a fresh visit
     while (page.state().stage === 'deal') {
       if (!page.$('.secret-number')) {press(page);release(page);}
       }
-    const target = [...page.state().cards].sort((a,b)=>a.number-b.number).map(c=>c.id);
-    target.forEach((id,index)=>{while(page.state().order.indexOf(id)>index)page.click(`[data-move="${id}"][data-direction="-1"]`);});
-    page.click('[data-action="score"]');page.click('#confirm-reveal');
-    assert.equal(page.state().history.at(-1).percent,100);
+    page.click('[data-action="reveal-round"]');page.click('#confirm-reveal');
+    assert.deepEqual(page.root.querySelectorAll('.result-number').map(node=>Number(node.textContent)),page.state().cards.map(card=>card.number));
     page.click('[data-action="next-round"]');assert.equal(page.state().stage,'topic');
     assert.deepEqual(page.state().colors, colors);
   }
-  assert.equal(page.state().round,13);assert.equal(page.state().history.length,12);
+  assert.equal(page.state().round,13);
   const reopened = mount(page.storage);assert.equal(reopened.state().round,0);assert.deepEqual(reopened.state().colors,colors);
 });
 
@@ -162,9 +124,8 @@ test('release advances once, previous reader preserves numbers, and captain uses
   press(page);page.doc.hidden=true;page.doc.fire('visibilitychange');release(page);assert.equal(page.$('.secret-number'),null);assert.equal(page.state().reader,2);
   const leavingButton=page.$('[data-action="reveal"]');press(page);page.win.fire('pagehide');assert.equal(leavingButton.hasPointerCapture(1),false);assert.equal(page.state().stage,'setup');assert.equal(page.$('.secret-number'),null);
 });
-test('last reader can return from sorting without changing the cards or existing order',()=>{
-  const page=mount();reachSort(page);const cards=page.state().cards;
-  const first=page.state().order[0];page.click(`[data-move="${first}"][data-direction="1"]`);const order=page.state().order;
+test('last reader can return from discussion without changing the cards',()=>{
+  const page=mount();reachDiscussion(page);const cards=page.state().cards;
   page.click('[data-action="previous-reader"]');assert.equal(page.state().reader,cards.length-1);assert.equal(page.$('.secret-number'),null);
   const button=page.$('[data-action="reveal"]'),card=page.$('.player-secret'),content=page.$('.secret-content'),question=page.$('.question-card');
   press(page);assert.equal(button.hasPointerCapture(1),true);
@@ -173,7 +134,7 @@ test('last reader can return from sorting without changing the cards or existing
   button.fire('pointerup',{pointerId:1});assert.equal(button.hasPointerCapture(1),false);
   page.root.fire('lostpointercapture',{pointerId:1});
 
-  assert.equal(page.state().stage,'sort');assert.deepEqual(page.state().cards,cards);assert.deepEqual(page.state().order,order);
+  assert.equal(page.state().stage,'discuss');assert.deepEqual(page.state().cards,cards);
   page.click('[data-action="previous-reader"]');page.click('[data-action="previous-reader"]');assert.equal(page.state().reader,cards.length-2);
 });
 test('skipping captain starts with the next player; first player cannot go back outside the deal',()=>{
@@ -181,22 +142,6 @@ test('skipping captain starts with the next player; first player cannot go back 
   assert.equal(page.state().cards[0].id,1);assert.equal(page.state().reader,0);assert.equal(page.$('[data-action="previous-reader"]').disabled,true);
   press(page);page.doc.fire('pointerup',{pointerId:2});assert.ok(page.$('.secret-number'));assert.equal(page.state().reader,0);
   release(page);assert.equal(page.state().reader,1);page.click('[data-action="previous-reader"]');assert.equal(page.state().reader,0);
-});
-
-test('drag sorting scrolls the player list near its own edge and stops on cancellation',()=>{
-  const page=mount();reachSort(page);
-  const list=page.$('.sort-panel').querySelector('.sort-list');
-  Object.assign(list,{scrollTop:0,scrollHeight:480,clientHeight:180});
-  list.getBoundingClientRect=()=>({top:240,height:180,left:10,width:340});
-  const rows=list.querySelectorAll('[data-sortable]');
-  rows.forEach(row=>{row.getBoundingClientRect=()=>({top:240+list.querySelectorAll('[data-sortable]').indexOf(row)*48-list.scrollTop,height:48,left:10,width:340});});
-  const original=page.state().order;
-  page.pointer('pointerdown',rows[0].querySelector('[data-drag-handle]'),260);
-  page.pointer('pointermove',page.root,410);page.frame();
-  assert.ok(list.scrollTop>0);assert.equal(page.win.scrollY,0);
-  page.pointer('pointercancel',page.root,410);
-  const stopped=list.scrollTop;page.frame();assert.equal(list.scrollTop,stopped);
-  assert.deepEqual(page.state().order,original);assert.equal(page.$('.sort-ghost'),null);
 });
 
 function personalPage(self=0){
@@ -213,20 +158,44 @@ test('personal phones see the same question/cards while only revealing their own
   assert.equal(b.root.querySelectorAll('.secret-number').length,1);assert.equal(b.$('.player-secret'),card);assert.equal(b.$('[data-action="reveal"]'),button);
   release(b);assert.equal(b.$('.secret-number'),null);assert.equal(b.state().stage,'topic');assert.equal(b.state().self,1);assert.equal(b.state().offset,0);
   press(a);release(a);assert.deepEqual(a.state().cards,b.state().cards);
-  a.click('[data-action="personal-sort"]');assert.equal(a.state().stage,'sort');assert.equal(a.state().order.length,4);
-  assert.equal(b.$('[data-action="personal-sort"]'),null);
+  a.click('[data-action="reveal-round"]');a.click('#confirm-reveal');
+  assert.equal(a.state().stage,'result');
+  assert.equal(b.state().stage,'topic');
+  b.click('[data-action="reveal-round"]');b.click('#confirm-reveal');
+  assert.deepEqual(a.root.querySelectorAll('.result-number').map(n=>n.textContent),b.root.querySelectorAll('.result-number').map(n=>n.textContent));
+});
+test('only the captain can skip viewing their own number, while everyone can reveal the full deal',()=>{
+  const captain=personalPage(0),player=personalPage(1);
+  const cards=captain.state().cards;
+  assert.equal(player.$('[data-action="toggle-captain-secret"]'),null);
+  captain.click('[data-action="toggle-captain-secret"]');
+  assert.equal(captain.$('[data-hold-secret]').disabled,true);
+  press(captain);
+  assert.equal(captain.$('.secret-number'),null);
+  captain.click('[data-action="toggle-captain-secret"]');
+  assert.equal(captain.$('[data-hold-secret]').disabled,false);
+  captain.click('[data-action="toggle-captain-secret"]');
+  captain.click('[data-action="reveal-round"]');
+  captain.click('#confirm-reveal');
+  assert.deepEqual(captain.root.querySelectorAll('.result-number').map(node=>Number(node.textContent)),cards.map(card=>card.number));
+  captain.click('[data-action="next-round"]');
+  assert.equal(captain.$('[data-hold-secret]').disabled,false);
 });
 test('one game is one deal; skipping adds player count and retains captain, next game adds one',()=>{
   const a=personalPage(0),b=personalPage(1),firstQuestion=a.state().question.id;
   a.click('[data-action="skip"]');assert.equal(a.state().offset,4);assert.notEqual(a.state().question.id,firstQuestion);
-  assert.ok(a.$('[data-action="personal-sort"]'));assert.equal(a.$('#personal-round'),null);
   b.$('#personal-offset').value='4';b.$('#personal-round-form').fire('submit');
   assert.deepEqual(a.state().cards,b.state().cards);assert.equal(a.state().signature,b.state().signature);
-  const cards=a.state().cards;a.click('[data-action="personal-sort"]');assert.equal(a.state().order.length,3);assert.deepEqual(a.state().cards,cards);
-  a.click('[data-action="personal-toggle-captain"]');assert.equal(a.state().order.length,4);assert.deepEqual(a.state().cards,cards);
-  a.click('[data-action="score"]');a.click('#confirm-reveal');a.click('[data-action="next-round"]');b.click('[data-action="next-round"]');
-  assert.equal(a.state().offset,5);assert.equal(b.state().offset,5);assert.deepEqual(a.state().cards,b.state().cards);
-  assert.equal(a.$('[data-action="personal-sort"]'),null);assert.ok(b.$('[data-action="personal-sort"]'));
+  for(const page of [a,b]){
+    assert.equal(page.$('[data-action="next-round"]'),null);
+    page.click('[data-action="reveal-round"]');page.click('#confirm-reveal');
+    assert.equal(page.root.querySelectorAll('.result-number').length,4);
+    page.click('[data-action="next-round"]');
+    assert.equal(page.$('.result-number'),null);
+    assert.equal(page.state().offset,5);
+    assert.ok(page.$('.game-meta').textContent.includes('玩家 2'));
+  }
+  assert.deepEqual(a.state().cards,b.state().cards);
 });
 test('settings import aligns names, colors and date session; invalid import or game id preserves current state',()=>{
   const a=mount();a.click('[data-mode="personal"]');a.$('[data-player="0"]').value='甲';a.$('[data-player="0"]').fire('input');
@@ -266,24 +235,26 @@ test('sharing from an active personal game includes the current skipped game id'
   assert.deepEqual(guest.state().cards,host.state().cards);assert.equal(guest.state().question.id,host.state().question.id);
 });
 
-test('result reveal requires confirmation; cancel and escape keep sorting and never expose numbers',()=>{
+test('confirming reveal is required before displaying numbers and starting the next round',()=>{
   for(const device of ['shared','personal']){
-    const page=device==='shared'?mount():personalPage(0);
-    if(device==='shared')reachSort(page);else page.click('[data-action="personal-sort"]');
-    const order=page.state().order,cards=page.state().cards;
-    page.click('[data-action="score"]');assert.equal(page.$('#reveal-dialog').open,true);
-    assert.equal(page.state().stage,'sort');assert.equal(page.state().history.length,0);assert.equal(page.$('.result-number'),null);
-    page.click('#cancel-reveal');assert.equal(page.state().stage,'sort');assert.deepEqual(page.state().order,order);assert.deepEqual(page.state().cards,cards);
-    page.click('[data-action="score"]');page.$('#reveal-dialog').fire('cancel');page.$('#reveal-dialog').close();page.click('#confirm-reveal');
-    assert.equal(page.state().stage,'sort');assert.equal(page.$('.result-number'),null);
-    page.click('[data-action="score"]');page.click('#confirm-reveal');assert.equal(page.state().stage,'result');assert.ok(page.$('.result-number'));
-    assert.equal(page.state().history.length,1);page.click('#confirm-reveal');assert.equal(page.state().history.length,1);
+    const page=device==='shared'?mount():personalPage(1);
+    if(device==='shared')reachDiscussion(page,false);
+    const {stage,cards}=page.state();
+    assert.equal(page.$('[data-action="next-round"]'),null);
+    page.click('[data-action="reveal-round"]');assert.equal(page.$('#reveal-dialog').open,true);
+    assert.equal(page.$('.result-number'),null);
+    page.click('#cancel-reveal');assert.equal(page.state().stage,stage);assert.deepEqual(page.state().cards,cards);
+    page.click('[data-action="reveal-round"]');page.$('#reveal-dialog').fire('cancel');page.$('#reveal-dialog').close();page.click('#confirm-reveal');
+    assert.equal(page.state().stage,stage);assert.equal(page.$('.result-number'),null);
+    page.click('[data-action="reveal-round"]');page.click('#confirm-reveal');assert.equal(page.state().stage,'result');
+    assert.deepEqual(page.root.querySelectorAll('.result-number').map(n=>Number(n.textContent)),cards.map(card=>card.number));
+    assert.ok(page.$('[data-action="next-round"]'));
   }
 });
 test('leaving a game dismisses a pending reveal so later clicks cannot expose another game',()=>{
-  const page=mount();reachSort(page);page.click('[data-action="score"]');page.win.fire('pagehide');
+  const page=mount();reachDiscussion(page);page.click('[data-action="reveal-round"]');page.win.fire('pagehide');
   assert.equal(page.$('#reveal-dialog').open,false);assert.equal(page.state().stage,'setup');
-  page.click('#confirm-reveal');assert.equal(page.state().stage,'setup');assert.equal(page.$('.result-number'),null);assert.equal(page.state().history.length,0);
+  page.click('#confirm-reveal');assert.equal(page.state().stage,'setup');assert.equal(page.$('.result-number'),null);
 });
 
 test('new preparation uses today across midnight while active and shared sessions keep their date',()=>{
@@ -298,7 +269,7 @@ test('new preparation uses today across midnight while active and shared session
   assert.equal(page.state().date,active.date);assert.equal(page.state().offset,3);
   const reopened=mount(new Map(page.storage),undefined,today);
   assert.equal(reopened.state().date,date);assert.equal(reopened.state().offset,0);
-  page.click('[data-action="exit"]');page.click('#confirm-exit');page.click('[data-action="back-setup"]');
+  page.click('[data-action="exit"]');page.click('#confirm-exit');
   assert.equal(page.state().date,date);assert.equal(page.state().offset,0);
   assert.deepEqual(page.state().names,active.names);assert.equal(page.state().self,active.self);
   const guest=mount(new Map(),link,today);

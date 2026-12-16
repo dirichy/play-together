@@ -30,8 +30,8 @@ test('both Decrypto machines use shared words and independently selected codes',
 });
 test('Top Ten demo preserves real shuffle/deal/question selection with fixed random inputs',()=>{
  const {context}=mount({game:'topten'});data(context);script(context,'lib/players.js');script(context,'topten/game.js');script(context,'data/questions/scale/general.js');
- const result=vm.runInContext("(()=>{TopTenGame.deal(4,0,true);TopTenGame.shuffle([0,1,2,3]);const question=TopTenGame.shuffle(PartyData.select(['scale/general']))[0];const cards=TopTenGame.deal(4,0,true);return {question,cards,order:TopTenGame.shuffle([0,1,2,3])};})()",context);
- assert.equal(result.question.id,'A002');assert.deepEqual(Array.from(result.cards,c=>c.number),[2,8,4,6]);assert.deepEqual([...result.order],[1,0,3,2]);
+ const result=vm.runInContext("(()=>{const question=TopTenGame.shuffle(PartyData.select(['scale/general']))[0];const cards=TopTenGame.deal(4,0,true);return {question,cards};})()",context);
+ assert.equal(result.question.id,'A002');assert.deepEqual(Array.from(result.cards,c=>c.number),[2,8,4,6]);
 });
 test('each executable chapter has a title and narration in the editable game script',()=>{
  const context=vm.createContext({});script(context,'demos/scenarios.js');

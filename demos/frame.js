@@ -30,9 +30,8 @@
   if(config.game==='topten'){
     function permutation(values,target){const pool=[...values],out=[];for(let i=pool.length-1;i>0;i--){const j=pool.indexOf(target[i]);out.push((j+.5)/(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}return out;}
     const numbers=permutation([1,2,3,4,5,6,7,8,9,10],[2,8,4,6,1,3,5,7,9,10]);
-    const order=permutation([0,1,2,3],[1,0,3,2]);
     const questions=Array.from({length:399},(_,i)=>{const count=400-i;return ((count===2?0:count-1)+.5)/count;});
-    const sequence=[...numbers,...order,...questions,...numbers,...order];let at=0;
+    const sequence=[...questions,...numbers];let at=0;
     Math.random=()=>sequence[at++]??.5;
   }
   if(config.game==='fakeartist'||config.game==='decrypto'){

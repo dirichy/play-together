@@ -79,7 +79,7 @@ git add -- .gitignore .dockerignore .github/workflows/pages.yml README.md index.
     Dockerfile compose.yaml deploy/nginx.conf deploy/nginx-host.conf \
     scripts/build.py scripts/check_site.py scripts/publish-github.sh scripts/check_demos_browser.cjs \
     docs demos lib codenames fakeartist data topten/demo.md decrypto/demo.md topten/index.html topten/style.css \
-    topten/app.js topten/game.js topten/dom.js topten/sort.js topten/README.md \
+    topten/app.js topten/game.js topten/dom.js topten/README.md \
     topten/game.test.cjs topten/dom.test.cjs topten/app.test.cjs \
     topten/test-support/node.cjs topten/test-support/browser.cjs \
     decrypto/index.html decrypto/machine.html decrypto/board.html decrypto/style.css \

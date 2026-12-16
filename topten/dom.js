@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const key = node => node.nodeType === 1
-    ? node.getAttribute('id') || (node.hasAttribute('data-id') ? `row:${node.getAttribute('data-id')}` : node.hasAttribute('data-player') ? `input:${node.getAttribute('data-player')}` : null)
+    ? node.getAttribute('id') || (node.hasAttribute('data-player') ? `input:${node.getAttribute('data-player')}` : null)
     : null;
   const compatible = (a, b) => a.nodeType === b.nodeType && a.nodeName === b.nodeName && key(a) === key(b);
   function patchNode(current, next) {

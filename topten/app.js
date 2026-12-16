@@ -3,7 +3,7 @@
   const $ = selector => document.querySelector(selector);
   const app = $('#app');
   const revealConfirm=window.PartyConfirm.attach({dialog:$('#reveal-dialog'),title:$('#reveal-title'),message:$('#reveal-text'),accept:$('#confirm-reveal'),cancel:$('#cancel-reveal')});
-  const { shuffle, deal, score, personalRound, personalConfig } = window.TopTenGame;
+  const { shuffle, deal, personalRound, personalConfig } = window.TopTenGame;
   const P=window.PartyPlayers;
   const {normalizeColors}=P;
   const questions = window.PartyData.select(['scale/general','scale/acting','scale/adult','scale/improv']);
@@ -11,11 +11,11 @@
   const SAVE_KEY = 'topten-local-v1', PERSONAL_KEY='topten-personal-settings';
   const R=window.PartyRandom,L=window.PartyLink;
   const escape = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
-  let state = { stage: 'setup', names: ['', '', '', ''], categories: ['普通'], captainPlays: true, round: 0, history: [], used: [], reader: 0, cards: [], order: [], question: null, deviceMode:'shared',date:R.localDate(),offset:0,self:0,captainViewed:false,signature:'' };
+  let state = { stage: 'setup', names: ['', '', '', ''], categories: ['普通'], round: 0, used: [], reader: 0, cards: [], question: null, deviceMode:'shared',date:R.localDate(),offset:0,self:0,signature:'' };
   let configuredOn=state.date;
   let revealed = false;
   let captainHolding = false;
-  let pointerSort = null;
+  let captainSkips = false;
   let storageAvailable = true;
   try {
     const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
@@ -41,13 +41,7 @@
   const badge = id => `<span class="player-badge" style="${colorStyle(id)}">${escape(name(id))}</span>`;
   const captain = () => personal()?state.offset%state.names.length:(state.round-1)%state.names.length;
   const personal=()=>state.deviceMode==='personal';
-  const answerCards=()=>personal()&&!state.captainPlays?state.cards.filter(card=>card.id!==captain()):state.cards;
   const cardNumber = id => state.cards.find(c => c.id === id).number;
-  function average() {
-    const correct = state.history.reduce((sum, h) => sum + h.correct, 0);
-    const total = state.history.reduce((sum, h) => sum + h.total, 0);
-    return total ? Math.round(correct / total * 100) : 0;
-  }
   function pickQuestion() {
     const pool = questions.filter(q => state.categories.includes(q.category));
     let fresh = pool.filter(q => !state.used.includes(q.id));
@@ -57,7 +51,7 @@
     state.question = next;
   }
   function applyPersonalRound(){
-    clearHold();revealed=false;state.captainViewed=false;state.captainPlays=true;
+    clearHold();revealed=false;captainSkips=false;
     Object.assign(state,personalRound(questions,{date:state.date,offset:state.offset,playerCount:state.names.length,categories:state.categories,names:state.names.map((_,id)=>name(id))}));
     state.round=state.offset+1;state.stage='topic';
   }
@@ -67,8 +61,7 @@
     state.round++;
     state.stage = 'topic';
     state.reader = 0;
-    state.cards = deal(state.names.length, captain(), state.captainPlays);
-    state.order = shuffle(state.cards.map(c => c.id));
+    state.cards = [];
     revealed = false;
     pickQuestion();
     render(true);
@@ -81,12 +74,11 @@
   }
   function render(scroll = false) {
     refreshPreparation();
-    pointerSort?.cancel();
     persist();
     document.body.setAttribute('data-stage', state.stage);
     document.body.setAttribute('data-device-mode',state.deviceMode);
     const template = document.createElement('template');
-    template.innerHTML = `<div class="game-layout">${state.stage === 'setup' ? setupView() : state.stage === 'summary' ? summaryView() : gameView()}</div>`;
+    template.innerHTML = `<div class="game-layout">${state.stage === 'setup' ? setupView() : gameView()}</div>`;
     window.TopTenDOM.patchChildren(app, template.content);
     if (scroll) window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -109,16 +101,20 @@
     return `<section class="personal-sharing"><h2>把同局设置发给朋友</h2><p class="tiny">复制这些设置；朋友粘贴载入后，选择自己的玩家。</p><input id="share-settings" readonly value="${escape(config)}" aria-label="本局设置"><button class="text-button" data-action="copy-settings">复制设置</button><label>朋友打开即载入的对局链接<input id="share-link" readonly value="${escape(L.create(window.location.href,'topten',config))}" aria-label="对局链接"></label><button class="text-button" data-action="copy-link">复制对局链接</button><label>载入朋友的设置<input id="join-settings" placeholder="粘贴同局设置" autocomplete="off"></label><button class="secondary" data-action="load-settings">载入设置</button><p id="settings-message" class="tiny" role="status"></p></section>`;
   }
   function personalView(){
-    const isCaptain=state.self===captain(),card=state.cards.find(card=>card.id===state.self);
-    return `<section class="play-panel deal-panel personal-panel"><div class="progress-text">${R.dailySeed(state.date,state.offset)} · 核对 ${state.signature}</div><h2>${badge(state.self)}</h2><form id="personal-round-form" class="personal-round-form"><label>局号<input id="personal-offset" type="number" min="0" step="1" value="${state.offset}" required></label><label>我是<select id="personal-self">${selfOptions()}</select></label><button class="secondary" type="submit">应用</button></form><div class="pass-card player-secret" style="${colorStyle(state.self)}" aria-live="polite"><div class="secret-content">${revealed?`<div class="secret-number">${card.number}</div><div class="secret-caption">松手隐藏，按你的程度回答</div>`:'<strong>只看自己的数字</strong><div class="secret-caption">按住显示 · 松手隐藏 · 可以反复查看</div>'}</div></div><button class="primary full hold-number" data-action="reveal" data-hold-secret>按住查看我的数字</button><button class="secondary full" data-action="${isCaptain?'personal-sort':'next-round'}">${isCaptain?(state.captainViewed?'参与回答，开始排序':'不看数字，直接排序'):'队长宣布后，进入下一局'}</button><p class="personal-note">${isCaptain?'你是本局队长。看过数字则默认一起排序；也可在排序页选择不参加。':'本局队长 '+escape(name(captain()))+'，由队长在自己的手机上排序。'}<br>同日期、局号与核对码即可对齐；跳题时局号加人数，队长不变。没有联网进度同步。<br><a class="text-button" data-share-current href="${escape(L.create(window.location.href,'topten',JSON.stringify(sessionConfig())))}">分享本局链接</a> <span id="game-share-status" role="status"></span></p><p id="round-error" class="error" role="alert"></p></section>`;
+    const isCaptain = state.self === captain();
+    const skipping = isCaptain && captainSkips;
+    const secretContent = skipping ? '<strong>本局只主持</strong>'
+      : revealed ? `<div class="secret-number">${cardNumber(state.self)}</div><div class="secret-caption">松手隐藏，按你的程度回答</div>`
+      : '<strong>只看自己的数字</strong><div class="secret-caption">按住显示 · 松手隐藏 · 可以反复查看</div>';
+    return `<section class="play-panel deal-panel personal-panel"><div class="progress-text">${R.dailySeed(state.date,state.offset)} · 核对 ${state.signature}</div><h2>${badge(state.self)}</h2><form id="personal-round-form" class="personal-round-form"><label>局号<input id="personal-offset" type="number" min="0" step="1" value="${state.offset}" required></label><label>我是<select id="personal-self">${selfOptions()}</select></label><button class="secondary" type="submit">应用</button></form><div class="pass-card player-secret" style="${colorStyle(state.self)}" aria-live="polite"><div class="secret-content">${secretContent}</div></div><button class="primary full hold-number" data-action="reveal" data-hold-secret ${skipping ? 'disabled' : ''}>按住查看我的数字</button><button class="secondary full" data-action="reveal-round">公开数字</button><p class="personal-note">${isCaptain ? `<button class="text-button" data-action="toggle-captain-secret">${skipping ? '恢复查看自己的数字' : '本局不看自己的数字'}</button><br>` : ''}按自己的数字口头回答，等大家答完再公开数字。<br>同日期、局号与核对码即可对齐；跳题时局号加人数，队长不变。没有联网进度同步。<br><a class="text-button" data-share-current href="${escape(L.create(window.location.href,'topten',JSON.stringify(sessionConfig())))}">分享本局链接</a> <span id="game-share-status" role="status"></span></p><p id="round-error" class="error" role="alert"></p></section>`;
   }
   function questionView() {
     const q = state.question;
     return `<section class="question-card" aria-label="本轮题目"><div class="question-top"><div><span class="question-category">${escape(q.category)}</span><span class="question-id">${escape(q.id)}</span></div>${state.stage !== 'result' ? '<button class="text-button" data-action="skip">跳过这题 ↻</button>' : ''}</div><p class="question-text">${escape(q.text)}</p><div class="scale"><div class="scale-end"><span class="scale-number">1</span><span>${escape(q.low)}</span></div><div class="scale-end"><span>${escape(q.high)}</span><span class="scale-number">10</span></div></div></section>`;
   }
   function gameView() {
-    const step = state.stage === 'topic' || state.stage === 'deal' ? 0 : state.stage === 'sort' ? 1 : 2;
-    return `<div class="game-top"><div><div class="round-label">${personal()?'局号 '+state.offset:'第 '+state.round+' 局'}</div><div class="tiny">已完成 ${state.history.length} 局</div></div><div class="game-meta">本局队长 ${badge(captain())}<br><button class="text-button" data-action="exit">结束本场</button></div></div><nav class="stepper" aria-label="游戏进度">${['秘密领数字', '回答与排序', '揭晓脑洞'].map((s, i) => `<span class="${i === step ? 'active' : ''}" ${i === step ? 'aria-current="step"' : ''}>${i + 1} · ${s}</span>`).join('')}</nav>${state.stage === 'result' ? resultView() + questionView() : questionView() + (personal() && state.stage==='topic' ? personalView() : state.stage === 'topic' || captainHolding ? topicView() : state.stage === 'deal' ? dealView() : sortView())}`;
+    const step = state.stage === 'topic' || state.stage === 'deal' ? 0 : state.stage === 'discuss' ? 1 : 2;
+    return `<div class="game-top"><div class="round-label">${personal()?'局号 '+state.offset:'第 '+state.round+' 局'}</div><div class="game-meta">本局队长 ${badge(captain())}<br><button class="text-button" data-action="exit">结束本场</button></div></div>${personal() ? '' : `<nav class="stepper" aria-label="游戏进度">${['秘密领数字', '现场回答', '公开数字'].map((s, i) => `<span class="${i === step ? 'active' : ''}" ${i === step ? 'aria-current="step"' : ''}>${i + 1} · ${s}</span>`).join('')}</nav>`}${state.stage === 'result' ? resultView() + questionView() : questionView() + (personal() && state.stage==='topic' ? personalView() : state.stage === 'topic' || captainHolding ? topicView() : state.stage === 'deal' ? dealView() : discussionView())}`;
   }
   function topicView() { return dealView(true); }
   function dealView(topic = false) {
@@ -129,36 +125,22 @@
       : `<button class="secondary full" data-action="previous-reader" ${state.reader === 0 ? 'disabled' : ''}>${state.reader === 0 ? '已是第一位' : `返回上一人 · ${escape(name(state.cards[state.reader - 1].id))}`}</button>`;
     return `<section class="play-panel deal-panel"><div class="progress-text">${topic ? '队长 · 可选参与' : `领数字 ${state.reader + 1} / ${state.cards.length}`} </div><h2>${badge(player.id)}<span class="reader-prompt">，${topic ? '这轮你来当队长' : '请接过手机'}</span></h2><p class="muted reader-instructions">${topic ? '先读题；按住参与，或直接传给下一人。' : '按住查看，松手交接；没看清可返回上一人。'}</p><div class="pass-card player-secret" style="${colorStyle(player.id)}" aria-live="polite"><div class="secret-content">${revealed ? `<div class="secret-number">${player.number}</div><div class="secret-caption">松手隐藏，交给下一人</div>` : '<div class="pass-icon" aria-hidden="true">✳</div><strong>你的数字，只给你看</strong><div class="secret-caption">其他人先转过头去哦</div>'}</div></div><button class="primary full hold-number" data-action="${topic ? 'captain-draw' : 'reveal'}" data-hold-secret>按住查看${topic ? '队长' : '我的'}数字</button>${secondary}<p class="tiny">数字互不重复；不一定包含 1 或 10。</p></section>`;
   }
-  function playerRow(id, index, result = false) {
-    const correctOrder = [...answerCards()].sort((a, b) => a.number - b.number);
-    return `<li class="sort-row" data-id="${id}" style="${colorStyle(id)}" ${result ? '' : 'data-sortable'}>${result ? `<span class="rank">${String(index + 1).padStart(2, '0')}</span>` : `<button type="button" class="drag-handle" data-drag-handle aria-label="拖动${escape(name(id))}调整顺序">⠿</button>`}<span class="avatar" aria-hidden="true">${escape(Array.from(name(id))[0])}</span><span class="player-name">${escape(name(id))}</span>${result ? `<span class="result-number ${correctOrder[index].id === id ? '' : 'wrong'}" aria-label="数字 ${cardNumber(id)}">${cardNumber(id)}</span>` : `<div class="move-controls"><button data-move="${id}" data-direction="-1" aria-label="将${escape(name(id))}向前移动" ${index === 0 ? 'disabled' : ''}>↑</button><button data-move="${id}" data-direction="1" aria-label="将${escape(name(id))}向后移动" ${index === state.order.length - 1 ? 'disabled' : ''}>↓</button></div>`}</li>`;
-  }
-  function sortView() {
-    return `<section class="sort-area sort-panel"><div class="sort-title"><h2>从 1 的感觉，排到 10</h2></div><ul class="sort-list" aria-label="从小到大的玩家顺序">${state.order.map((id, i) => playerRow(id, i)).join('')}</ul><div class="sort-actions"><button class="primary full" data-action="score">排好了，揭晓数字</button><button class="text-button" data-action="previous-reader">返回补看</button></div>${personal()?`<button class="text-button" data-action="personal-toggle-captain">${state.captainPlays?'队长不参加，移除自己':'队长一起参加，加入自己'}</button>`:''}<details class="stage-notes"><summary>排序提示</summary><p class="note-line">${escape(name(captain()))}，先请大家依次回答，再从小到大排列。${state.captainPlays ? '记得把自己也排进去。' : ''}<br>按住左侧 ⠿ 把手拖动，或点击 ↑ ↓ 调整顺序。</p></details></section>`;
+  function discussionView() {
+    return `<section class="round-panel discussion-panel"><h2>现场回答</h2><p class="muted">按自己的数字说答案。等大家答完，队长可以口头猜顺序，再一起报数字核对。</p><div class="discussion-tools"><button class="primary" data-action="reveal-round">公开数字</button><button class="secondary" data-action="previous-reader">返回补看</button></div></section>`;
   }
   function resultView() {
-    const result = state.history[state.history.length - 1];
-    const sorted = [...answerCards()].sort((a, b) => a.number - b.number);
-    return `<section class="sort-area result-panel"><div class="result-banner"><div class="eyebrow">${result.perfect ? 'PERFECT CHEMISTRY!' : 'EVERY ANSWER TELLS A STORY.'}</div><h2>${result.perfect ? '全对！脑回路成功接通。' : result.percent >= 60 ? '有点默契，还能更懂彼此。' : '脑洞各有各的方向。'}</h2><div class="percent">${result.percent}<span style="font-size:26px">%</span></div><p class="muted">本轮默契值 · ${result.correct} / ${result.total} 对相对顺序正确</p></div><p class="tiny">队长刚才的排序 · 数字已揭晓</p><ul class="sort-list result-list">${state.order.map((id, i) => playerRow(id, i, true)).join('')}</ul>${!result.perfect ? `<div class="correct-order"><strong>正确顺序</strong>${sorted.map(c => `${escape(name(c.id))}（${c.number}）`).join(' · ')}<br><span class="tiny">橙色表示位置与正确排序不同。</span></div>` : ''}<div class="actions stage-actions"><button class="primary full" data-action="next-round">下一局，换个队长</button></div></section>`;
-  }
-  function summaryView() {
-    const completed = state.history.length;
-    const perfect = state.history.filter(h => h.perfect).length;
-    return `<section class="summary"><div class="eyebrow">COUNTLESS ROUNDS. COUNTLESS WILD IDEAS.</div><h1>${completed > 0 && perfect === completed ? '这默契，简直心有灵犀。' : '脑洞已碰撞，快乐不打烊。'}</h1><p class="muted">已经一起完成 ${completed} 轮，想玩多久都可以。<br>${completed ? '比成绩更有趣的，是刚刚那些意想不到的答案。' : '还没完成一轮，先一起开个脑洞吧。'}</p><div class="summary-stats"><div class="stat"><b>${average()}%</b><span>累计默契值</span></div><div class="stat"><b>${perfect} / ${completed}</b><span>排序全对的轮数</span></div></div><div class="actions stage-actions"><button class="secondary" data-action="back-setup">返回准备，重新开始</button><button class="primary" data-action="continue-game">继续本场</button></div>${state.history.map((h, i) => `<div class="history-row"><span>第 ${h.round??i + 1} 轮 · 队长 ${escape(name(h.captain??i % state.names.length))}</span><strong>${h.perfect ? '完美默契' : `${h.percent}% 默契`}</strong></div>`).join('')}<p class="tiny">成绩只统计已揭晓的轮次；未完成的本轮不计分。<br>本游戏使用简化合作规则；默契值按相对顺序正确的比例计算。</p></section>`;
+    return `<section class="round-panel result-panel"><h2>本局数字</h2><ul class="result-list">${state.cards.map(({id, number}) => `<li style="${colorStyle(id)}"><span class="player-name">${escape(name(id))}</span><strong class="result-number">${number}</strong></li>`).join('')}</ul><div class="actions"><button class="primary full" data-action="next-round">下一局，换个队长</button></div></section>`;
   }
   function resetGame() {
     revealConfirm.dismiss();
     clearHold();
-    pointerSort?.cancel();
-    state.round = 0; state.history = []; state.cards = []; state.order = []; state.reader = 0; state.question = null; state.summaryReturnStage = null;state.captainViewed=false;state.signature='';
+    state.round = 0;
+    state.cards = [];
+    state.reader = 0;
+    state.question = null;
+    state.signature = '';
+    captainSkips = false;
     revealed = false;
-  }
-  function move(id, direction) {
-    const index = state.order.indexOf(id), target = index + direction;
-    if (index < 0 || target < 0 || target >= state.order.length) return;
-    [state.order[index], state.order[target]] = [state.order[target], state.order[index]];
-    render();
-    app.querySelector(`[data-move="${id}"][data-direction="${direction}"]:not(:disabled)`)?.focus({ preventScroll: true });
   }
   // Bind once on the persistent main element; patched controls keep working without rebinding.
   app.addEventListener('input', event => {
@@ -178,7 +160,7 @@
       event.preventDefault();
       try{const offset=Number($('#personal-offset').value);
         const generated=personalRound(questions,{date:state.date,offset,playerCount:state.names.length,categories:state.categories,names:state.names.map((_,id)=>name(id))});
-        clearHold();revealed=false;state.captainViewed=false;state.captainPlays=true;Object.assign(state,{round:offset+1,offset},generated);state.stage='topic';render();
+        clearHold();revealed=false;if(offset!==state.offset)captainSkips=false;Object.assign(state,{round:offset+1,offset},generated);state.stage='topic';render();
       }catch(error){$('#round-error').textContent=error.message;}return;
     }
     if (event.target.id !== 'setup-form') return;
@@ -211,12 +193,11 @@
       state.categories = state.categories.includes(c) ? state.categories.filter(x => x !== c) : [...state.categories, c];
       render();
     } else if (button.hasAttribute('data-action')) action(button.dataset.action);
-    else if (button.hasAttribute('data-move')) move(Number(button.dataset.move), Number(button.dataset.direction));
   });
   const secret=window.PartySecret.attach(app,{
     enabled:()=>['topic','deal'].includes(state.stage),
     onReveal:()=>{
-      if(personal()){if(state.self===captain())state.captainViewed=true;revealed=true;render();}
+      if(personal()){revealed=true;render();}
       else if(state.stage==='topic'){captainHolding=true;action('captain-draw');}
       else {revealed=true;render();}
     },
@@ -226,20 +207,13 @@
   function clearHold(){secret.clear();captainHolding=false;}
   const picker=P.attachColorPicker({dialog:$('#color-dialog'),title:$('#color-title'),options:$('#color-options'),close:$('#close-colors'),getPlayers:()=>state,onChange:colors=>{state.colors=colors;render();}});
   function showColors(id){picker.show(id);}
-  pointerSort = window.TopTenSort.attachPointerSort(app, {
-    isEnabled: () => state.stage === 'sort',
-    getOrder: () => state.order,
-    setOrder: order => { state.order = order; },
-    onEnd: () => render(),
-  });
   function skipQuestion() {
     clearHold();
     if(personal()){state.offset+=state.names.length;applyPersonalRound();render();return;}
     pickQuestion();
     state.stage = 'topic';
     state.reader = 0;
-    state.cards = deal(state.names.length, captain(), state.captainPlays);
-    state.order = shuffle(state.cards.map(c => c.id));
+    state.cards = [];
     revealed = false;
     render();
   }
@@ -250,43 +224,30 @@
       case 'skip':
         if(personal()){skipQuestion();break;}
         if (state.stage === 'topic') skipQuestion();
-        else if (state.stage === 'deal' || state.stage === 'sort') { conceal(); $('#skip-dialog').showModal(); }
+        else if (state.stage === 'deal' || state.stage === 'discuss') { conceal(); $('#skip-dialog').showModal(); }
         break;
       case 'captain-draw':
       case 'captain-pass':
         if (state.stage !== 'topic') break;
-        state.captainPlays = type === 'captain-draw';
-        state.cards = deal(state.names.length, captain(), state.captainPlays);
-        state.order = shuffle(state.cards.map(c => c.id));
+        state.cards = deal(state.names.length, captain(), type === 'captain-draw');
         state.reader = 0;
         state.stage = 'deal';
-        revealed = state.captainPlays;
+        revealed = type === 'captain-draw';
         render(); break;
-      case 'reveal': break;
       case 'hide-next':
         if (state.stage !== 'deal') break;
         clearHold();
         revealed = false;
         state.reader++;
-        if (state.reader >= state.cards.length) state.stage = 'sort';
+        if (state.reader >= state.cards.length) state.stage = 'discuss';
         render(); break;
       case 'previous-reader':
-        if(personal()){conceal();state.stage='topic';render();break;}
-        if (state.stage !== 'deal' && state.stage !== 'sort') break;
+        if (state.stage !== 'deal' && state.stage !== 'discuss') break;
         clearHold();
         revealed = false;
         state.reader = Math.max(0, state.reader - 1);
         state.stage = 'deal';
         render(); break;
-      case 'personal-sort':
-        if(!personal()||state.self!==captain())break;
-        conceal();state.captainPlays=state.captainViewed;
-        state.order=[...state.order,...state.cards.map(card=>card.id).filter(id=>!state.order.includes(id))].filter(id=>state.captainPlays||id!==captain());state.stage='sort';render();break;
-      case 'personal-toggle-captain':
-        if(!personal()||state.self!==captain())break;
-        state.captainPlays=!state.captainPlays;
-        if(state.captainPlays){if(!state.order.includes(captain()))state.order.push(captain());}else state.order=state.order.filter(id=>id!==captain());
-        render();break;
       case 'copy-settings':
       case 'copy-link': {
         const field=$(type==='copy-link'?'#share-link':'#share-settings');field.focus();field.select?.();
@@ -296,20 +257,32 @@
       case 'load-settings':
         try{const config=personalConfig($('#join-settings').value,categories);Object.assign(state,config);configuredOn=R.localDate();state.deviceMode='personal';state.self=-1;render();$('#settings-message').textContent='已载入，请选择本机玩家。';}
         catch(error){$('#settings-message').textContent='设置无效：'+error.message;}break;
-      case 'score':
-        if(state.stage!=='sort'||personal()&&state.self!==captain())break;
-        revealConfirm.show({title:'揭晓所有人的数字？',message:'确认后会公开所有答题玩家的数字并计算本局结果。请确认大家都已回答，排序已经完成。',confirmLabel:'确认揭晓',cancelLabel:'继续排序',onConfirm:()=>{
-          if(state.stage!=='sort')return;
-          state.history.push({...score(state.order,answerCards()),...(personal()?{round:state.round,captain:captain()}:{} )});state.stage='result';render(true);
-        }});break;
+      case 'toggle-captain-secret':
+        if (personal() && state.stage === 'topic' && state.self === captain()) {
+          conceal();
+          captainSkips = !captainSkips;
+          render();
+        }
+        break;
+      case 'reveal-round': {
+        const stage = state.stage;
+        if (personal() ? stage !== 'topic' : stage !== 'discuss') break;
+        conceal();
+        revealConfirm.show({
+          title: '公开本局数字？',
+          message: '请等大家都答完。确认后，手机上会显示本局发出的所有数字。',
+          confirmLabel: '确认公开',
+          cancelLabel: '继续讨论',
+          onConfirm: () => {
+            if (state.stage !== stage) return;
+            state.stage = 'result';
+            render(true);
+          }
+        });
+        break;
+      }
       case 'next-round': newRound(); break;
-      case 'continue-game':
-        state.stage = ['topic', 'deal', 'sort', 'result'].includes(state.summaryReturnStage)
-          ? state.summaryReturnStage : state.history.length === state.round ? 'result' : 'topic';
-        render(true); break;
       case 'exit': conceal(); $('#exit-dialog').showModal(); break;
-      case 'back-setup': resetGame(); state.stage = 'setup'; render(true); break;
-      case 'play-again': resetGame(); newRound(); break;
     }
   }
   $('#rules-button').addEventListener('click', () => { conceal(); $('#rules-dialog').showModal(); });
@@ -320,15 +293,13 @@
   $('#cancel-exit').addEventListener('click', () => $('#exit-dialog').close());
   $('#confirm-exit').addEventListener('click', () => {
     $('#exit-dialog').close();
-    state.summaryReturnStage = state.stage;
-    state.stage = 'summary';
-    render(true);
+    leaveGame(true);
   });
   function conceal() { const wasVisible = revealed; clearHold(); revealed = false; if (wasVisible) render(); }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { pointerSort.cancel(); conceal(); } else if(refreshPreparation())render(); });
-  window.addEventListener('blur', () => { pointerSort.cancel(); conceal(); });
-  function leaveGame() { resetGame(); state.stage = 'setup'; render(); }
-  window.addEventListener('pagehide', leaveGame);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) conceal(); else if(refreshPreparation())render(); });
+  window.addEventListener('blur', conceal);
+  function leaveGame(scroll = false) { resetGame(); state.stage = 'setup'; render(scroll); }
+  window.addEventListener('pagehide', () => leaveGame());
   window.addEventListener('pageshow', event => { if (event.persisted) leaveGame(); });
   function loadLink(){
     try{

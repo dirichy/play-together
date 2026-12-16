@@ -47,38 +47,25 @@ Node.prototype.close=function(){this.open=false;};
 function mount(storage=new Map(),href='https://example.test/games/topten/',today) {
   const doc=parse(fs.readFileSync(base+'index.html','utf8'));
   doc.createElement=tag=>new Node(tag);
-  const win=new Node('window');win.location=new URL(href);win.history={replaceState:(_state,_title,url)=>{win.location=new URL(url,win.location.href);}};let scrolls=0;win.scrollTo=()=>scrolls++;
+  const win=new Node('window');win.location=new URL(href);win.history={replaceState:(_state,_title,url)=>{win.location=new URL(url,win.location.href);}};win.scrollTo=()=>{};
   doc.defaultView=win;doc.body=doc.querySelector('body');
   const root=doc.querySelector('#app');root.ownerDocument=doc;
-  const frames=new Map();let nextFrame=0;win.innerHeight=600;win.scrollY=0;
-  win.requestAnimationFrame=callback=>{frames.set(++nextFrame,callback);return nextFrame;};
-  win.cancelAnimationFrame=id=>frames.delete(id);
-  win.scrollBy=(x,y)=>{win.scrollY=Math.max(0,win.scrollY+y);};
   const context=vm.createContext({window:win,document:doc,URL,URLSearchParams,TextEncoder,TextDecoder,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},console});
-  for(const file of ['../lib/confirm.js','../lib/session-link.js','../lib/sha256.js','../lib/random.js','../data/catalog.js','../data/questions/scale/general.js','../data/questions/scale/acting.js','../data/questions/scale/adult.js','../data/questions/scale/improv.js','../lib/players.js','../lib/secret.js','game.js','dom.js','sort.js','app.js']){
+  for(const file of ['../lib/confirm.js','../lib/session-link.js','../lib/sha256.js','../lib/random.js','../data/catalog.js','../data/questions/scale/general.js','../data/questions/scale/acting.js','../data/questions/scale/adult.js','../data/questions/scale/improv.js','../lib/players.js','../lib/secret.js','game.js','dom.js','app.js']){
     win.PartyPlayers=context.PartyPlayers;win.PartySecret=context.PartySecret;win.PartyConfirm=context.PartyConfirm;win.PartyLink=context.PartyLink;win.PartyData=context.PartyData;win.PartyRandom=context.PartyRandom;
-    if(file==='app.js'){win.TopTenGame=context.TopTenGame;win.TopTenDOM=context.TopTenDOM;win.TopTenSort=context.TopTenSort;}
+    if(file==='app.js'){win.TopTenGame=context.TopTenGame;win.TopTenDOM=context.TopTenDOM;}
     if(file==='app.js'&&today)win.PartyRandom.localDate=today;
     let source=fs.readFileSync(base+file,'utf8');
     if(file==='app.js')source=source.replace(/\}\)\(\);\s*$/, 'window.__testState = () => state; })();');
     vm.runInContext(source,context,{filename:file});
   }
   const $=s=>doc.querySelector(s), click=s=>{const el=$(s);assert.ok(el,`Missing ${s}`);el.fire('click');};
-  return {doc,win,$,click,storage,root,state:()=>JSON.parse(JSON.stringify(win.__testState())),submit:()=>$('#setup-form').fire('submit'),scrolls:()=>scrolls,
-    frame:()=>{const [id,callback]=frames.entries().next().value||[];if(callback){frames.delete(id);callback();}},
-    pointer:(type,target,y,extra={})=>target.fire(type,{pointerId:1,clientX:20,clientY:y,button:0,isPrimary:true,pointerType:'touch',...extra}),
-  };
+  return {doc,win,$,click,storage,root,state:()=>JSON.parse(JSON.stringify(win.__testState())),submit:()=>$('#setup-form').fire('submit')};
 }
 
 Node.prototype.setPointerCapture=function(id){this.pointers||=new Set();this.pointers.add(id);};
 Node.prototype.hasPointerCapture=function(id){return !!this.pointers?.has(id);};
 Node.prototype.releasePointerCapture=function(id){this.pointers?.delete(id);};
 Node.prototype.remove=function(){this.parentNode?.removeChild(this);};
-Node.prototype.getBoundingClientRect=function(){
-  const siblings=this.parentNode?.childNodes.filter(child=>child.hasAttribute('data-sortable'))||[];
-  let page=this;while(page&&!page.ownerDocument)page=page.parentNode;
-  const scroll=page?.ownerDocument?.defaultView.scrollY||0;
-  return {top:100+Math.max(0,siblings.indexOf(this))*74-scroll,height:64,left:10,width:340};
-};
-Object.defineProperty(Node.prototype,'style',{get(){return this.styleObject||=(Object.create(null));}});
+Node.prototype.getBoundingClientRect=()=>({top:100,height:64,left:10,width:340});
 module.exports={mount};
